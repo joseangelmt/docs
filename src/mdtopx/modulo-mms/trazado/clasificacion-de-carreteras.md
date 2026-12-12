@@ -110,7 +110,7 @@ Se buscan entre lo que, con todo lo demás ya clasificado, quedaría sin clasifi
 
 * **Farola**: de 6 m o más, con un brazo de 0,6 m o más en la cabeza; sin brazo, de 9 m o más.
 * **Señal**: de 1,4 m o más, con un poste de 0,3 m o menos y una placa de 0,25 m o más de largo y 0,2 m o menos de grueso. También una placa colgada junto a otro poste ya reconocido, aunque no llegue al suelo, o con su propio poste debajo, separado de ella; y una placa en lo alto de un New Jersey. Con el pie tapado, solo con una placa fina (0,12 m o menos de grueso): una mata mide más.
-* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más. Sobre un solo poste, aunque el panel sea grande, es una señal. Los apoyos de una banderola, que tocan su chapa, son también cartel.
+* **Cartel sobre postes**: de 2 m o más, con un panel de 1,8 m o más de largo y 0,3 m o menos de grueso, en dos postes o más (hasta cuatro, de 0,5 m o menos). Basta con que el pie de uno de sus postes esté en el suelo o tapado: uno ancho puede tener un poste detrás de un muro y otro más allá. Sobre un solo poste, aunque el panel sea grande, es una señal. Los apoyos de una banderola, que tocan su chapa, son también cartel.
 
 Las señales y los carteles tienen que estar junto a la carretera: con el suelo a 1,5 m o menos por encima o por debajo del del asfalto más cercano. Los que tienen el pie tapado, la placa en una barrera o el poste aparte, y los apoyos de las banderolas, además a 4 m o menos del asfalto. Así no salen las placas que se ven en lo alto de un talud o lejos de la carretera.
 
