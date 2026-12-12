@@ -61,6 +61,8 @@ Un muro es muro de arriba abajo, también por encima de un entrante de su cara d
 
 Una valla sobre un muro bajo es muro entera, con sus dos capas si las tiene; lo que hay pegado detrás de ella (una copa, un seto) no.
 
+Un muro o una valla a lo largo de la vía es muro de un extremo al otro de su alineación: también los tramos cortos, o los que quedan junto al borde de la nube, que siguen a otro; los paños del zócalo entre los pilares, y los huecos de 3 m o menos entre dos tramos de la misma alineación. Lo que tapa la cara (una mata o un poste pegados a ella) y lo que hay detrás, no.
+
 ## Los hilos de la catenaria
 
 Los trozos de un mismo hilo de una vía (el contacto o el sustentador) se unen en uno aunque entre ellos haya un tramo sin ver, si casan respecto a la vía (su descentramiento y su altura sobre el plano de rodadura): el hueco sigue la vía y pasa por los puntos del hilo que se ven en él. Un trozo a otra altura que los demás se salta; uno que va por dentro del contacto unido, a otra altura, es otro cable.

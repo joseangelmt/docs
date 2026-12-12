@@ -62,6 +62,8 @@ A wall is wall from top to bottom, also above a recess in its face 1 m high or l
 
 A fence on a low wall is wall as a whole, with both its layers if it has two; whatever is attached behind it (a tree crown, a hedge) is not.
 
+A wall or a fence along the track is wall from one end of its alignment to the other: also the short stretches, or those next to the edge of the cloud, that follow another one; the panels of the plinth between the pillars, and the gaps of 3 m or less between two stretches of the same alignment. What covers the face (a bush or a post against it) and what lies behind it, not.
+
 ## The catenary wires
 
 The pieces of the same wire of a track (the contact wire or the messenger wire) are joined into one even if there is an unseen stretch between them, if they match relative to the track (their stagger and their height above the running plane): the gap follows the track and passes through the points of the wire seen in it. A piece at a different height from the others is skipped; one running inside the joined contact wire, at another height, is another cable.
