@@ -11,9 +11,9 @@ Detecta los elementos siguientes:
 * los vehículos sobre la calzada (también uno visto solo por un costado y uno que va a la velocidad del sensor, que sale estirado); el asfalto que se ve por debajo de ellos, calzada;
 * los pasos superiores y los túneles;
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
-* las barreras: las biondas (con la pantalla de protección de motoristas de debajo de la valla, si la llevan; también los
-  trozos que, vistos desde el suelo, parecen un muro, si van unidos y alineados con la bionda) y los muros (New Jersey,
-  pretiles);
+* las barreras: las biondas (con la pantalla de protección de motoristas de debajo de la valla, si la llevan, y las de doble
+  altura; también los trozos que, vistos desde el suelo, parecen un muro, si van unidos y alineados con la bionda) y los muros
+  (New Jersey, pretiles);
 * las farolas, las señales y los carteles sobre postes (también una farola pegada a un seto o tras una bionda y una señal con dos placas giradas);
 * los bolardos (las balizas cilíndricas de plástico que separan los carriles) y los hitos de arista;
 * los cables aéreos (las líneas eléctricas y telefónicas que cruzan la carretera o van a lo largo), solo con la clase de sus
