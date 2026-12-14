@@ -1,6 +1,6 @@
 # Differences from Topcal21 for Windows
 <!-- id: topcal21-web-diferencias -->
-<!-- origen: e1dacb7b1e1b9b8f879ee5b5221cd6ad64372692 -->
+<!-- origen: c67bb1d55dab609ac3493cb2c21ca62c286b542d -->
 
 ## Commands and buttons that are not available
 
@@ -10,7 +10,6 @@ These functions are available only in part:
 
 | Menu or dialog box | What is not available |
 |---|---|
-| File › New... | The **Points** and **Observations** types of the "New file" dialog box appear disabled. The **Project** and **Sketch** types are available. |
 | File › Export... | The command exports sketches and is disabled when another document is active. The DGN type appears disabled. The website does not export point files or observation files. |
 | Edit › Drawing codes list... | The **Load Digi.Tab** and **Load XML** buttons. |
 | Edit › Symbols library... | The **Load from DGN...** button. |
@@ -27,7 +26,7 @@ The pages of [Topcal21 for Windows](../README.md) explain these functions. To us
 
 ### Files and projects
 
-* **File › New...** opens the "New file" dialog box. The website creates projects and, when a project is open, sketches. **File › New...** does not create standalone point files, observation files or sketch files.
+* **File › New...** opens the "New file" dialog box. The website creates projects, point files and observation files and, when a project is open, sketches; a new sketch is always part of the project. In "New file", the **Folder** field cannot be changed. The website allows only one project to be open at a time, so **Include into project** adds the file to that project; Topcal21 for Windows lets you choose one of the open projects. The dialog box checks the name before it opens "New Point file" or "New observation file", and it rejects a name that matches a file in the folder or an open document. Topcal21 for Windows checks only the project files, after you accept "New Point file" or "New observation file".
 * Files are chosen among the files uploaded to [My files](mis-archivos.md); the website does not read files from the computer disk, except the files you drag to the "New project" and "Project properties" dialog boxes, the `.dat` files of **Import from the desktop version…** and the files of the code lists and libraries that you load with **Load...**.
 * Each file can be up to 20 MiB and each account can occupy up to 200 MiB.
 * The website does not import DIGI (BIN or ASCII), DXF or DGN files. See [Importing field files](importar-archivos-de-campo.md).

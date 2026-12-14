@@ -7,7 +7,7 @@ Los archivos que se abren sin proyecto (con **Abrir...**) aparecen en el grupo *
 
 ## Crear un proyecto
 
-**Archivo › Nuevo...** (botón **Nuevo**) abre el cuadro «Fichero nuevo», que lista los tipos Proyecto, Puntos, Visuales y, con un proyecto abierto, Croquis. Los tipos **Puntos** y **Visuales** aparecen deshabilitados con el texto «No disponible en la web»: la web no crea archivos de puntos ni de visuales sueltos. Para crear un croquis, ver [Croquis](croquis.md#abrir-y-crear-un-croquis).
+**Archivo › Nuevo...** (botón **Nuevo**) abre el cuadro «Fichero nuevo», que lista los tipos Proyecto, Puntos, Visuales y, con un proyecto abierto, Croquis. Para crear un archivo de puntos o de visuales, ver [Crear un archivo de puntos o de visuales](#crear-un-archivo-de-puntos-o-de-visuales). Para crear un croquis, ver [Croquis](croquis.md#abrir-y-crear-un-croquis).
 
 Para crear un proyecto, elige el tipo **Proyecto** y pulsa **Aceptar**. La web abre el cuadro «Proyecto nuevo»:
 
@@ -17,6 +17,20 @@ Para crear un proyecto, elige el tipo **Proyecto** y pulsa **Aceptar**. La web a
 4. Pulsa **Crear**.
 
 La web crea la carpeta `Ubicación/Nombre del proyecto/` con el archivo `.prt` y los archivos de la lista, y abre el proyecto. Si la carpeta ya existe, la web no crea el proyecto. La lista de archivos puede estar vacía; los archivos se añaden después con **Insertar archivos...**.
+
+## Crear un archivo de puntos o de visuales
+
+1. Elige **Archivo › Nuevo...** y, en el cuadro «Fichero nuevo», elige el tipo **Puntos** o **Visuales**.
+2. Escribe el **Nombre del fichero** sin la extensión. La web añade `.pts` a un archivo de puntos y `.obs` a un archivo de visuales. El nombre no puede contener los caracteres `\ / : * ? " < > |`.
+3. Marca **Incluir en el proyecto** para añadir el archivo al proyecto abierto, en la carpeta del proyecto. Si la casilla no está marcada o no hay un proyecto abierto, la web añade el archivo al grupo **Otros archivos**, en el «Directorio por defecto de datos» de las [preferencias](preferencias-instrumentos-y-sistemas-de-referencia.md). El campo **Ubicación** muestra la carpeta del archivo y no se puede modificar.
+4. Pulsa **Aceptar**. Si la carpeta ya contiene un archivo con ese nombre, si hay un documento abierto con esa ruta o si el archivo se incluye en un proyecto que ya contiene un archivo del mismo tipo con ese nombre, el cuadro muestra un error y no se cierra. Si el nombre es válido, la web abre el cuadro «Fichero de puntos nuevo» o «Fichero de visuales nuevo»:
+   * Elige, en «Fichero de puntos nuevo», el **Sistema de referencia** en la lista y las **Unidades** lineales y angulares.
+   * Elige, en «Fichero de visuales nuevo», el instrumento en la lista **Instrumental utilizado**, las **Unidades** y las **Características de la observación**: el error de señal y el error de estación, en mm, el coeficiente de refracción y la precisión de la inclinación del jalón, en gon.
+
+   **Nuevo...** añade un sistema de referencia o un instrumento al final de la lista y **Editar...** modifica el elegido. Después de añadir un sistema de referencia o un instrumento con **Nuevo...**, la lista no tiene ninguna fila elegida y **Aceptar** está deshabilitado hasta que eliges una fila.
+5. Pulsa **Aceptar**.
+
+La web guarda en las preferencias el sistema de referencia o el instrumento elegido, las unidades y, con un archivo de visuales, las características de la observación; al abrir de nuevo «Fichero de puntos nuevo» o «Fichero de visuales nuevo», el cuadro muestra elegidos esos valores. Si has añadido o modificado un sistema de referencia o un instrumento, la web guarda también la lista de [sistemas de referencia o de instrumentos](preferencias-instrumentos-y-sistemas-de-referencia.md). El archivo nuevo, sin puntos o sin visuales, queda abierto como documento activo y con cambios sin guardar; para escribirlo en «Mis archivos», usa **Guardar** o **Guardar todo**.
 
 ## Abrir un proyecto
 
