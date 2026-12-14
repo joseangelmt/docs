@@ -9,7 +9,7 @@ No admite parámetros.
 
 ## Observaciones
 
-La orden elige el factor de zoom con el que la imagen izquierda completa cabe en su vista.
+La orden elige el factor de zoom con el que la imagen izquierda completa cabe en su vista. Con la opción [Animar los cambios de zoom](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) activa, la ventana fotogramétrica dibuja, durante un máximo de 200 ms, fotogramas intermedios hasta el factor nuevo.
 
 El desplazamiento del cursor al ejecutar la orden depende de la opción [Zoom extendido](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ordenes-comunes-de-digi3d/zoom-extendido.md) del cuadro de diálogo de configuración:
 

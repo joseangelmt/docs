@@ -9,7 +9,7 @@ No admite parámetros.
 
 ## Observaciones
 
-La orden multiplica el factor de zoom por 2.
+La orden multiplica el factor de zoom por 2. Con la opción [Animar los cambios de zoom](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) activa, la ventana fotogramétrica dibuja, durante un máximo de 200 ms, fotogramas intermedios hasta el factor nuevo.
 
 El factor de zoom máximo es 128: si el resultado lo supera, el factor queda en 128. Por debajo de 1, el factor se ajusta al nivel piramidal de la imagen más cercano \(1/2, 1/4, 1/8...\).
 

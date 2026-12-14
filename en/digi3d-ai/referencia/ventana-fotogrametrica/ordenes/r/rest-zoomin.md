@@ -1,6 +1,6 @@
 # REST\_ZOOM\_IN
 <!-- id: rest-zoomin -->
-<!-- origen: 1be754bf2022c06245f0494e724613c42c435108 -->
+<!-- origen: a8858ee1b3704a954abaf741ef1e03f48db2c6da -->
 
 Increases the zoom factor of the photogrammetric window's images.
 
@@ -10,7 +10,7 @@ None.
 
 ## Notes
 
-Multiplies the zoom factor by 2.
+Multiplies the zoom factor by 2. With the [Animate zoom changes](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) option enabled, the photogrammetric window draws intermediate frames up to the new factor for up to 200 ms.
 
 The maximum zoom factor is 128: results above that value are capped at 128. Below 1, the factor snaps to the nearest image pyramid level \(1/2, 1/4, 1/8...\).
 
