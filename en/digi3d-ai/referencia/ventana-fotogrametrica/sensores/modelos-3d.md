@@ -1,6 +1,6 @@
 # 3D models
 <!-- id: modelos-3d -->
-<!-- origen: 29bcca32a9f89df66594592bd41a58c28bd0f788 -->
+<!-- origen: 4fba0923fef158a001ed69b84d86a0afb7fc9490 -->
 
 The 3D models sensor displays OBJ meshes and 3D Tiles tilesets in stereo and supports measurements on their surface. Two virtual cameras separated by the base set in the pane generate the two images of the stereo pair. The model is not formed from real images, and the camera can be placed at any point in space and aimed in any direction.
 
@@ -41,7 +41,7 @@ Digi3D.AI ignores `viewerRequestVolume`, `metadata`, `extras`, and the extension
 
 * A tileset with a non-empty `extensionsRequired` or with implicit tiling (`implicitTiling`).
 * Content in `.i3dm`, `.pnts`, `.cmpt`, or `.gltf` format.
-* A `.glb` whose `extensionsRequired` contains an extension other than `KHR_materials_unlit`, `KHR_mesh_quantization`, `EXT_texture_webp`, and `CESIUM_RTC`.
+* A `.glb` whose `extensionsRequired` contains an extension other than `KHR_materials_unlit`, `KHR_mesh_quantization`, `EXT_texture_webp`, `CESIUM_RTC`, and `KHR_draco_mesh_compression` (meshes compressed with Draco).
 
 From a `.glb`, Digi3D.AI draws only triangle primitives. From the materials it uses the base color (`baseColorFactor` and `baseColorTexture` with `texCoord` 0). With `alphaMode` `MASK`, it discards the fragments whose alpha is less than `alphaCutoff`; with the other alpha modes, it draws the material as opaque. The models are drawn without lighting: the color of each pixel is the texture color multiplied by the diffuse color of the material.
 
@@ -208,7 +208,7 @@ The four properties are read-only. They show **—** until Digi3D.AI computes th
 | **Tiles in graphics memory** | Number of tile contents (`.glb` or `.b3dm` files) of all the tilesets that are in the memory of the graphics processing unit (GPU). It does not include OBJ meshes. |
 | **Graphics memory (MB)** | GPU memory used by the tiles and the OBJ meshes, in millions of bytes, with one decimal. |
 | **Requests in progress** | Number of reads of `.glb` files and external tilesets in progress. |
-| **Load errors** | Number of load failures of tileset contents, plus the number of OBJ meshes whose GPU resources could not be created. The property description shows, for each remote tileset with a failure, its last failure, one line per tileset. |
+| **Load errors** | Number of load failures of tileset contents, plus the number of OBJ meshes whose GPU resources could not be created. The property description shows, for each remote tileset with a failure, its last failure, one line per tileset. If the last load failure occurs because a `.glb` file requires a glTF extension that Digi3D.AI does not support, the line includes the name of the extension. |
 
 ### Values that are saved
 
@@ -297,7 +297,7 @@ These values have no property in the pane and no option in the **Configuration**
 | Value | Location | Default | What it does |
 |---|---|---|---|
 | `Near` | Windows registry | 0.3 | Near distance of the camera, in CRS units. Digi3D.AI does not draw anything closer to the camera than this value. |
-| `Far` | Windows registry | 200000 | Far distance of the camera, in CRS units. Digi3D.AI does not select the tiles of the tilesets that are farther from the camera than this value. |
+| `Far` | Windows registry | 200000 | Minimum far distance of the camera, in CRS units, measured along the viewing direction. If the distance from the camera to any corner of the box that contains the root boxes of the tilesets and the OBJ meshes, measured along the viewing direction, is greater than the minimum far distance, Digi3D.AI uses as the far distance the distance of the farthest corner plus 1 %. Digi3D.AI does not select the tiles that are farther from the camera than the far distance. If Digi3D.AI restores the camera from the `.d3d` file and the `far` attribute of `<camera>` is valid, that attribute overrides this value. |
 | `TamanoMaximoCacheTilesetsRemotosMiB` | Windows registry | 4096 | Maximum size of the remote tileset cache, in MiB. It must be a finite number greater than 0. |
 | `FactorZoom` | `Digi3DNET.db`, `Doubles` table | 1.2 | Factor by which the REST\_ZOOM\_IN and REST\_ZOOM\_OUT commands divide or multiply the distance from the camera to the cursor. If the value is less than 1, Digi3D.AI uses 1. |
 | `DistanciaCamaraIrPuntoOrigen` | `Digi3DNET.db`, `Doubles` table | 10 | Distance, in CRS units, at which the GO\_TO\_ORIGIN\_POINT command places the camera. If the value is not finite or its absolute value is less than `Near`, Digi3D.AI uses 10. |

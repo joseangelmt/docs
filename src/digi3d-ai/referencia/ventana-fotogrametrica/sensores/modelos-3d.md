@@ -40,7 +40,7 @@ Digi3D.AI ignora `viewerRequestVolume`, `metadata`, `extras` y las extensiones q
 
 * Un tileset con `extensionsRequired` no vacío o con teselado implícito (`implicitTiling`).
 * Un contenido `.i3dm`, `.pnts`, `.cmpt` o `.gltf`.
-* Un `.glb` cuyo `extensionsRequired` contenga una extensión distinta de `KHR_materials_unlit`, `KHR_mesh_quantization`, `EXT_texture_webp` y `CESIUM_RTC`.
+* Un `.glb` cuyo `extensionsRequired` contenga una extensión distinta de `KHR_materials_unlit`, `KHR_mesh_quantization`, `EXT_texture_webp`, `CESIUM_RTC` y `KHR_draco_mesh_compression` (mallas comprimidas con Draco).
 
 De un `.glb`, Digi3D.AI dibuja solo las primitivas de triángulos. De los materiales usa el color base (`baseColorFactor` y `baseColorTexture` con `texCoord` 0). Con `alphaMode` `MASK`, descarta los fragmentos cuyo alfa es menor que `alphaCutoff`; con los demás modos de alfa, dibuja el material como opaco. Los modelos se dibujan sin iluminación: el color de cada píxel es el color de la textura multiplicado por el color difuso del material.
 
@@ -207,7 +207,7 @@ Las cuatro propiedades son de solo lectura. Muestran **—** hasta que Digi3D.AI
 | **Teselas en memoria gráfica** | Número de contenidos de teselas (archivos `.glb` o `.b3dm`) de todos los tilesets que están en la memoria de la unidad de procesamiento gráfico (GPU). No incluye las mallas OBJ. |
 | **Memoria gráfica (MB)** | Memoria de la GPU que ocupan las teselas y las mallas OBJ, en millones de bytes, con un decimal. |
 | **Peticiones en curso** | Número de lecturas de archivos `.glb` y de tilesets externos que están en curso. |
-| **Errores de carga** | Número de fallos de carga de contenidos de los tilesets, más el número de mallas OBJ cuyos recursos de GPU no se han podido crear. La descripción de la propiedad muestra, para cada tileset remoto con algún fallo, el último fallo, una línea por tileset. |
+| **Errores de carga** | Número de fallos de carga de contenidos de los tilesets, más el número de mallas OBJ cuyos recursos de GPU no se han podido crear. La descripción de la propiedad muestra, para cada tileset remoto con algún fallo, el último fallo, una línea por tileset. Si el último fallo de carga se debe a que un archivo `.glb` requiere una extensión de glTF que Digi3D.AI no admite, la línea incluye el nombre de la extensión. |
 
 ### Valores que se conservan
 
@@ -296,7 +296,7 @@ Estos valores no tienen propiedad en el panel ni opción en el cuadro de diálog
 | Valor | Ubicación | Por defecto | Qué hace |
 |---|---|---|---|
 | `Near` | Registro de Windows | 0,3 | Distancia cercana de la cámara, en unidades del SRC. Digi3D.AI no dibuja nada que esté más cerca de la cámara que este valor. |
-| `Far` | Registro de Windows | 200000 | Distancia lejana de la cámara, en unidades del SRC. Digi3D.AI no selecciona las teselas de los tilesets que están más lejos de la cámara que este valor. |
+| `Far` | Registro de Windows | 200000 | Distancia lejana mínima de la cámara, en unidades del SRC, medida en la dirección de visión. Si la distancia de la cámara a alguna esquina de la caja que contiene las cajas raíz de los tilesets y las mallas OBJ, medida en la dirección de visión, supera la distancia lejana mínima, Digi3D.AI usa como distancia lejana la de la esquina más lejana más un 1 %. Digi3D.AI no selecciona las teselas que están más lejos de la cámara que la distancia lejana. Si Digi3D.AI restaura la cámara del archivo `.d3d` y el atributo `far` de `<camera>` es válido, ese atributo sustituye a este valor. |
 | `TamanoMaximoCacheTilesetsRemotosMiB` | Registro de Windows | 4096 | Tamaño máximo de la caché de tilesets remotos, en MiB. Debe ser un número finito mayor que 0. |
 | `FactorZoom` | `Digi3DNET.db`, tabla `Doubles` | 1,2 | Factor por el que las órdenes REST\_ZOOM\_IN y REST\_ZOOM\_OUT dividen o multiplican la distancia de la cámara al cursor. Si el valor es menor que 1, Digi3D.AI usa 1. |
 | `DistanciaCamaraIrPuntoOrigen` | `Digi3DNET.db`, tabla `Doubles` | 10 | Distancia, en unidades del SRC, a la que la orden IR\_A\_PUNTO\_ORIGEN sitúa la cámara. Si el valor no es finito o su valor absoluto es menor que `Near`, Digi3D.AI usa 10. |

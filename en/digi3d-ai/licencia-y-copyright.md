@@ -1,6 +1,6 @@
 # License and copyright
 <!-- id: licencia-y-copyright -->
-<!-- origen: 975c8ed1b4cfc8e9a7bd303895f955d3746480ca -->
+<!-- origen: ab29082612804b5e3b51ad5274401cbe83825109 -->
 
 Vexcel, UltraCam, ActiveX, Internet Explorer, Microsoft, Visual Basic, Visual Basic .NET, Visual C# .NET, Visual C++ .NET, Visual Studio, Visual Studio, Windows, Windows 95, Windows 98, Windows 2000, Windows Millennium Edition, Windows .NET server family, Windows NT, Windows XP, Windows Vista and Windows 7 are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
 
@@ -46,6 +46,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [CLI11](https://github.com/CLIUtils/CLI11) | 2.6.2 | `BSD-3-Clause` (3-clause BSD) | University of Cincinnati (developed by Henry Schreiner) | Reading command-line parameters. |
 | [Clipper](https://sourceforge.net/projects/polyclipping/) | 6.4.2 | `BSL-1.0` (Boost Software License 1.0) | Angus Johnson | Polygon clipping within assimp. |
 | [curl](https://curl.se/) (libcurl) | 8.19.0 | `curl AND ISC AND BSD-4-Clause-UC` (curl license, ISC and University of California 4-clause BSD) | Daniel Stenberg and contributors | HTTP downloads for the point cloud viewer. |
+| [Draco](https://github.com/google/draco) | 1.5.9 | `Apache-2.0` (Apache License 2.0) | The Draco Authors | Decompression of 3D Tiles tileset meshes compressed with Draco (`KHR_draco_mesh_compression`) in the 3D Models sensor. |
 | [Expat](https://github.com/libexpat/libexpat) | 2.7.4 | `MIT` (MIT license) | Thai Open Source Software Center Ltd, Clark Cooper and the Expat maintainers | Reading XML in Python. |
 | [GLEW](https://github.com/nigels-com/glew) | 2.3.1 | `BSD-3-Clause AND MIT` (3-clause BSD and MIT) | Milan Ikits, Marcelo E. Magallon, Lev Povalahev, Brian Paul and The Khronos Group | Initializing OpenGL extensions. |
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License or `MIT` (MIT license), at the licensee's choice | G-Truc Creation | Matrix calculations in the OpenGL engine. |
