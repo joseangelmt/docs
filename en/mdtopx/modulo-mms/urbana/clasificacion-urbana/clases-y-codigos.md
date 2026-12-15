@@ -2,9 +2,9 @@
 <!-- id: clases-y-codigos -->
 <!-- origen: e45b88cd2d3b3b3d7d6190b2c7368fad115cb40e -->
 
-[Urban classification](/mdtopx/modulo-mms/urbana/clasificacion-urbana/)
+[Urban classification](../clasificacion-urbana.md)
 
-The [urban classification](/mdtopx/modulo-mms/urbana/clasificacion-urbana/) dialog changes the LiDAR class for each point type and vector code for each inventory line or element. **Default values** restores the values below. Settings are saved with MDTopX preferences.
+The [urban classification](../clasificacion-urbana.md) dialog changes the LiDAR class for each point type and vector code for each inventory line or element. **Default values** restores the values below. Settings are saved with MDTopX preferences.
 
 ## LiDAR classes
 

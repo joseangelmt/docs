@@ -143,13 +143,13 @@ La baliza, la caja de registro y el armario se clasifican enteros: lo que hay en
 
 No son objetos de la vía una mata de hierba (tiene pocos puntos por vóxel), una piedra, una mata redonda ni el pie de una pilona o de una papelera.
 
-Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
+Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
 
 ## Las farolas
 
 Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro.
 
-Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
+Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
 
 En el vectorial, cada farola son dos prismas, como en la clasificación urbana y en la de carreteras: el fuste, de su pie a la cabeza, y la cabeza (el brazo con la luminaria), orientada a lo largo del brazo. La cabeza es lo ancho que llega a lo alto: una caja o una placa pequeña pegada al fuste más abajo no lo es, pero otra luminaria más baja sí. Las farolas iguales de una estación (seguidas a lo largo de la vía, a 25 m o menos unas de otras, de un alto parecido y tres o más, de los dos lados) se dibujan todas con el mismo modelo, el de sus medidas medianas: cada una en su sitio, con su pie y con el brazo hacia su lado (el de las demás de su andén, o hacia el otro andén). Así los puntos de más de una farola no deforman su dibujo. Las que no son de ninguna serie, con sus propias medidas.
 

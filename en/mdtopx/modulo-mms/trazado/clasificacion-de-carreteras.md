@@ -56,7 +56,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   * the bottom of the ditches;
   * the top and the toe of the slopes;
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
-  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana/README.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
+  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
   * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
   * each arrow and each give way triangle: the outline of its figure of the 8.2-IC Standard, placed where it is (see
     [below](#the-arrows-and-the-give-way-triangles));

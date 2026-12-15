@@ -1,6 +1,6 @@
 # Export OBJ with textures
 <!-- id: exportar-obj -->
-<!-- origen: 4027c19cfe248ca010a9f6fb166f721a55f7e5ad -->
+<!-- origen: 127ebac3a7cf08d2eb57300d6a6b0b2093c34dba -->
 
 [VirtuaLand Load](/mdtopx/fichas-de-herramientas/ficha-de-herramientas-virtualand/virtualand-cargar.md)
 
@@ -10,7 +10,7 @@ MDTopX requests an `.obj` file name and writes the following in the same folder:
 
 * **`<nombre>.obj`**: digital model surface, with vertices shared between triangles.
 * **`<nombre>.mtl`**: materials, one per texture tile.
-* **`<nombre>_textura_N.png`**: PNG textures. If an orthophoto has transparency, such as the urban classification [ground orthophoto](../modulo-mms/urbana/clasificacion-urbana/README.md#orthophotos), the PNG retains it and the material uses it.
+* **`<nombre>_textura_N.png`**: PNG textures. If an orthophoto has transparency, such as the urban classification [ground orthophoto](../modulo-mms/urbana/clasificacion-urbana.md#orthophotos), the PNG retains it and the material uses it.
 * **`<nombre>_origen.txt`**: coordinate origin, described below.
 
 On completion, the results window reports how many loaded textures were exported, "Operation completed successfully" and the elapsed time.

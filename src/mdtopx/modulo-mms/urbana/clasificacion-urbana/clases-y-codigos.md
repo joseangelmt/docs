@@ -1,9 +1,9 @@
 # Clases y códigos
 <!-- id: clases-y-codigos -->
 
-[Clasificación urbana](/mdtopx/modulo-mms/urbana/clasificacion-urbana/)
+[Clasificación urbana](../clasificacion-urbana.md)
 
-Desde el cuadro de diálogo de la [clasificación urbana](/mdtopx/modulo-mms/urbana/clasificacion-urbana/) se pueden cambiar la clase LiDAR que recibe cada tipo de punto y el código vector de cada línea o elemento del inventario. **Valores por defecto** recupera los de esta página. Los valores se guardan con las preferencias de MDTopX.
+Desde el cuadro de diálogo de la [clasificación urbana](../clasificacion-urbana.md) se pueden cambiar la clase LiDAR que recibe cada tipo de punto y el código vector de cada línea o elemento del inventario. **Valores por defecto** recupera los de esta página. Los valores se guardan con las preferencias de MDTopX.
 
 ## Clases LiDAR
 

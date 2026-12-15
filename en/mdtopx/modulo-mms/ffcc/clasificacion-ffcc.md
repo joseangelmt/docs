@@ -144,13 +144,13 @@ The balise, the cable pit and the cabinet are classified whole: what lies in the
 
 A tuft of grass (it has few points per voxel), a stone, a round bush and the foot of a bollard or of a bin are not trackside objects.
 
-What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
+What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
 
 ## Street lights
 
 A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights.
 
-What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
+What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
 
 In the vector output, each street light is two prisms, as in the urban and road classifications: the pole, from its foot to the head, and the head (the arm with the lamp), oriented along the arm. The head is the wide part that reaches the top: a small box or plate attached to the pole lower down is not, but another, lower lamp is. The identical street lights of a station (consecutive along the track, 25 m or less from one another, of a similar height and three or more, on both sides) are all drawn with the same model, that of their median measurements: each one in its place, at its foot and with the arm towards its side (that of the others on its platform, or towards the other platform). This way the extra points of one street light do not distort its drawing. Those that belong to no series keep their own measurements.
 

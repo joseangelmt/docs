@@ -54,7 +54,7 @@ Para guardar la nube clasificada, el vectorial y la base de datos hace falta la 
   * el fondo de las cunetas;
   * la cabeza y el pie de los taludes;
   * el eje de cada barrera y de cada muro, con su prisma (abajo, en su pie, y arriba, en su cima);
-  * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana/README.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
+  * cada farola y cada señal, como en la [clasificación urbana](../urbana/clasificacion-urbana.md): el prisma de su fuste, el de su cabeza (el brazo con la luminaria, o la placa) y un punto en su pie;
   * cada bolardo y cada hito de arista: un prisma del suelo a su cima y un punto en su pie;
   * cada flecha y cada ceda el paso: el contorno de su figura de la Norma 8.2-IC, puesto donde está (ver
     [abajo](#las-flechas-y-el-ceda-el-paso));
