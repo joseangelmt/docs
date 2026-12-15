@@ -1,6 +1,6 @@
 # License and copyright
 <!-- id: licencia-y-copyright -->
-<!-- origen: ab29082612804b5e3b51ad5274401cbe83825109 -->
+<!-- origen: 5f08c104eb52464689abd10e0285b7c353a3353c -->
 
 Vexcel, UltraCam, ActiveX, Internet Explorer, Microsoft, Visual Basic, Visual Basic .NET, Visual C# .NET, Visual C++ .NET, Visual Studio, Visual Studio, Windows, Windows 95, Windows 98, Windows 2000, Windows Millennium Edition, Windows .NET server family, Windows NT, Windows XP, Windows Vista and Windows 7 are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
 
@@ -42,7 +42,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [assimp](https://github.com/assimp/assimp) | 6.0.4 | `BSD-3-Clause` (3-clause BSD) | assimp team | Loading 3D models in the OpenGL engine. |
 | [Boost](https://www.boost.org/) | 1.52 | `BSL-1.0` (Boost Software License 1.0) | Boost authors | Dependency of the VisionMap A3 Edge sensor. |
 | [bzip2](https://sourceware.org/bzip2/) | 1.0.8 | `bzip2-1.0.6` (bzip2 license) | Julian R. Seward | bzip2 compression for libzip and Python. |
-| [CDT](https://github.com/artem-ogre/CDT) | 1.4.4 | `MPL-2.0 AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception` (Mozilla Public License 2.0, 3-clause BSD and Apache License 2.0 with the LLVM exception) | Leica Geosystems Technology AB and CDT contributors; William C. Lenthe (geometric predicates); LLVM Project (`nth_element`) | Triangulation of polygons and TrueType text fills in the photogrammetric window. |
+| [CDT](https://github.com/artem-ogre/CDT) | 2.1.0 | `MPL-2.0 AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception` (Mozilla Public License 2.0, 3-clause BSD and Apache License 2.0 with the LLVM exception) | Leica Geosystems Technology AB and CDT contributors; William C. Lenthe (geometric predicates); LLVM Project (`nth_element`) | Triangulation of polygons and TrueType text fills in the photogrammetric window. |
 | [CLI11](https://github.com/CLIUtils/CLI11) | 2.6.2 | `BSD-3-Clause` (3-clause BSD) | University of Cincinnati (developed by Henry Schreiner) | Reading command-line parameters. |
 | [Clipper](https://sourceforge.net/projects/polyclipping/) | 6.4.2 | `BSL-1.0` (Boost Software License 1.0) | Angus Johnson | Polygon clipping within assimp. |
 | [curl](https://curl.se/) (libcurl) | 8.19.0 | `curl AND ISC AND BSD-4-Clause-UC` (curl license, ISC and University of California 4-clause BSD) | Daniel Stenberg and contributors | HTTP downloads for the point cloud viewer. |
