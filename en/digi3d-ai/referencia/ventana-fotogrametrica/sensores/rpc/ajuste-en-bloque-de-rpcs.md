@@ -1,6 +1,6 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: 8b0d049283d5196ab864e98d2e90fa734d4571a0 -->
+<!-- origen: a7f748720939459f15ee9f174a3ad1627649ebf9 -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
@@ -59,7 +59,7 @@ A tie point is a point measured in both images that has no coordinates in the po
 
 The status bar identifies the image to digitize: **Digitize tie point *name* in the left image.** and **Digitize tie point *name* in the right image.** **Esc** and **Skip** cancel the measurement, and the point is not added to the list. Pressing **Remove parallax** or **Add tie point** during the measurement also cancels it.
 
-In the point list, a tie point shows **El(l)**, **Es(l)**, **El(r)**, **Es(r)** and the description **Tie point**; the **X**, **Y**, **Z**, **Ex**, **Ey** and **Ez** columns remain empty. Tie point residuals enter the **El** and **Es** statistics, not the **Ex**, **Ey** and **Ez** statistics. Clicking a tie point selects it and, with a calculated adjustment, moves the cursor to its adjusted coordinates; the tie point is not measured again with the recording button. **Unmeasure** and **Remove point** remove the tie point from the list. **Worst 2D?** and **Worst 3D?** do not select tie points.
+In the point list, a tie point shows **El(l)**, **Es(l)**, **El(r)**, **Es(r)** and the description **Tie point**; the **X**, **Y**, **Z**, **Ex**, **Ey** and **Ez** columns remain empty. Tie point residuals enter the **El** and **Es** statistics, not the **Ex**, **Ey** and **Ez** statistics. Clicking a tie point selects it and, with a calculated adjustment, moves the cursor to its adjusted coordinates; the tie point is not measured again with the recording button. **Unmeasure** and **Remove point** remove the tie point from the list. **Worst 2D?** can also select tie points; **Worst 3D?** does not select tie points, because they have no coordinates in the point file.
 
 The parameters the adjustment estimates depend on the measured points:
 
@@ -96,7 +96,7 @@ Use **Remove parallax** to correct the parallax in a specific area without chang
 | **Add tie point** | Creates a tie point and starts its measurement in the left and right images. See [Tie points](#tie-points). |
 | **Unmeasure** | Clears selected point measurements and recalculates. Leaves the point listed, unless it is a tie point: then removes it from the list. |
 | **Remove point** | Removes selected point and measurements without changing the point file. Deselects it if currently being measured. |
-| **Worst 2D?** | Selects the point with the largest absolute row or column residual in either image and moves there for remeasurement. |
+| **Worst 2D?** | Selects the ground control point or tie point with the largest image residual (the largest absolute row or column residual in either image). For a ground control point, it moves the cursor there for remeasurement. For a tie point, it moves the cursor to the adjusted coordinates of the tie point and keeps it selected for **Unmeasure** or **Remove point**. |
 | **Worst 3D?** | Selects the greatest X, Y or Z difference between adjusted position and point file coordinates, moving there. |
 
 ## Residual statistics
