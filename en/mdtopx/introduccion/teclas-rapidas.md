@@ -1,6 +1,6 @@
 # Keyboard shortcuts and associated operations
 <!-- id: teclas-rapidas -->
-<!-- origen: 9ee7ba330f72cc681b728a4f87cfed2dd228b9d5 -->
+<!-- origen: f57251914a11122cf8aca55d82c7a11e4173476d -->
 
 MDTopX assigns keyboard shortcuts to operations by default. Change assignments in [Options](../otras-herramientas/opciones.md).
 
@@ -33,6 +33,8 @@ The default shortcuts are:
 | F5 | Reduce vertical exaggeration |
 | F6 | Next document |
 | Shift + F6 | Previous document |
+| Ctrl + Tab | Next window; if you keep Ctrl pressed, [list of open windows](#choose-a-window-from-the-list) |
+| Ctrl + Shift + Tab | Previous window |
 | F7 | Increase thickness |
 | F8 | Reduce thickness |
 | F10 | Access ribbon tabs using the keyboard |
@@ -50,3 +52,13 @@ The default shortcuts are:
 | Page Up | Zoom Out |
 | Delete | Delete elements |
 | Insert | Insert new DTM vertices |
+
+## Choose a window from the list
+
+To go straight to a window without stepping through the others:
+
+1. Press Ctrl + Tab, release Tab and keep Ctrl pressed. MDTopX opens the list of open windows, the same list that the arrow to the right of the tabs shows.
+2. With Ctrl still pressed, press Tab to move down one row or Shift + Tab to move up one row.
+3. Release Ctrl. MDTopX switches to the highlighted window.
+
+If you release Ctrl with no window highlighted, the list stays open. Choose the window with the mouse or with ↑, ↓ and Enter, or press Esc to close the list without switching windows.

@@ -32,6 +32,8 @@ Por defecto, las teclas con operaciones asociadas son las siguientes:
 | F5 | Reducir exageración vertical |
 | F6 | Documento siguiente |
 | May + F6 | Documento anterior |
+| Ctrl + Tab | Ventana siguiente; si mantiene pulsada Ctrl, [lista de ventanas abiertas](#elegir-una-ventana-de-la-lista) |
+| Ctrl + May + Tab | Ventana anterior |
 | F7 | Aumentar grosor |
 | F8 | Reducir grosor |
 | F10 | Acceder a las fichas de herramientas mediante teclado |
@@ -49,3 +51,13 @@ Por defecto, las teclas con operaciones asociadas son las siguientes:
 | RePag | Zoom Out |
 | Supr | Borrar elementos |
 | Ins | Insertar vértices nuevos en MDT |
+
+## Elegir una ventana de la lista
+
+Para ir directamente a una ventana, sin pasar por las demás:
+
+1. Pulse Ctrl + Tab, suelte Tab y mantenga pulsada Ctrl. MDTopX abre la lista de ventanas abiertas, la misma que muestra la flecha situada a la derecha de las pestañas.
+2. Sin soltar Ctrl, pulse Tab para bajar una fila o May + Tab para subir una fila.
+3. Suelte Ctrl. MDTopX cambia a la ventana resaltada.
+
+Si suelta Ctrl sin resaltar ninguna ventana, la lista sigue abierta. Elija la ventana con el ratón o con ↑, ↓ e Intro, o pulse Esc para cerrar la lista sin cambiar de ventana.
