@@ -1341,6 +1341,7 @@
           * [Thread priority](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/prioridad-de-los-hilos-de-carga.md)
           * [Project vectors](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/proyectar-vectores.md)
           * [Allow opacity animations](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/permitir-animaciones-de-opacidad.md)
+          * [Animate zoom changes](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md)
           * [Change resolution](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/cambiar-resolucion.md)
           * [Resolution change monitor](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/monitor-a-cambiar-la-resolucion.md)
           * [Resolution](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/resolucion.md)

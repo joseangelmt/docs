@@ -9,7 +9,6 @@ Estas funciones están disponibles solo en parte:
 
 | Menú o cuadro | Qué no está disponible |
 |---|---|
-| Archivo › Nuevo... | Los tipos **Puntos** y **Visuales** del cuadro «Fichero nuevo» aparecen deshabilitados. Los tipos **Proyecto** y **Croquis** están disponibles. |
 | Archivo › Exportar... | La orden exporta croquis y está deshabilitada con otro documento activo. El tipo DGN aparece deshabilitado. La web no exporta archivos de puntos ni de visuales. |
 | Editar › Lista de códigos de dibujo... | Los botones **Carga Digi.Tab** y **Carga Xml**. |
 | Editar › Librería de símbolos... | El botón **Carga desde DGN...**. |
@@ -26,7 +25,7 @@ Las páginas de [Topcal21 para Windows](../README.md) explican estas funciones. 
 
 ### Archivos y proyectos
 
-* **Archivo › Nuevo...** abre el cuadro «Fichero nuevo». Crea proyectos y, con un proyecto abierto, croquis. No crea archivos de puntos, de visuales ni de croquis sueltos.
+* **Archivo › Nuevo...** abre el cuadro «Fichero nuevo». Crea proyectos, archivos de puntos y archivos de visuales y, con un proyecto abierto, croquis; un croquis nuevo siempre forma parte del proyecto. En «Fichero nuevo», el campo **Ubicación** no se puede modificar. La web permite tener abierto un único proyecto a la vez, así que **Incluir en el proyecto** añade el archivo a ese proyecto; Topcal21 para Windows permite elegir uno de los proyectos abiertos. El cuadro comprueba el nombre antes de abrir «Fichero de puntos nuevo» o «Fichero de visuales nuevo», y rechaza un nombre que coincide con un archivo de la carpeta o con un documento abierto. Topcal21 para Windows comprueba únicamente los archivos del proyecto, después de que el usuario acepta «Fichero de puntos nuevo» o «Fichero de visuales nuevo».
 * Los archivos se eligen entre los archivos subidos a [Mis archivos](mis-archivos.md); la web no lee archivos del disco del ordenador, salvo los archivos que se arrastran al cuadro «Proyecto nuevo» y a «Propiedades de proyecto», los archivos `.dat` de **Importar del escritorio…** y los archivos de las listas y librerías de códigos que se cargan con **Cargar...**.
 * Cada archivo puede medir hasta 20 MiB y cada cuenta puede ocupar hasta 200 MiB.
 * La web no importa archivos DIGI (BIN o ASCII), DXF ni DGN. Ver [Importar archivos de campo](importar-archivos-de-campo.md).

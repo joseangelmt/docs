@@ -1344,6 +1344,7 @@
           * [Duración mínima del desplazamiento animado (s)](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/duracion-minima-del-desplazamiento-animado.md)
           * [Duración máxima del desplazamiento animado (s)](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/duracion-maxima-del-desplazamiento-animado.md)
           * [Distancia máxima del desplazamiento animado](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/distancia-maxima-del-desplazamiento-animado.md)
+          * [Animar los cambios de zoom](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md)
           * [Cambiar resolución](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/cambiar-resolucion.md)
           * [Monitor a cambiar la resolución](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/monitor-a-cambiar-la-resolucion.md)
           * [Resolución](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/resolucion.md)

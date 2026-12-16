@@ -1,6 +1,6 @@
 # PLOT\_ZOOME
 <!-- id: rest-zoome -->
-<!-- origen: 510dd33923d4c38657ec7c9db01218820c284799 -->
+<!-- origen: f72fa2acef685711a63e921c9cd91d8598843a8a -->
 
 Applies an extended zoom to the photogrammetric window's images.
 
@@ -10,7 +10,7 @@ None.
 
 ## Notes
 
-Chooses the zoom factor that fits the entire left image in its view.
+Chooses the zoom factor that fits the entire left image in its view. With the [Animate zoom changes](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) option enabled, the photogrammetric window draws intermediate frames up to the new factor for up to 200 ms.
 
 Cursor movement depends on [Extended zoom](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ordenes-comunes-de-digi3d/zoom-extendido.md) in the configuration dialog:
 

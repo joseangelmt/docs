@@ -1,6 +1,6 @@
 # REST\_ZOOM\_OUT
 <!-- id: rest-zoomout -->
-<!-- origen: bdd6c9cb3c966dcb9fc72e66ed64b8ec4988ddf7 -->
+<!-- origen: 087eee45bfa2e89e7ba8326c6dc09247835c57bd -->
 
 Decreases the zoom factor of the photogrammetric window's images.
 
@@ -10,7 +10,7 @@ None.
 
 ## Notes
 
-Divides the zoom factor by 2.
+Divides the zoom factor by 2. With the [Animate zoom changes](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) option enabled, the photogrammetric window draws intermediate frames up to the new factor for up to 200 ms.
 
 The current zoom factor appears at the bottom of the photogrammetric window.
 

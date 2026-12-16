@@ -9,7 +9,7 @@ No admite parámetros.
 
 ## Observaciones
 
-Digi3D.AI memoriza los dos últimos factores de zoom que se aplican en la ventana fotogramétrica. La orden aplica el penúltimo factor memorizado. Esta aplicación se registra como un cambio de zoom, por lo que una nueva ejecución de la orden recupera el factor que había antes de la primera ejecución. La orden alterna entre los dos últimos factores de zoom memorizados, por ejemplo uno para ver detalles y otro para desplazarse por el modelo.
+Digi3D.AI memoriza los dos últimos factores de zoom que se aplican en la ventana fotogramétrica. La orden aplica el penúltimo factor memorizado. Esta aplicación se registra como un cambio de zoom, por lo que una nueva ejecución de la orden recupera el factor que había antes de la primera ejecución. Con la opción [Animar los cambios de zoom](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) activa, la ventana fotogramétrica dibuja, durante un máximo de 200 ms, fotogramas intermedios hasta el factor aplicado. La orden alterna entre los dos últimos factores de zoom memorizados, por ejemplo uno para ver detalles y otro para desplazarse por el modelo.
 
 Volver a aplicar el factor que ya es el último no cuenta como cambio de zoom. Así ocurre al abrir un modelo con el mismo factor con el que se cerró, al redibujar la ventana o, con [SINCRONIZAR\_ZOOMS](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/s/sincronizar-zooms.md) activada, al aplicar el zoom en el resto de vistas.
 

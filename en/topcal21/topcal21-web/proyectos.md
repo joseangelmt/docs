@@ -1,6 +1,6 @@
 # Projects
 <!-- id: topcal21-web-proyectos -->
-<!-- origen: cfc7637a43ee82f819967164a545edca91d6d335 -->
+<!-- origen: e69e9ee48317da117efbdf506224db2d6c8561de -->
 
 A Topcal21 web project is a `.prt` file that lists the point files (`.pts`), observation files (`.obs`) and sketch files (`.crq`) of the job, as in [Topcal21 for Windows](../estructura-de-archivos/fichero-de-proyecto.md). The project files are in a folder of [My files](mis-archivos.md). The Tools menu and bottom toolbar wizards, except "Closure of triangles", need an open project whose group is active in the project panel. "Closure of triangles" needs an observation file as the active document.
 
@@ -8,7 +8,7 @@ Files opened without a project (with **Open...**) appear in the **Other files** 
 
 ## Creating a project
 
-**File › New...** (**New** button) opens the "New file" dialog box, which lists the types Project, Points, Observations and, with a project open, Sketch. The **Points** and **Observations** types appear disabled with the text "Not available on the website": the website does not create individual point files or observation files. To create a sketch, see [Sketches](croquis.md#opening-and-creating-a-sketch).
+**File › New...** (**New** button) opens the "New file" dialog box, which lists the types Project, Points, Observations and, with a project open, Sketch. To create a point file or an observation file, see [Creating a point file or an observation file](#creating-a-point-file-or-an-observation-file). To create a sketch, see [Sketches](croquis.md#opening-and-creating-a-sketch).
 
 To create a project, choose the **Project** type and click **OK**. The website opens the "New project" dialog box:
 
@@ -18,6 +18,20 @@ To create a project, choose the **Project** type and click **OK**. The website o
 4. Click **Create**.
 
 The website creates the folder `Folder/Project name/` with the `.prt` file and the files in the list, and opens the project. If the folder already exists, the website does not create the project. The file list can be empty; files are added later with **Insert files...**.
+
+## Creating a point file or an observation file
+
+1. Choose **File › New...** and, in the "New file" dialog box, choose the **Points** or **Observations** type.
+2. Type the **File name** without the extension. The website adds `.pts` to a point file and `.obs` to an observation file. The name cannot contain the characters `\ / : * ? " < > |`.
+3. Select **Include into project** to add the file to the open project, in the project folder. If the check box is not selected or no project is open, the website adds the file to the **Other files** group, in the "Data default folder" of the [preferences](preferencias-instrumentos-y-sistemas-de-referencia.md). The **Folder** field shows the folder of the file and cannot be changed.
+4. Click **OK**. If the folder already contains a file with that name, if an open document has that path or if the file is included in a project that already contains a file of the same type with that name, the dialog box shows an error and stays open. If the name is valid, the website opens the "New Point file" or "New observation file" dialog box:
+   * Choose, in "New Point file", the **Reference system** in the list and the linear and angular **Units**.
+   * Choose, in "New observation file", the instrument in the **Instruments** list, the **Units** and the **Observation features**: the signal error and the station error, in mm, the refractive index and the prism pole accuracy, in gon.
+
+   **New...** adds a reference system or an instrument at the end of the list and **Edit...** changes the chosen one. After you add a reference system or an instrument with **New...**, no row of the list is chosen and **OK** is disabled until you choose a row.
+5. Click **OK**.
+
+The website saves in the preferences the chosen reference system or instrument, the units and, for an observation file, the observation features; when you open "New Point file" or "New observation file" again, the dialog box shows those values chosen. If you added or changed a reference system or an instrument, the website also saves the list of [reference systems or instruments](preferencias-instrumentos-y-sistemas-de-referencia.md). The new file, without points or observations, stays open as the active document with unsaved changes; to write it to "My files", use **Save** or **Save all**.
 
 ## Opening a project
 

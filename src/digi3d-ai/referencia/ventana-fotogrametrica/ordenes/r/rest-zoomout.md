@@ -9,7 +9,7 @@ No admite parámetros.
 
 ## Observaciones
 
-La orden divide el factor de zoom entre 2.
+La orden divide el factor de zoom entre 2. Con la opción [Animar los cambios de zoom](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) activa, la ventana fotogramétrica dibuja, durante un máximo de 200 ms, fotogramas intermedios hasta el factor nuevo.
 
 El factor de zoom activo en cada momento aparece en la parte inferior de la ventana fotogramétrica.
 

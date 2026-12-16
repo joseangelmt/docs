@@ -1,6 +1,6 @@
 # ZOOM\_MEMORY
 <!-- id: zoom-memoria -->
-<!-- origen: 08c7d514ee3ca381c892103ba215b7949f758e0b -->
+<!-- origen: 72f451a205a372c78daf661c37e4e3912c575243 -->
 
 Restores the photogrammetric window's previous zoom factor.
 
@@ -10,7 +10,7 @@ None.
 
 ## Notes
 
-Digi3D.AI remembers the last two zoom factors applied in the photogrammetric window. This command applies the second-to-last factor. That counts as a zoom change, so running it again restores the factor from before the first execution. It toggles between the last two factors, for example one for viewing detail and another for moving around the model.
+Digi3D.AI remembers the last two zoom factors applied in the photogrammetric window. This command applies the second-to-last factor. That counts as a zoom change, so running it again restores the factor from before the first execution. With the [Animate zoom changes](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md) option enabled, the photogrammetric window draws intermediate frames up to the new factor for up to 200 ms. The command toggles between the last two factors, for example one for viewing detail and another for moving around the model.
 
 Reapplying the most recent factor does not count as a zoom change. This occurs when opening a model with the same factor it had when closed, redrawing the window or, with [SYNC\_ZOOMS](/digi3d-ai/referencia/ventana-fotogrametrica/ordenes/s/sincronizar-zooms.md) enabled, applying zoom to the other views.
 
