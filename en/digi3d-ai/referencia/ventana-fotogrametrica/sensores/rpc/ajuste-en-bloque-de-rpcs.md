@@ -1,6 +1,6 @@
 # RPC Block Adjustment
 <!-- id: ajuste-en-bloque-de-rpcs -->
-<!-- origen: 139bab0c6929d7cda8f55ea1741190e8480c47cf -->
+<!-- origen: 8b0d049283d5196ab864e98d2e90fa734d4571a0 -->
 
 ![RPC Block Adjustment pane](../../../../../images/ajuste-en-bloque-de-rpcs.png)
 
@@ -65,13 +65,14 @@ The parameters the adjustment estimates depend on the measured points:
 
 | Measured points | Estimated parameters |
 | --- | --- |
-| Tie points only | Right-image shift (A0 and B0). The left image is not corrected. [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) does not apply. |
+| Tie points only, 1 or 2 measured in both images | Right-image shift (A0 and B0). The left image is not corrected. [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) does not apply. |
+| Tie points only, 3 or more measured in both images | Affine correction of both images. [Number of points to calculate](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md) does not apply. |
 | 1 ground control point and at least one tie point | Shift of both images. |
 | 2 or more ground control points, with or without tie points | Affine correction of both images, as without tie points; tie points enter as additional observations. |
 
 The **Number of points to calculate** threshold counts only measured ground control points.
 
-Without ground control points, the adjustment removes the Y parallax. A shift in the X parallax direction cannot be distinguished from an elevation change, so elevations keep the absolute error of the original RPCs.
+Without ground control points, the adjustment removes the Y parallax. A shift in the X parallax direction cannot be distinguished from an elevation change, so the adjustment keeps each tie point close to the point where the rays of its two measurements intersect with the original RPCs. The planimetric and altimetric accuracies of each tie point relative to the intersection calculated with the original RPCs are given, respectively, by the `PrecisionPlanimetricaPuntosPaso` (0.1 by default, in user measurement units) and `PrecisionAltimetricaPuntosPaso` (0.5 m by default) values of the [Digi3DNET.db configuration file](../../../archivos/valores-del-archivo-de-configuracion-digi3dnet.db.md). Elevations keep the absolute error of the original RPCs.
 
 ### Differences from Remove parallax
 
