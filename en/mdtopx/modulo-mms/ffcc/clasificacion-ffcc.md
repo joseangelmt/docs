@@ -50,6 +50,17 @@ The class of each element and its default, in [Railway classification LiDAR clas
 
 The code of each element and its default, in [Railway classification vector codes](codigos-vector-ffcc.md).
 
+## Railway vector
+
+In the **MMS** ribbon, **FFCC** group, **Railway vector** generates the vector data from an already classified point cloud, without changing it, with the same dialog box without the classification fields or the trajectory. If requested, also the alignment and the inventory database. It works with a file and with a project, like Railway classification.
+
+The tracks come from the classified rails, without the trajectory. It gives the same as Railway classification (the tracks, the sleepers, the catenary, the tunnels, the face of the platforms and that of the walls, the signals and their objects, and the street lights) from the points of their class, so it picks up the corrections made by hand and works with a point cloud classified by another program:
+
+* A platform or a wall with 2 m or more of its points moved to another class comes out split at that stretch. Gaps of 3 m or less with no points are skipped.
+* What is in the class of a signal, a track peg, a balise, a cable pit, a cabinet or a street light and no detector recognises (placed by hand, for example) comes out as a prism for each group of 10 points or more.
+
+Without the trajectory, the frame of the tracks is somewhat different: the ends of the platforms and of the walls may move up to 1 m from those of Railway classification, and the signals and the street lights, a few centimetres.
+
 ## The platforms
 
 A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.2 m wide or more and 20 m long or more, with its edge 5 m or less from the track axis. Its edge is searched from the track: a slot next to it, through which lower ground is seen, does not cut it, nor does what is seen under a platform overhanging its refuge; what is not a surface (a bush in front of the platform) is not platform. The face of the platform, from its edge to its foot, is platform. Its ends reach as far as its slab; at the border of a file, the platform continues in the next one.

@@ -15,7 +15,7 @@ Las herramientas asociadas con las nubes tomados en vías férreas del módulo M
 * [**Andenes**](buscar-andenes.md)
 * [**Inventario FFCC**](inventario-ffcc.md)
 * [**Clasificación FFCC**](clasificacion-ffcc.md): clasifica la nube de una línea férrea y genera su vectorial.
-* **Vectorial FFCC** (página pendiente): genera el vectorial desde una nube ya clasificada.
+* [**Vectorial FFCC**](clasificacion-ffcc.md#vectorial-ffcc): genera el vectorial desde una nube ya clasificada, sin cambiarla.
 * [**Gálibos FFCC**](galibos-ffcc.md): mide los gálibos de las vías en una nube ya clasificada (la tabla por PK, las secciones DXF como las de TuView y el informe).
 * [**Ajustar geometría de eje**](ajustar-geometria-de-eje.md): ajusta rectas, clotoides, curvas y acuerdos a las líneas de eje y genera el trazado, con su sección tipo y sus perfiles.
   * [**Informe del trazado**](informe-del-trazado.md): la precisión de cada parámetro y la bondad del ajuste.

@@ -49,6 +49,17 @@ La clase de cada elemento y la de por defecto, en [Clases LiDAR de la clasificac
 
 El código de cada elemento y el de por defecto, en [Códigos vector de la clasificación FFCC](codigos-vector-ffcc.md).
 
+## Vectorial FFCC
+
+En la cinta **MMS**, grupo **FFCC**, **Vectorial FFCC** genera el vectorial desde una nube ya clasificada, sin cambiarla, con el mismo cuadro de diálogo sin los campos de la clasificación ni la trayectoria. Si se piden, también el trazado y la base de datos del inventario. Sirve con un fichero y con un proyecto, como Clasificación FFCC.
+
+Las vías salen de los carriles clasificados, sin la trayectoria. Saca lo mismo que Clasificación FFCC (las vías, las traviesas, la catenaria, los túneles, la cara de los andenes y la de los muros, las señales y sus objetos, y las farolas) de los puntos de su clase, de modo que recoge las correcciones a mano y vale para una nube clasificada con otro programa:
+
+* Un andén o un muro con 2 m o más de sus puntos pasados a otra clase sale partido en ese tramo. Los huecos de 3 m o menos sin puntos se saltan.
+* Lo que está en la clase de una señal, un piquete, una baliza, una caja de registro, un armario o una farola y no reconoce ningún detector (puesto a mano, por ejemplo) sale como un prisma por cada grupo de 10 puntos o más.
+
+Sin la trayectoria, el marco de las vías es algo distinto: los extremos de los andenes y de los muros pueden moverse hasta 1 m respecto a los de Clasificación FFCC, y las señales y las farolas, unos centímetros.
+
 ## Los andenes
 
 Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el carril y de 1,2 m de ancho o más y de 20 m de largo o más, con su borde a 5 m o menos del eje de la vía. Su borde se busca desde la vía: una ranura junto a él, por la que se ve más abajo, no lo corta, ni lo que se ve debajo de un andén volado sobre su refugio; lo que no es una superficie (una mata delante del andén) no es andén. La cara del andén, de su borde al pie, es andén. Sus extremos llegan hasta donde llega su losa; en el borde de un fichero, el andén sigue en el de al lado.
