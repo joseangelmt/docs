@@ -1,0 +1,217 @@
+# CREA\_MDS
+<!-- id: crea-mds -->
+
+Calcula por correlación densa el modelo digital de superficies (MDS) del par estereoscópico cargado, en la zona común de las dos imágenes, en un rectángulo o en el interior de la zona delimitada por una línea cerrada seleccionada, lo guarda en un GeoTIFF y lo carga como archivo de referencia.
+
+La correlación densa compara las dos imágenes del par para obtener la altura de cada celda de una rejilla regular. El resultado es un ráster (imagen formada por celdas) de alturas en metros, con celdas cuadradas cuyo lado es el lado de celda indicado.
+
+## Parámetros
+
+La orden tiene cuatro formas. Digi3D.AI elige la forma según los parámetros escritos. Los parámetros se escriben después del nombre de la orden y de un signo de igual, separados por espacios; un texto con espacios va entre comillas. Los números decimales llevan punto como separador decimal.
+
+### Forma 1: sin parámetros
+
+```text
+CREA_MDS
+```
+
+Muestra el cuadro de diálogo **Crear MDS por correlación**, con los valores propuestos, y calcula con los valores que aceptes. Al aceptar el cuadro, los parámetros de la orden se sustituyen por los valores elegidos, en la forma 3.
+
+### Forma 2: sin alturas
+
+| Número de parámetro con `modelo` | Número de parámetro con `rectangulo` | Nombre | Descripción | Opcional |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | 1 | `zone` | `modelo` para la zona común de las dos imágenes, o `rectangulo` para un rectángulo | No |
+| No se escribe | 2 | `min_easting` | Este mínimo del rectángulo, en metros del sistema de referencia de coordenadas (SRC) del terreno | No |
+| No se escribe | 3 | `min_northing` | Norte mínimo del rectángulo, en metros del SRC del terreno | No |
+| No se escribe | 4 | `max_easting` | Este máximo del rectángulo, en metros del SRC del terreno | No |
+| No se escribe | 5 | `max_northing` | Norte máximo del rectángulo, en metros del SRC del terreno | No |
+| 2 | 6 | `cell_size` | Lado de celda, en metros | No |
+| 3 | 7 | `file` | Ruta del archivo GeoTIFF que se crea | No |
+
+Sin las alturas, la orden calcula las alturas mínima y máxima del terreno con el intervalo de alturas de los modelos digitales del terreno (MDT) cargados como archivos de referencia. Mide ese intervalo en una rejilla de 65 × 65 puntos sobre el rectángulo de la zona (con `modelo`, el rectángulo envolvente de la zona común de las dos imágenes) y lo amplía 50 m por debajo y por encima. Si ningún MDT cargado tiene alturas en ese rectángulo, usa el intervalo que propone el sensor (consulta [Valores propuestos](#valores-propuestos)). Sin el número de hilos, la orden usa el número de hilos del ordenador menos 1, y como mínimo 1.
+
+```text
+CREA_MDS=modelo 10 "c:\mds\par.tif"
+CREA_MDS=rectangulo 450000 4500000 451000 4501000 5 "c:\mds\zona.tif"
+```
+
+### Forma 3: con alturas e hilos
+
+Los mismos parámetros que la forma 2, seguidos de tres más:
+
+| Número de parámetro con `modelo` | Número de parámetro con `rectangulo` | Nombre | Descripción | Opcional |
+| :--- | :--- | :--- | :--- | :--- |
+| 4 | 8 | `min_height` | Altura mínima del terreno de la zona, en metros | No |
+| 5 | 9 | `max_height` | Altura máxima del terreno de la zona, en metros | No |
+| 6 | 10 | `thread_count` | Número de hilos que calculan el MDS en paralelo | No |
+
+```text
+CREA_MDS=modelo 10 "c:\mds\par.tif" 600 900 7
+CREA_MDS=rectangulo 450000 4500000 451000 4501000 5 "c:\mds\zona.tif" 600 900 7
+```
+
+### Forma 4: zona delimitada por una línea cerrada
+
+| Número de parámetro | Nombre | Descripción | Opcional |
+| :--- | :--- | :--- | :--- |
+| 1 | `zone` | `poligono` | No |
+
+```text
+CREA_MDS=poligono
+```
+
+La orden pide que selecciones la línea cerrada que delimita la zona y, a continuación, muestra el cuadro de diálogo **Crear MDS por correlación**.
+
+### Valores válidos
+
+* El lado de celda es mayor que 0.
+* Con `rectangulo`, el este mínimo es menor que el este máximo y el norte mínimo es menor que el norte máximo.
+* La altura mínima es menor que la altura máxima.
+* El número de hilos está entre 1 y el número de hilos del ordenador, ambos incluidos.
+
+## Requisitos
+
+La orden termina con un mensaje de error si no se cumple alguno de estos requisitos:
+
+* La licencia incluye el módulo de fotogrametría.
+* Hay un par estereoscópico cargado en la ventana fotogramétrica, con un sensor que admite el cálculo: cámara cónica o satélite estereoscópico con coeficientes polinómicos racionales (RPC, *rational polynomial coefficients*).
+* El par está orientado:
+  * En una cámara cónica, el modelo tiene las dos cámaras, las dos imágenes y las orientaciones relativa y absoluta. La orientación relativa está calculada. La orientación absoluta está calculada, salvo que la relativa proceda de una aerotriangulación (Inpho, Espa, Summit, ContextCapture o PhotoScan). Si una cámara es analógica, su orientación interna está calculada.
+  * En un satélite estereoscópico, los dos RPC y la orientación absoluta están cargados.
+* El modelo no se está modificando: con una cámara cónica, no hay ninguna orientación en curso y el panel **Modificar parámetros del modelo** está cerrado; con un satélite estereoscópico, el panel **Ajuste en bloque de RPCs** está cerrado.
+* El SRC del terreno del modelo es un SRC proyectado cuya unidad lineal es 1 metro y que tiene un código EPSG (el código del registro de sistemas de referencia de la autoridad EPSG) entre 1 y 65535, ambos incluidos. Es el SRC de la orientación absoluta; si esta no tiene SRC o su SRC horizontal es local, es el SRC horizontal del dibujo.
+
+La tabla de [errores](#errores) contiene los mensajes que muestra la orden y qué hacer en cada caso.
+
+## Cuadro de diálogo Crear MDS por correlación
+
+Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
+
+* **Zona**: **Zona común de las dos imágenes** o **Rectángulo**. Con la forma 4 solo contiene **Línea cerrada seleccionada** y está deshabilitada.
+* **Este mínimo**, **Norte mínimo**, **Este máximo** y **Norte máximo**: límites del rectángulo, en metros del SRC del terreno. Están habilitados solo si **Zona** es **Rectángulo**.
+* **Lado de celda (m)**: lado de cada celda del MDS, en metros.
+* **Altura mínima (m)** y **Altura máxima (m)**: intervalo de alturas del terreno de la zona, en metros. La correlación busca las alturas dentro de este intervalo: el cálculo divide la rejilla en teselas (partes que se calculan por separado), puede acotar y ampliar el intervalo de cada tesela, pero el intervalo de alturas de cada tesela permanece dentro del intervalo indicado. Debajo de estas casillas, un texto indica de dónde proceden los valores propuestos.
+* **Número de hilos**: número de hilos que calculan el MDS en paralelo.
+* **Archivo GeoTIFF**: ruta del archivo que se crea. El botón **...** abre un cuadro para elegir la ruta de un archivo TIFF.
+* **Aceptar**: comprueba los valores y empieza el cálculo. **Cancelar**: cierra el cuadro sin calcular.
+
+### Valores propuestos
+
+* **Zona**: la zona de la última ejecución de la orden con una zona distinta de la línea cerrada; si no hay ninguna, **Zona común de las dos imágenes**.
+* **Rectángulo**: el rectángulo guardado para el modelo cargado, si es válido; si no, el rectángulo envolvente de la zona común de las dos imágenes, calculada a la altura media del intervalo de alturas guardado o propuesto por el sensor (a una altura de 0 m si no hay ningún intervalo disponible). Con la forma 4, el rectángulo envolvente de la línea seleccionada.
+* **Lado de celda**: el último guardado para el modelo cargado. Si no hay ninguno, cuatro veces la raíz cuadrada del área que cubre en el terreno el píxel central de la imagen izquierda, a la altura media del intervalo de alturas guardado o propuesto por el sensor (a una altura de 0 m si no hay ningún intervalo disponible). El resultado de multiplicar por cuatro la raíz cuadrada se redondea al valor más próximo, en escala logarítmica, de la serie 1, 2, 2,5, 5 y 10 multiplicada por una potencia de 10. Si no se puede calcular el lado de celda, se propone 1 m.
+* **Alturas**, por orden de prioridad: las últimas guardadas para el modelo cargado; el intervalo de alturas de los MDT cargados como archivos de referencia en el rectángulo de la zona propuesta, ampliado 50 m por debajo y por encima; el intervalo que propone el sensor. Si no hay ninguno, las casillas están vacías y el texto pide escribir las alturas.
+* **Archivo GeoTIFF**: la última ruta guardada para el modelo cargado. Si no hay ninguna, la ruta formada por el directorio de trabajo del modelo, el nombre del modelo, `_mds_`, el lado de celda propuesto y `m.tif`; por ejemplo, `par01_mds_10m.tif` para el modelo `par01` y un lado de celda de 10 m.
+* **Número de hilos**: el último guardado, si está entre 1 y el número de hilos del ordenador; si no, el número de hilos del ordenador menos 1, y como mínimo 1.
+
+El intervalo que propone el sensor es el siguiente:
+
+* Con una cámara cónica, el intervalo de las coordenadas Z de los puntos de la orientación absoluta que usan la coordenada Z, ampliado 50 m por debajo y por encima. Sin esos puntos, el sensor no propone ningún intervalo.
+* Con un satélite estereoscópico, el intervalo de alturas que comparten los dos RPC, convertido a coordenada Z del terreno con la orientación absoluta.
+
+Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cuatro formas. Las formas 2 y 3 no usan los valores guardados: usan los parámetros escritos.
+
+## Cálculo
+
+1. La orden determina la zona: con **Zona común de las dos imágenes**, la intersección de las huellas de las dos imágenes en el terreno a la altura media del intervalo de alturas; con **Rectángulo**, el rectángulo escrito; con la línea cerrada, el interior de la línea.
+2. La orden crea una rejilla que cubre el rectángulo envolvente de la zona y está alineada con los múltiplos del lado de celda: el borde oeste es el mayor múltiplo del lado de celda menor o igual que el este mínimo, y el borde norte es el menor múltiplo mayor o igual que el norte máximo. El ancho es el menor número entero de celdas que llega al este máximo, y el alto, el menor número entero de celdas que llega al norte mínimo.
+3. Un cuadro de diálogo de progreso muestra las etapas del cálculo.
+4. Cuando el cálculo finaliza correctamente, la orden intenta cargar el archivo GeoTIFF como archivo de referencia y muestra el informe del cálculo.
+
+Al cargar el archivo GeoTIFF, con las formas 1 y 4 el programa puede mostrar el cuadro de parámetros de importación del formato si el importador lo pide. Este cuadro no aparece en modo desatendido ni si ya hay parámetros predeterminados guardados para el formato. Si cancelas el cuadro, el archivo no se carga y la orden muestra el informe igualmente. Con las formas 2 y 3 no aparece ningún cuadro de parámetros de importación. Si el programa ya tiene cargado como archivo de referencia un archivo con la misma ruta y el mismo importador, muestra un aviso de error y no lo carga otra vez.
+
+Mientras la orden tiene abierto el cuadro de parámetros o el de progreso, Digi3D.AI no ejecuta otras órdenes, no cambia de modelo ni ejecuta herramientas de los agentes de IA, y aplaza el cierre del programa hasta que termina la orden.
+
+El origen del píxel de las imágenes se toma de la opción [Origen del píxel](/digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/origen-del-pixel.md).
+
+### Cuadro de diálogo Calculando el MDS
+
+* **Texto de la etapa**: etapa en curso. Las etapas son **Lectura de los niveles de vista general de las imágenes**, **Cálculo de los puntos del terreno**, **Cálculo de las teselas del MDS** y **Escritura del GeoTIFF del MDS**.
+* **Barra de la etapa** y **Progreso total**: progreso de la etapa en curso y del cálculo completo.
+* **Cancelar** o **Esc**: solicita la cancelación, deshabilita el botón y cambia el título del cuadro a «Cancelando el cálculo del MDS...». El cuadro se cierra cuando el cálculo se detiene. **Enter** no cierra el cuadro.
+
+La orden escribe el resultado en `<archivo>.tmp`, junto al archivo GeoTIFF indicado. Al finalizar correctamente el cálculo, la orden renombra `<archivo>.tmp` con la ruta del GeoTIFF indicado y sustituye el GeoTIFF de destino si ya existe. Si cancelas o el cálculo falla, el archivo GeoTIFF no cambia y se elimina `<archivo>.tmp`.
+
+### Archivo GeoTIFF
+
+* Ráster de 32 bits en coma flotante, con las alturas en metros, en teselas de 512 × 512 celdas (estas teselas del archivo no son las teselas de cálculo del informe), comprimido con Deflate. Si el MDS ocupa más de 2 GiB sin comprimir, el archivo usa el formato BigTIFF.
+* Georreferencia: la esquina noroeste de la rejilla y celdas cuadradas de lado igual al lado de celda, con el código EPSG del SRC del terreno. Si el SRC vertical tiene código EPSG, el archivo contiene ese código y el metro como unidad vertical. El SRC vertical es el de la orientación absoluta, si esta tiene un SRC compuesto con parte vertical, o, si no, el SRC vertical del dibujo.
+* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor. Con la zona común y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, el cálculo cubre todas las celdas de la rejilla, también las que quedan fuera del rectángulo.
+* Si el archivo se puede importar, se carga como archivo de referencia al terminar.
+
+### Informe final
+
+Cuando el cálculo finaliza correctamente, la barra de mensajes muestra «MDS calculado» y un cuadro de mensaje muestra:
+
+* Ruta del archivo GeoTIFF.
+* Tiempo del cálculo, en segundos, desde la lectura de los niveles de vista general hasta la escritura del archivo.
+* Porcentaje de celdas de la rejilla con altura.
+* Número de teselas calculadas, divididas, descartadas y recalculadas. El cálculo divide la rejilla en teselas de 256 × 256 celdas.
+  * Calculadas: teselas y subteselas calculadas. Una tesela recalculada cuenta una vez.
+  * Divididas: teselas que el cálculo divide en cuatro subteselas porque el residuo máximo de la rectificación de la tesela supera el valor admitido o porque la estimación de memoria de la tesela supera el presupuesto de memoria.
+  * Descartadas: teselas cuyo residuo máximo de rectificación supera el valor admitido y que no se pueden dividir. Sus celdas quedan sin altura.
+  * Recalculadas: teselas y subteselas que el cálculo vuelve a calcular con el intervalo de alturas ampliado. El cálculo amplía un extremo del intervalo 30 m, sin salir del intervalo de alturas de la zona, si al menos el 3 % de las celdas con altura de la tesela está a 1 m o menos de ese extremo. Cada tesela se recalcula como máximo 3 veces.
+* Número de puntos del terreno que la orden calcula antes de las teselas para acotar el intervalo de alturas de cada tesela.
+
+Si cancelas el cálculo, la orden muestra «Se ha cancelado el cálculo del MDS.» en la barra de mensajes y en un cuadro de mensaje.
+
+## Errores
+
+La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, salvo las excepciones que se indican después de la tabla. Los mensajes sobre una imagen añaden, en una línea nueva, el detalle del error si lo hay.
+
+| Mensaje | Qué hacer |
+| :--- | :--- |
+| Para calcular un MDS, la licencia tiene que incluir el módulo de fotogrametría. | Utiliza una llave de protección con el módulo de fotogrametría. |
+| Los parámetros de la orden no corresponden a ninguna de sus formas. | Escribe los parámetros de una de las cuatro formas. |
+| No hay ningún par estereoscópico cargado en la ventana fotogramétrica. | Carga un modelo en la ventana fotogramétrica. |
+| El sensor del par cargado no permite calcular un MDS por correlación. | Utiliza un modelo de cámara cónica o de satélite estereoscópico. |
+| La geometría seleccionada no es una línea cerrada con tres vértices como mínimo. | Selecciona una línea cerrada con tres vértices como mínimo y con superficie; la orden sigue pidiendo la línea. |
+| El lado de celda tiene que ser mayor que 0. | Escribe un lado de celda mayor que 0. |
+| El este y el norte mínimos del rectángulo tienen que ser menores que los máximos. | Corrige los límites del rectángulo. |
+| La altura mínima tiene que ser menor que la máxima. | Corrige las alturas. |
+| No hay alturas para la zona: ningún MDT cargado tiene alturas en la zona y el sensor no propone ninguna. Añade a los parámetros la altura mínima, la altura máxima y el número de hilos. | Usa la forma 3, o carga un MDT que cubra la zona. |
+| Escribe la ruta del archivo GeoTIFF del MDS. | Escribe la ruta en el cuadro de diálogo. |
+| El número de hilos tiene que estar entre 1 y N, ambos incluidos. | Escribe un número de hilos entre 1 y el número de hilos del ordenador (N). |
+| Las huellas de las dos imágenes no se solapan a la altura media de la zona. | Comprueba las alturas mínima y máxima: la orden calcula las huellas de las imágenes a la media de las alturas mínima y máxima. |
+| La rejilla del MDS no es válida: la zona no tiene superficie, o tiene más de 2.147.483.647 celdas de ancho o de alto. | Si la zona es muy grande, aumenta el lado de celda o reduce la zona. |
+| No se puede abrir la imagen *nombre*: no existe, su formato no está admitido o está dañada. | Comprueba que la imagen existe y tiene un formato admitido. |
+| La imagen *nombre* es un TIFF organizado en tiras, que el cálculo del MDS no lee. Conviértela a un TIFF teselado. | Convierte la imagen a un TIFF teselado. |
+| No se puede leer la imagen remota *nombre*. | Comprueba la dirección de la imagen y la conexión con el servidor; el detalle del error aparece en la línea siguiente. |
+| Falló la lectura de los datos de la imagen *nombre*. | Lee el detalle del error de la línea siguiente, si lo hay, y comprueba que la imagen no está dañada. |
+| No se pudo escribir el GeoTIFF del MDS: *motivo* | Comprueba que la carpeta existe, que puedes escribir en ella y que hay espacio libre. |
+| Error al calcular el MDS: *motivo* | Comunica el motivo al soporte de Digi21. |
+| No hay memoria suficiente para calcular el MDS. | Cierra otros programas, reduce la zona o aumenta el lado de celda. |
+| El cálculo del MDS se ha detenido porque falló la lectura de una imagen: *motivo* | Comprueba que las imágenes están accesibles y no están dañadas. |
+| No se puede calcular el modelo digital de superficies mientras hay una orientación del modelo en curso. Termina o cancela la orientación y vuelve a ejecutar la orden. | Termina o cancela la orientación. |
+| No se puede calcular el modelo digital de superficies mientras está abierto el panel Modificar parámetros del modelo. Acepta o cancela los cambios y vuelve a ejecutar la orden. | Acepta o cancela los cambios del panel. |
+| No se puede calcular el modelo digital de superficies mientras está abierto el panel Ajuste en bloque de RPCs. Acepta o cancela el ajuste y vuelve a ejecutar la orden. | Acepta o cancela el ajuste del panel. |
+| No se puede calcular el modelo digital de superficies porque el modelo no tiene cargadas las dos cámaras, la orientación relativa, la orientación absoluta y las dos imágenes. | Abre un modelo que tenga cargadas las dos cámaras, las dos orientaciones y las dos imágenes. |
+| No se puede calcular el modelo digital de superficies porque al modelo le falta el RPC de alguna de las dos imágenes o la orientación absoluta. | Carga el RPC o la orientación absoluta que falta. |
+| No se puede calcular el modelo digital de superficies porque la orientación interna de una cámara analógica del modelo no está calculada. Mide las marcas fiduciales de las dos imágenes. | Mide las marcas fiduciales. |
+| No se puede calcular el modelo digital de superficies porque la orientación relativa del modelo no está calculada. | Calcula la orientación relativa. |
+| No se puede calcular el modelo digital de superficies porque la orientación absoluta del modelo no está calculada, así que el modelo no está en coordenadas del terreno. | Calcula la orientación absoluta. |
+| No se puede calcular el modelo digital de superficies porque la coordenada Z de cámara del origen del modelo no es finita o es cero. Revisa las orientaciones del modelo. | Revisa las orientaciones. |
+| No se puede calcular el modelo digital de superficies porque las coordenadas del terreno del centro de proyección de una cámara no son válidas. Revisa las orientaciones del modelo. | Revisa las orientaciones. |
+| No se puede calcular el modelo digital de superficies porque el sistema de referencia de coordenadas del terreno del modelo no es un sistema proyectado en metros con código EPSG. | Con un satélite estereoscópico, asigna a la orientación absoluta un SRC proyectado en metros con código EPSG o, si su SRC es local o no tiene SRC, asígnaselo al dibujo. |
+| No se puede calcular el modelo digital de superficies porque el sistema de referencia de coordenadas del terreno del modelo no es un sistema proyectado en metros con código EPSG. El sistema es el de la orientación absoluta o, si la orientación absoluta no define uno, el del dibujo o el del proyecto. | Con una cámara cónica, asigna a la orientación absoluta un SRC proyectado en metros con código EPSG o, si su SRC es local o no tiene SRC, asígnaselo al dibujo. |
+| Ocurrió un error inesperado al crear la geometría del par para calcular el modelo digital de superficies. | Comunica el error al soporte de Digi21. |
+| Ocurrió un error inesperado al crear la geometría del par para calcular el modelo digital de superficies: *motivo* | Comunica el motivo al soporte de Digi21. |
+
+Excepciones a la regla de que la orden muestra cada error en la barra de mensajes y en un cuadro de mensaje:
+
+* El mensaje «La geometría seleccionada no es una línea cerrada con tres vértices como mínimo.» aparece solo en la barra de mensajes, y la orden sigue esperando la selección de la línea.
+* Si el cuadro de diálogo **Crear MDS por correlación** no admite los valores, muestra un cuadro de mensaje con el error y permanece abierto. Esto ocurre con los mensajes «Escribe la ruta del archivo GeoTIFF del MDS.», «El lado de celda tiene que ser mayor que 0.», «El este y el norte mínimos del rectángulo tienen que ser menores que los máximos.» y «La altura mínima tiene que ser menor que la máxima.». Cuando los provoca el cuadro de diálogo, estos mensajes no aparecen en la barra de mensajes. Si el número de hilos no está entre 1 y el número de hilos del ordenador, el cuadro de diálogo muestra el mensaje estándar que pide un número entero entre esos dos valores.
+
+## Características de la orden
+
+| Tipo de orden | [Orden interactiva](/digi3d-ai/referencia/ordenes/ordenes-interactivas.md) |
+| :--- | :--- |
+| Repite automáticamente | No |
+| Opción del menú donde aparece la orden | MDT/Crear MDS por correlación... |
+| Barra de herramientas en la que aparece la orden | Triangulación |
+| Extensión | DigiNG.OrdenesMDT.dll |
+| Implementación | Nativa |
+| Variables relacionadas | No tiene variables relacionadas |
+| Órdenes relacionadas | [CREA\_DEM](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crea-dem.md) |
+| Nombre interno | {082166F9-DF72-44F5-A637-EE0E41BD4972} |

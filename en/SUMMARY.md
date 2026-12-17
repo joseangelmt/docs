@@ -299,6 +299,7 @@
           * [CREAR\_TRAMOS\_PARA\_UNIR\_CURVAS](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crear-tramos-para-unir-curvas.md)
           * [CREATE\_BBDD\_VIEW](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crear-vista-bbdd.md)
           * [CREATE\_DEM](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crea-dem.md)
+          * [CREATE\_DSM](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crea-mds.md)
           * [CREA\_TAREAS\_CON\_AREAS\_INFERIOR\_A\_VALOR](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/crea-tareas-con-areas-inferior-a-valor.md)
           * [INTERSECTION](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/cruce.md)
           * [SQUARES](digi3d-ai/referencia/ventana-de-dibujo/ordenes/c/cuadros.md)
