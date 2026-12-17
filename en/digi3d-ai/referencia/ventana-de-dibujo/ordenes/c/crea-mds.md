@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: bbdd024a47327cfb3b676f23bdf9b125fb27757b -->
+<!-- origen: c8cf80f0df4c2565ab993fe2d06998cfe2a8aa55 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -77,7 +77,7 @@ CREATE_DSM=modelo 10 "c:\mds\par.tif" 600 900 7 1
 CREATE_DSM=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
 ```
 
-Forms 2 and 3 do not write the point cloud.
+Forms 2 and 3 do not write the point cloud and do not change the value of the **Point cloud with the colour of the left image** check box that the program saves for the next run.
 
 ### Valid values
 
@@ -111,7 +111,7 @@ Form 1 and form 4 display this dialog box.
 * **Minimum height (m)** and **Maximum height (m)**: terrain height range of the area, in meters. The matching searches for heights within this range: the calculation divides the grid into tiles (parts that are calculated separately), can narrow and extend the range of each tile, but the height range of each tile remains within the range you specify. Below these boxes, a text indicates where the proposed values come from.
 * **Number of threads**: number of threads that calculate the DSM in parallel.
 * **GeoTIFF file**: path of the file to create. The **...** button opens a dialog box to choose the path of a TIFF file.
-* **Point cloud with the colour of the left image**: if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)).
+* **Point cloud with the colour of the left image**: if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)). If the LAS file already exists, the **OK** button asks "The file *path* already exists. Do you want to replace it?": with **Yes** the dialog box closes and the command replaces the LAS file when the calculation completes successfully; with **No** the dialog box stays open. The dialog box for choosing the GeoTIFF file warns only that the GeoTIFF exists, not the LAS file.
 * **OK**: checks the values and starts the calculation. **Cancel**: closes the dialog box without calculating.
 
 ### Proposed values
@@ -129,7 +129,7 @@ The range proposed by the sensor is as follows:
 * With a perspective camera, the range of the Z coordinates of the points of the absolute orientation that use the Z coordinate, extended by 50 m below and above. Without such points, the sensor proposes no range.
 * With a stereo satellite, the height range shared by the two RPCs, converted to terrain Z coordinate with the absolute orientation.
 
-After validating the parameters and before calculating the area and the grid, the command saves for the next run the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the file path, and, with the **Rectangle** area, the rectangle. The command saves these values with the five forms. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
+After validating the parameters and before calculating the area and the grid, the command saves for the next run the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the file path, and, with the **Rectangle** area, the rectangle. The command saves these values with the five forms, except for the value that determines whether the point cloud is written: with forms 1 and 4 it saves the value of the **Point cloud with the colour of the left image** check box, with form 5 it saves the value of the `colored_point_cloud` parameter, and with forms 2 and 3, which do not have that value, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
 
 ## Calculation
 
@@ -151,6 +151,13 @@ The pixel origin of the images is taken from the [Pixel origin](/digi3d-ai/refer
 * **Cancel** or **Esc**: requests cancellation, disables the button, and changes the dialog box title to "Cancelling the DSM calculation...". The dialog box closes when the calculation stops. **Enter** does not close the dialog box.
 
 The command writes the result to `<file>.tmp`, next to the specified GeoTIFF file. When the calculation completes successfully, the command renames `<file>.tmp` to the specified GeoTIFF path, replacing the destination GeoTIFF if it already exists. If you cancel or the calculation fails, the GeoTIFF file does not change and `<file>.tmp` is deleted.
+
+If point cloud output is enabled, after creating the grid and before calculating the heights, the command checks the following two conditions. If either condition fails, the command displays the corresponding error and does not start calculating the heights.
+
+* The number of cells of the grid (width times height) does not exceed 4,294,967,295, the maximum number of points of a LAS 1.2 file. The number of grid cells is an upper bound on the number of points, because the command does not generate points for cells without a height or for cells outside the area.
+* If the LAS file already exists, it can be opened for writing. If it cannot, for example because it is open in Digi3D.AI, the command displays the point cloud write error with the system reason.
+
+With form 5 and `colored_point_cloud` set to `1`, the command replaces the existing LAS file without asking for confirmation, as it does with the GeoTIFF.
 
 With the point cloud, the command calculates the color of the points and writes them to `<cloud>.tmp` during the **Calculating the DSM tiles** stage, each time a row of tiles is finished. When the calculation completes successfully, the command first renames `<file>.tmp` to the specified GeoTIFF path and then renames `<cloud>.tmp` to the point cloud path, replacing the destination point cloud if it already exists. If you cancel or the calculation fails, the destination point cloud does not change and `<cloud>.tmp` is deleted. If renaming the point cloud fails after the GeoTIFF has been renamed, the GeoTIFF remains written, the command displays the point cloud error, and it does not load the GeoTIFF.
 
@@ -219,8 +226,8 @@ The command displays each error in the message bar and in a message box, except 
 | Error calculating the DSM: *reason* | Report the reason to Digi21 support. |
 | There is not enough memory to calculate the DSM. | Close other programs, reduce the area, or increase the cell size. |
 | The DSM calculation stopped because reading an image failed: *reason* | Check that the images are accessible and not damaged. |
-| The LAS point cloud could not be written: *path*: *reason* | Check that the folder exists, that you can write to it, and that there is free space. |
-| The point cloud has more than 4,294,967,295 points, the maximum of a LAS 1.2 file. Increase the cell size or reduce the area. | Increase the cell size or reduce the area. |
+| The LAS point cloud could not be written: *path*: *reason* | Check that the folder exists, that you can write to it, and that there is free space. Before calculating the heights, the command displays this error if another program (for example, Digi3D.AI) prevents the existing LAS file from being opened for writing: close the file in that program and run the command again. |
+| The point cloud has more than 4,294,967,295 points, the maximum of a LAS 1.2 file. Increase the cell size or reduce the area. | Increase the cell size or reduce the area. Before calculating the heights, the command displays this error if the number of grid cells exceeds 4,294,967,295. |
 | The DSM calculation stopped because reading the left image to colour the point cloud failed: *reason* | Check that the left image is accessible and not damaged. The reason is one of the messages about an image in this table. |
 | The digital surface model cannot be calculated while an orientation of the model is in progress. Finish or cancel the orientation and run the command again. | Finish or cancel the orientation. |
 | The digital surface model cannot be calculated while the Modify model parameters panel is open. Accept or cancel the changes and run the command again. | Accept or cancel the changes in the pane. |

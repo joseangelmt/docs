@@ -76,7 +76,7 @@ CREA_MDS=modelo 10 "c:\mds\par.tif" 600 900 7 1
 CREA_MDS=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
 ```
 
-Las formas 2 y 3 no escriben la nube de puntos.
+Las formas 2 y 3 no escriben la nube de puntos y no cambian el valor de la casilla **Nube de puntos con el color de la imagen izquierda** que el programa guarda para la próxima vez.
 
 ### Valores válidos
 
@@ -110,7 +110,7 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 * **Altura mínima (m)** y **Altura máxima (m)**: intervalo de alturas del terreno de la zona, en metros. La correlación busca las alturas dentro de este intervalo: el cálculo divide la rejilla en teselas (partes que se calculan por separado), puede acotar y ampliar el intervalo de cada tesela, pero el intervalo de alturas de cada tesela permanece dentro del intervalo indicado. Debajo de estas casillas, un texto indica de dónde proceden los valores propuestos.
 * **Número de hilos**: número de hilos que calculan el MDS en paralelo.
 * **Archivo GeoTIFF**: ruta del archivo que se crea. El botón **...** abre un cuadro para elegir la ruta de un archivo TIFF.
-* **Nube de puntos con el color de la imagen izquierda**: si la casilla está activada, la orden escribe también la nube de puntos LAS (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)).
+* **Nube de puntos con el color de la imagen izquierda**: si la casilla está activada, la orden escribe también la nube de puntos LAS (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)). Si el archivo LAS ya existe, el botón **Aceptar** pregunta «El archivo *ruta* ya existe. ¿Quieres sustituirlo?»: con **Sí** el cuadro se cierra y la orden sustituye el archivo LAS al finalizar correctamente el cálculo; con **No** el cuadro sigue abierto. El cuadro para elegir el archivo GeoTIFF avisa solo de que existe el GeoTIFF, no el archivo LAS.
 * **Aceptar**: comprueba los valores y empieza el cálculo. **Cancelar**: cierra el cuadro sin calcular.
 
 ### Valores propuestos
@@ -128,7 +128,7 @@ El intervalo que propone el sensor es el siguiente:
 * Con una cámara cónica, el intervalo de las coordenadas Z de los puntos de la orientación absoluta que usan la coordenada Z, ampliado 50 m por debajo y por encima. Sin esos puntos, el sensor no propone ningún intervalo.
 * Con un satélite estereoscópico, el intervalo de alturas que comparten los dos RPC, convertido a coordenada Z del terreno con la orientación absoluta.
 
-Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos, si se escribe la nube de puntos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cinco formas. Las formas 2, 3 y 5 no usan los valores guardados: usan los parámetros escritos.
+Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos, si se escribe la nube de puntos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cinco formas, salvo el valor que indica si se escribe la nube de puntos: con las formas 1 y 4 guarda el valor de la casilla **Nube de puntos con el color de la imagen izquierda**, con la forma 5 guarda el valor del parámetro `colored_point_cloud`, y con las formas 2 y 3, que no tienen ese valor, conserva el valor guardado. Las formas 2, 3 y 5 no usan los valores guardados: usan los parámetros escritos.
 
 ## Cálculo
 
@@ -150,6 +150,13 @@ El origen del píxel de las imágenes se toma de la opción [Origen del píxel](
 * **Cancelar** o **Esc**: solicita la cancelación, deshabilita el botón y cambia el título del cuadro a «Cancelando el cálculo del MDS...». El cuadro se cierra cuando el cálculo se detiene. **Enter** no cierra el cuadro.
 
 La orden escribe el resultado en `<archivo>.tmp`, junto al archivo GeoTIFF indicado. Al finalizar correctamente el cálculo, la orden renombra `<archivo>.tmp` con la ruta del GeoTIFF indicado y sustituye el GeoTIFF de destino si ya existe. Si cancelas o el cálculo falla, el archivo GeoTIFF no cambia y se elimina `<archivo>.tmp`.
+
+Si está activada la escritura de la nube de puntos, después de crear la rejilla y antes de calcular las alturas, la orden comprueba las dos condiciones siguientes. Si alguna condición falla, la orden muestra el error correspondiente y no inicia el cálculo de las alturas.
+
+* El número de celdas de la rejilla (ancho por alto) no supera 4.294.967.295, el máximo de puntos de un archivo LAS 1.2. El número de celdas de la rejilla es una cota superior del número de puntos, porque la orden no genera puntos para las celdas sin altura ni para las celdas situadas fuera de la zona.
+* Si el archivo LAS ya existe, se puede abrir para escribir. Si no se puede, por ejemplo porque está abierto en Digi3D.AI, la orden muestra el error de escritura de la nube con el motivo del sistema.
+
+Con la forma 5 y `colored_point_cloud` igual a `1`, la orden sustituye el archivo LAS existente sin pedir confirmación, igual que el GeoTIFF.
 
 Con la nube de puntos, la orden calcula el color de los puntos y los escribe en `<nube>.tmp` durante la etapa **Cálculo de las teselas del MDS**, cada vez que termina una fila de teselas. Al finalizar correctamente el cálculo, la orden renombra primero `<archivo>.tmp` con la ruta del GeoTIFF indicado y después `<nube>.tmp` con la ruta de la nube, y sustituye la nube de destino si ya existe. Si cancelas o el cálculo falla, la nube de destino no cambia y se elimina `<nube>.tmp`. Si falla el renombrado de la nube después del renombrado del GeoTIFF, el GeoTIFF queda escrito, la orden muestra el error de la nube y no carga el GeoTIFF.
 
@@ -218,8 +225,8 @@ La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, s
 | Error al calcular el MDS: *motivo* | Comunica el motivo al soporte de Digi21. |
 | No hay memoria suficiente para calcular el MDS. | Cierra otros programas, reduce la zona o aumenta el lado de celda. |
 | El cálculo del MDS se ha detenido porque falló la lectura de una imagen: *motivo* | Comprueba que las imágenes están accesibles y no están dañadas. |
-| No se pudo escribir la nube de puntos LAS: *ruta*: *motivo* | Comprueba que la carpeta existe, que puedes escribir en ella y que hay espacio libre. |
-| La nube de puntos tiene más de 4.294.967.295 puntos, el máximo de un archivo LAS 1.2. Aumenta el lado de celda o reduce la zona. | Aumenta el lado de celda o reduce la zona. |
+| No se pudo escribir la nube de puntos LAS: *ruta*: *motivo* | Comprueba que la carpeta existe, que puedes escribir en ella y que hay espacio libre. Antes de calcular las alturas, la orden muestra este error si otro programa (por ejemplo, Digi3D.AI) impide abrir el archivo LAS existente para escritura: cierra el archivo en ese programa y ejecuta la orden otra vez. |
+| La nube de puntos tiene más de 4.294.967.295 puntos, el máximo de un archivo LAS 1.2. Aumenta el lado de celda o reduce la zona. | Aumenta el lado de celda o reduce la zona. Antes de calcular las alturas, la orden muestra este error si el número de celdas de la rejilla supera 4.294.967.295. |
 | El cálculo del MDS se ha detenido porque falló la lectura de la imagen izquierda para dar color a la nube de puntos: *motivo* | Comprueba que la imagen izquierda está accesible y no está dañada. El motivo es uno de los mensajes sobre una imagen de esta tabla. |
 | No se puede calcular el modelo digital de superficies mientras hay una orientación del modelo en curso. Termina o cancela la orientación y vuelve a ejecutar la orden. | Termina o cancela la orientación. |
 | No se puede calcular el modelo digital de superficies mientras está abierto el panel Modificar parámetros del modelo. Acepta o cancela los cambios y vuelve a ejecutar la orden. | Acepta o cancela los cambios del panel. |
