@@ -99,7 +99,7 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 ### Valores propuestos
 
 * **Zona**: la zona de la última ejecución de la orden con una zona distinta de la línea cerrada; si no hay ninguna, **Zona común de las dos imágenes**.
-* **Rectángulo**: el rectángulo guardado para el modelo cargado, si es válido; si no, el rectángulo envolvente de la zona común de las dos imágenes, calculada a la altura media del intervalo de alturas guardado o propuesto por el sensor (a una altura de 0 m si no hay ningún intervalo disponible). Con la forma 4, el rectángulo envolvente de la línea seleccionada.
+* **Rectángulo**: el rectángulo guardado para el modelo cargado, si es válido; si no, el rectángulo envolvente de la zona común de las dos imágenes, calculada en el intervalo de alturas guardado o propuesto por el sensor, entre su altura mínima y su altura máxima (a una altura de 0 m si no hay ningún intervalo disponible). Con la forma 4, el rectángulo envolvente de la línea seleccionada.
 * **Lado de celda**: el último guardado para el modelo cargado. Si no hay ninguno, cuatro veces la raíz cuadrada del área que cubre en el terreno el píxel central de la imagen izquierda, a la altura media del intervalo de alturas guardado o propuesto por el sensor (a una altura de 0 m si no hay ningún intervalo disponible). El resultado de multiplicar por cuatro la raíz cuadrada se redondea al valor más próximo, en escala logarítmica, de la serie 1, 2, 2,5, 5 y 10 multiplicada por una potencia de 10. Si no se puede calcular el lado de celda, se propone 1 m.
 * **Alturas**, por orden de prioridad: las últimas guardadas para el modelo cargado; el intervalo de alturas de los MDT cargados como archivos de referencia en el rectángulo de la zona propuesta, ampliado 50 m por debajo y por encima; el intervalo que propone el sensor. Si no hay ninguno, las casillas están vacías y el texto pide escribir las alturas.
 * **Archivo GeoTIFF**: la última ruta guardada para el modelo cargado. Si no hay ninguna, la ruta formada por el directorio de trabajo del modelo, el nombre del modelo, `_mds_`, el lado de celda propuesto y `m.tif`; por ejemplo, `par01_mds_10m.tif` para el modelo `par01` y un lado de celda de 10 m.
@@ -114,8 +114,8 @@ Después de validar los parámetros y antes de calcular la zona y la rejilla, la
 
 ## Cálculo
 
-1. La orden determina la zona: con **Zona común de las dos imágenes**, la intersección de las huellas de las dos imágenes en el terreno a la altura media del intervalo de alturas; con **Rectángulo**, el rectángulo escrito; con la línea cerrada, el interior de la línea.
-2. La orden crea una rejilla que cubre el rectángulo envolvente de la zona y está alineada con los múltiplos del lado de celda: el borde oeste es el mayor múltiplo del lado de celda menor o igual que el este mínimo, y el borde norte es el menor múltiplo mayor o igual que el norte máximo. El ancho es el menor número entero de celdas que llega al este máximo, y el alto, el menor número entero de celdas que llega al norte mínimo.
+1. La orden determina la zona. La zona común de las dos imágenes es la envolvente convexa de la unión de dos intersecciones de las huellas de las dos imágenes en el terreno: la intersección a la altura mínima del intervalo de alturas y la intersección a la altura máxima. Si las huellas solo se solapan a una de las dos alturas, la zona común es la intersección a esa altura. Con **Zona común de las dos imágenes**, la zona es la zona común. Con **Rectángulo**, la zona es la intersección del rectángulo escrito con la zona común. Con la línea cerrada, la zona es el interior de la línea.
+2. La orden crea una rejilla que cubre el rectángulo envolvente de la zona (con **Rectángulo**, el rectángulo escrito) y está alineada con los múltiplos del lado de celda: el borde oeste es el mayor múltiplo del lado de celda menor o igual que el este mínimo, y el borde norte es el menor múltiplo mayor o igual que el norte máximo. El ancho es el menor número entero de celdas que llega al este máximo, y el alto, el menor número entero de celdas que llega al norte mínimo.
 3. Un cuadro de diálogo de progreso muestra las etapas del cálculo.
 4. Cuando el cálculo finaliza correctamente, la orden intenta cargar el archivo GeoTIFF como archivo de referencia y muestra el informe del cálculo.
 
@@ -137,7 +137,7 @@ La orden escribe el resultado en `<archivo>.tmp`, junto al archivo GeoTIFF indic
 
 * Ráster de 32 bits en coma flotante, con las alturas en metros, en teselas de 512 × 512 celdas (estas teselas del archivo no son las teselas de cálculo del informe), comprimido con Deflate. Si el MDS ocupa más de 2 GiB sin comprimir, el archivo usa el formato BigTIFF.
 * Georreferencia: la esquina noroeste de la rejilla y celdas cuadradas de lado igual al lado de celda, con el código EPSG del SRC del terreno. Si el SRC vertical tiene código EPSG, el archivo contiene ese código y el metro como unidad vertical. El SRC vertical es el de la orientación absoluta, si esta tiene un SRC compuesto con parte vertical, o, si no, el SRC vertical del dibujo.
-* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor. Con la zona común y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, el cálculo cubre todas las celdas de la rejilla, también las que quedan fuera del rectángulo.
+* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor. Con la zona común, con **Rectángulo** y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
 * Si el archivo se puede importar, se carga como archivo de referencia al terminar.
 
 ### Informe final
@@ -173,7 +173,8 @@ La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, s
 | No hay alturas para la zona: ningún MDT cargado tiene alturas en la zona y el sensor no propone ninguna. Añade a los parámetros la altura mínima, la altura máxima y el número de hilos. | Usa la forma 3, o carga un MDT que cubra la zona. |
 | Escribe la ruta del archivo GeoTIFF del MDS. | Escribe la ruta en el cuadro de diálogo. |
 | El número de hilos tiene que estar entre 1 y N, ambos incluidos. | Escribe un número de hilos entre 1 y el número de hilos del ordenador (N). |
-| Las huellas de las dos imágenes no se solapan a la altura media de la zona. | Comprueba las alturas mínima y máxima: la orden calcula las huellas de las imágenes a la media de las alturas mínima y máxima. |
+| Las huellas de las dos imágenes no se solapan ni a la altura mínima ni a la altura máxima de la zona. | Comprueba las alturas mínima y máxima: la orden calcula las huellas de las imágenes a esas dos alturas. |
+| El rectángulo no se solapa con la zona común de las dos imágenes. | Corrige los límites del rectángulo para que se solape con la zona común de las dos imágenes. |
 | La rejilla del MDS no es válida: la zona no tiene superficie, o tiene más de 2.147.483.647 celdas de ancho o de alto. | Si la zona es muy grande, aumenta el lado de celda o reduce la zona. |
 | No se puede abrir la imagen *nombre*: no existe, su formato no está admitido o está dañada. | Comprueba que la imagen existe y tiene un formato admitido. |
 | La imagen *nombre* es un TIFF organizado en tiras, que el cálculo del MDS no lee. Conviértela a un TIFF teselado. | Convierte la imagen a un TIFF teselado. |

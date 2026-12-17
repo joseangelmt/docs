@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 234c155ac19a0289bb39cbec36543158b43dc8da -->
+<!-- origen: ed01c4562736fc0789f92bc51bae082294cdd93e -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file.
 
@@ -100,7 +100,7 @@ Form 1 and form 4 display this dialog box.
 ### Proposed values
 
 * **Area**: the area of the last run of the command with an area other than the closed line; if there is none, **Area shared by the two images**.
-* **Rectangle**: the rectangle saved for the loaded model, if it is valid; otherwise, the bounding rectangle of the area shared by the two images, calculated at the mean height of the saved height range or of the range proposed by the sensor (at a height of 0 m if neither range is available). With form 4, the bounding rectangle of the selected line.
+* **Rectangle**: the rectangle saved for the loaded model, if it is valid; otherwise, the bounding rectangle of the area shared by the two images, calculated over the saved height range or the range proposed by the sensor, between its minimum height and its maximum height (at a height of 0 m if neither range is available). With form 4, the bounding rectangle of the selected line.
 * **Cell size**: the last one saved for the loaded model. If there is none, four times the square root of the area that the central pixel of the left image covers on the terrain, at the mean height of the saved height range or of the range proposed by the sensor (at a height of 0 m if neither range is available), rounded to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10. If the cell size cannot be calculated, the proposed value is 1 m.
 * **Heights**, in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
 * **GeoTIFF file**: the last file path saved for the loaded model. If there is none, the path made of the working directory of the model, the model name, `_mds_`, the proposed cell size, and `m.tif`; for example, `par01_mds_10m.tif` for the model `par01` and a cell size of 10 m.
@@ -115,8 +115,8 @@ After validating the parameters and before calculating the area and the grid, th
 
 ## Calculation
 
-1. The command determines the area: with **Area shared by the two images**, the intersection of the footprints of the two images on the terrain at the mean height of the height range; with **Rectangle**, the rectangle you entered; with the closed line, the inside of the line.
-2. The command creates a grid that covers the bounding rectangle of the area and is aligned with multiples of the cell size: the west edge is the largest multiple of the cell size less than or equal to the minimum easting, and the north edge is the smallest multiple greater than or equal to the maximum northing. The width is the smallest whole number of cells that reaches the maximum easting, and the height is the smallest whole number of cells that reaches the minimum northing.
+1. The command determines the area. The area shared by the two images is the convex hull of the union of two intersections of the footprints of the two images on the terrain: the intersection at the minimum height of the height range and the intersection at the maximum height. If the footprints overlap at only one of the two heights, the shared area is the intersection at that height. With **Area shared by the two images**, the area is the shared area. With **Rectangle**, the area is the intersection of the rectangle you entered with the shared area. With the closed line, the area is the inside of the line.
+2. The command creates a grid that covers the bounding rectangle of the area (with **Rectangle**, the rectangle you entered) and is aligned with multiples of the cell size: the west edge is the largest multiple of the cell size less than or equal to the minimum easting, and the north edge is the smallest multiple greater than or equal to the maximum northing. The width is the smallest whole number of cells that reaches the maximum easting, and the height is the smallest whole number of cells that reaches the minimum northing.
 3. A progress dialog box shows the stages of the calculation.
 4. When the calculation completes successfully, the command attempts to load the GeoTIFF file as a reference file and displays the calculation report.
 
@@ -138,7 +138,7 @@ The command writes the result to `<file>.tmp`, next to the specified GeoTIFF fil
 
 * 32-bit floating-point raster, with the heights in meters, in tiles of 512 × 512 cells (these file tiles are not the calculation tiles of the report), compressed with Deflate. If the DSM takes more than 2 GiB uncompressed, the file uses the BigTIFF format.
 * Georeferencing: the northwest corner of the grid and square cells whose side equals the cell size, with the EPSG code of the terrain CRS. If the vertical CRS has an EPSG code, the file contains that code and the meter as the vertical unit. The vertical CRS is the one of the absolute orientation, if that orientation has a compound CRS with a vertical part, or, otherwise, the vertical CRS of the drawing.
-* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value. With the shared area and with the closed line, the cells whose center is outside the area also contain it. With **Rectangle**, the calculation covers all cells of the grid, including those outside the rectangle.
+* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value. With the shared area, with **Rectangle**, and with the closed line, the cells whose center is outside the area also contain it. With **Rectangle**, the grid covers the rectangle you entered and the area is the intersection of the rectangle with the area shared by the two images, so the cells of the rectangle that are outside the shared area contain the no-data value.
 * If the file can be imported, it is loaded as a reference file when the command finishes.
 
 ### Final report
@@ -174,7 +174,8 @@ The command displays each error in the message bar and in a message box, except 
 | There are no heights for the area: no loaded DEM has heights in the area and the sensor does not propose any. Add the minimum height, the maximum height and the number of threads to the parameters. | Use form 3, or load a DTM that covers the area. |
 | Enter the path of the DSM GeoTIFF file. | Enter the path in the dialog box. |
 | The number of threads must be between 1 and N, inclusive. | Enter a number of threads between 1 and the number of threads of the computer (N). |
-| The footprints of the two images do not overlap at the mean height of the area. | Check the minimum and maximum heights: the command calculates the image footprints at the mean of the minimum and maximum heights. |
+| The footprints of the two images overlap at neither the minimum height nor the maximum height of the area. | Check the minimum and maximum heights: the command calculates the image footprints at those two heights. |
+| The rectangle does not overlap the area shared by the two images. | Correct the limits of the rectangle so that it overlaps the area shared by the two images. |
 | The DSM grid is not valid: the area has no surface, or it is wider or taller than 2,147,483,647 cells. | If the area is very large, increase the cell size or reduce the area. |
 | Cannot open the image *name*: it does not exist, its format is not supported or it is damaged. | Check that the image exists and has a supported format. |
 | The image *name* is a TIFF organised in strips, which the DSM calculation cannot read. Convert it to a tiled TIFF. | Convert the image to a tiled TIFF. |
