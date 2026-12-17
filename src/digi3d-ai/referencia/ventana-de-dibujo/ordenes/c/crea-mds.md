@@ -1,13 +1,13 @@
 # CREA\_MDS
 <!-- id: crea-mds -->
 
-Calcula por correlación densa el modelo digital de superficies (MDS) del par estereoscópico cargado, en la zona común de las dos imágenes, en un rectángulo o en el interior de la zona delimitada por una línea cerrada seleccionada, lo guarda en un GeoTIFF y lo carga como archivo de referencia.
+Calcula por correlación densa el modelo digital de superficies (MDS) del par estereoscópico cargado, en la zona común de las dos imágenes, en un rectángulo o en el interior de la zona delimitada por una línea cerrada seleccionada, lo guarda en un GeoTIFF y lo carga como archivo de referencia. Si se activa la nube de puntos, la orden escribe además junto al GeoTIFF una nube de puntos LAS con un punto por celda con altura y el color de la imagen izquierda.
 
 La correlación densa compara las dos imágenes del par para obtener la altura de cada celda de una rejilla regular. El resultado es un ráster (imagen formada por celdas) de alturas en metros, con celdas cuadradas cuyo lado es el lado de celda indicado.
 
 ## Parámetros
 
-La orden tiene cuatro formas. Digi3D.AI elige la forma según los parámetros escritos. Los parámetros se escriben después del nombre de la orden y de un signo de igual, separados por espacios; un texto con espacios va entre comillas. Los números decimales llevan punto como separador decimal.
+La orden tiene cinco formas. Digi3D.AI elige la forma según los parámetros escritos. Los parámetros se escriben después del nombre de la orden y de un signo de igual, separados por espacios; un texto con espacios va entre comillas. Los números decimales llevan punto como separador decimal.
 
 ### Forma 1: sin parámetros
 
@@ -15,7 +15,7 @@ La orden tiene cuatro formas. Digi3D.AI elige la forma según los parámetros es
 CREA_MDS
 ```
 
-Muestra el cuadro de diálogo **Crear MDS por correlación**, con los valores propuestos, y calcula con los valores que aceptes. Al aceptar el cuadro, los parámetros de la orden se sustituyen por los valores elegidos, en la forma 3.
+Muestra el cuadro de diálogo **Crear MDS por correlación**, con los valores propuestos, y calcula con los valores que aceptes. Al aceptar el cuadro, los parámetros de la orden se sustituyen por los valores elegidos, en la forma 3 o, si se activa la nube de puntos, en la forma 5.
 
 ### Forma 2: sin alturas
 
@@ -63,12 +63,28 @@ CREA_MDS=poligono
 
 La orden pide que selecciones la línea cerrada que delimita la zona y, a continuación, muestra el cuadro de diálogo **Crear MDS por correlación**.
 
+### Forma 5: con alturas, hilos y nube de puntos
+
+Los mismos parámetros que la forma 3, seguidos de uno más:
+
+| Número de parámetro con `modelo` | Número de parámetro con `rectangulo` | Nombre | Descripción | Opcional |
+| :--- | :--- | :--- | :--- | :--- |
+| 7 | 11 | `colored_point_cloud` | `1` para escribir junto al GeoTIFF la nube de puntos LAS con el color de la imagen izquierda (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)), o `0` para no escribirla | No |
+
+```text
+CREA_MDS=modelo 10 "c:\mds\par.tif" 600 900 7 1
+CREA_MDS=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
+```
+
+Las formas 2 y 3 no escriben la nube de puntos.
+
 ### Valores válidos
 
 * El lado de celda es mayor que 0.
 * Con `rectangulo`, el este mínimo es menor que el este máximo y el norte mínimo es menor que el norte máximo.
 * La altura mínima es menor que la altura máxima.
 * El número de hilos está entre 1 y el número de hilos del ordenador, ambos incluidos.
+* El parámetro `colored_point_cloud` es `0` o `1`.
 
 ## Requisitos
 
@@ -94,6 +110,7 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 * **Altura mínima (m)** y **Altura máxima (m)**: intervalo de alturas del terreno de la zona, en metros. La correlación busca las alturas dentro de este intervalo: el cálculo divide la rejilla en teselas (partes que se calculan por separado), puede acotar y ampliar el intervalo de cada tesela, pero el intervalo de alturas de cada tesela permanece dentro del intervalo indicado. Debajo de estas casillas, un texto indica de dónde proceden los valores propuestos.
 * **Número de hilos**: número de hilos que calculan el MDS en paralelo.
 * **Archivo GeoTIFF**: ruta del archivo que se crea. El botón **...** abre un cuadro para elegir la ruta de un archivo TIFF.
+* **Nube de puntos con el color de la imagen izquierda**: si la casilla está activada, la orden escribe también la nube de puntos LAS (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)).
 * **Aceptar**: comprueba los valores y empieza el cálculo. **Cancelar**: cierra el cuadro sin calcular.
 
 ### Valores propuestos
@@ -104,22 +121,23 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 * **Alturas**, por orden de prioridad: las últimas guardadas para el modelo cargado; el intervalo de alturas de los MDT cargados como archivos de referencia en el rectángulo de la zona propuesta, ampliado 50 m por debajo y por encima; el intervalo que propone el sensor. Si no hay ninguno, las casillas están vacías y el texto pide escribir las alturas.
 * **Archivo GeoTIFF**: la última ruta guardada para el modelo cargado. Si no hay ninguna, la ruta formada por el directorio de trabajo del modelo, el nombre del modelo, `_mds_`, el lado de celda propuesto y `m.tif`; por ejemplo, `par01_mds_10m.tif` para el modelo `par01` y un lado de celda de 10 m.
 * **Número de hilos**: el último guardado, si está entre 1 y el número de hilos del ordenador; si no, el número de hilos del ordenador menos 1, y como mínimo 1.
+* **Nube de puntos con el color de la imagen izquierda**: el último valor guardado; si no hay ninguno, desactivada.
 
 El intervalo que propone el sensor es el siguiente:
 
 * Con una cámara cónica, el intervalo de las coordenadas Z de los puntos de la orientación absoluta que usan la coordenada Z, ampliado 50 m por debajo y por encima. Sin esos puntos, el sensor no propone ningún intervalo.
 * Con un satélite estereoscópico, el intervalo de alturas que comparten los dos RPC, convertido a coordenada Z del terreno con la orientación absoluta.
 
-Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cuatro formas. Las formas 2 y 3 no usan los valores guardados: usan los parámetros escritos.
+Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos, si se escribe la nube de puntos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cinco formas. Las formas 2, 3 y 5 no usan los valores guardados: usan los parámetros escritos.
 
 ## Cálculo
 
 1. La orden determina la zona. La zona común de las dos imágenes es la envolvente convexa de la unión de dos intersecciones de las huellas de las dos imágenes en el terreno: la intersección a la altura mínima del intervalo de alturas y la intersección a la altura máxima. Si las huellas solo se solapan a una de las dos alturas, la zona común es la intersección a esa altura. Con **Zona común de las dos imágenes**, la zona es la zona común. Con **Rectángulo**, la zona es la intersección del rectángulo escrito con la zona común. Con la línea cerrada, la zona es el interior de la línea.
 2. La orden crea una rejilla que cubre el rectángulo envolvente de la zona (con **Rectángulo**, el rectángulo escrito) y está alineada con los múltiplos del lado de celda: el borde oeste es el mayor múltiplo del lado de celda menor o igual que el este mínimo, y el borde norte es el menor múltiplo mayor o igual que el norte máximo. El ancho es el menor número entero de celdas que llega al este máximo, y el alto, el menor número entero de celdas que llega al norte mínimo.
 3. Un cuadro de diálogo de progreso muestra las etapas del cálculo.
-4. Cuando el cálculo finaliza correctamente, la orden intenta cargar el archivo GeoTIFF como archivo de referencia y muestra el informe del cálculo.
+4. Cuando el cálculo finaliza correctamente, la orden intenta cargar el archivo GeoTIFF como archivo de referencia y muestra el informe del cálculo. La orden no carga la nube de puntos.
 
-Al cargar el archivo GeoTIFF, con las formas 1 y 4 el programa puede mostrar el cuadro de parámetros de importación del formato si el importador lo pide. Este cuadro no aparece en modo desatendido ni si ya hay parámetros predeterminados guardados para el formato. Si cancelas el cuadro, el archivo no se carga y la orden muestra el informe igualmente. Con las formas 2 y 3 no aparece ningún cuadro de parámetros de importación. Si el programa ya tiene cargado como archivo de referencia un archivo con la misma ruta y el mismo importador, muestra un aviso de error y no lo carga otra vez.
+Al cargar el archivo GeoTIFF, con las formas 1 y 4 el programa puede mostrar el cuadro de parámetros de importación del formato si el importador lo pide. Este cuadro no aparece en modo desatendido ni si ya hay parámetros predeterminados guardados para el formato. Si cancelas el cuadro, el archivo no se carga y la orden muestra el informe igualmente. Con las formas 2, 3 y 5 no aparece ningún cuadro de parámetros de importación. Si el programa ya tiene cargado como archivo de referencia un archivo con la misma ruta y el mismo importador, muestra un aviso de error y no lo carga otra vez.
 
 Mientras la orden tiene abierto el cuadro de parámetros o el de progreso, Digi3D.AI no ejecuta otras órdenes, no cambia de modelo ni ejecuta herramientas de los agentes de IA, y aplaza el cierre del programa hasta que termina la orden.
 
@@ -133,12 +151,27 @@ El origen del píxel de las imágenes se toma de la opción [Origen del píxel](
 
 La orden escribe el resultado en `<archivo>.tmp`, junto al archivo GeoTIFF indicado. Al finalizar correctamente el cálculo, la orden renombra `<archivo>.tmp` con la ruta del GeoTIFF indicado y sustituye el GeoTIFF de destino si ya existe. Si cancelas o el cálculo falla, el archivo GeoTIFF no cambia y se elimina `<archivo>.tmp`.
 
+Con la nube de puntos, la orden calcula el color de los puntos y los escribe en `<nube>.tmp` durante la etapa **Cálculo de las teselas del MDS**, cada vez que termina una fila de teselas. Al finalizar correctamente el cálculo, la orden renombra primero `<archivo>.tmp` con la ruta del GeoTIFF indicado y después `<nube>.tmp` con la ruta de la nube, y sustituye la nube de destino si ya existe. Si cancelas o el cálculo falla, la nube de destino no cambia y se elimina `<nube>.tmp`. Si falla el renombrado de la nube después del renombrado del GeoTIFF, el GeoTIFF queda escrito, la orden muestra el error de la nube y no carga el GeoTIFF.
+
 ### Archivo GeoTIFF
 
 * Ráster de 32 bits en coma flotante, con las alturas en metros, en teselas de 512 × 512 celdas (estas teselas del archivo no son las teselas de cálculo del informe), comprimido con Deflate. Si el MDS ocupa más de 2 GiB sin comprimir, el archivo usa el formato BigTIFF.
 * Georreferencia: la esquina noroeste de la rejilla y celdas cuadradas de lado igual al lado de celda, con el código EPSG del SRC del terreno. Si el SRC vertical tiene código EPSG, el archivo contiene ese código y el metro como unidad vertical. El SRC vertical es el de la orientación absoluta, si esta tiene un SRC compuesto con parte vertical, o, si no, el SRC vertical del dibujo.
 * Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor. Con la zona común, con **Rectángulo** y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
 * Si el archivo se puede importar, se carga como archivo de referencia al terminar.
+
+### Archivo LAS de la nube de puntos
+
+La orden escribe la nube de puntos si se activa la casilla **Nube de puntos con el color de la imagen izquierda** o si el parámetro `colored_point_cloud` de la forma 5 es `1`. En modo fotogrametría, Superficie mágica de MDTopX y de Lot Of Points usa la nube de puntos y su color para separar los edificios de la vegetación.
+
+* Ruta: la ruta del GeoTIFF con la extensión `.las`; por ejemplo, `c:\mds\par.las` para `c:\mds\par.tif`. Si la ruta del GeoTIFF ya termina en `.las`, la orden añade `.las` al final.
+* Formato: LAS 1.2 con registros de punto de formato 2 (coordenadas, clase y color rojo, verde y azul, RGB, con 16 bits por canal). Digi3D.AI, MDTopX y Lot Of Points leen este formato.
+* Puntos: un punto por cada celda con altura del MDS, en el centro de la celda y a la altura de la celda. Las celdas sin altura no dan punto; con la zona común, con **Rectángulo** y con la línea cerrada, tampoco dan punto las celdas cuyo centro queda fuera de la zona. Los puntos están ordenados por filas de la rejilla, de norte a sur y, en cada fila, de oeste a este.
+* Coordenadas: este, norte y altura en metros, guardados como enteros con una escala de 0,001 m. El desplazamiento de las coordenadas este y norte es la esquina noroeste de la rejilla redondeada hacia abajo al metro, y el de la altura es 0.
+* Atributos: clase 1 (sin clasificar), retorno 1 de 1, intensidad 0.
+* Color: la orden proyecta cada punto en la imagen izquierda con la geometría del par y calcula el color por interpolación bilineal de los cuatro píxeles más próximos de la imagen a resolución completa. En el borde de la imagen, los píxeles vecinos que quedan fuera se sustituyen por el píxel del borde. El color se guarda de 0 a 65535 por canal: con imágenes de 8 bits, el valor del píxel multiplicado por 257; con imágenes de más de 8 bits, el valor del píxel recortado al valor máximo de la imagen y escalado de modo que ese máximo es 65535. Con imágenes de un canal, el rojo, el verde y el azul son iguales. Si el punto se proyecta fuera de la imagen, o la geometría no lo puede proyectar, el punto se escribe con color 0.
+* SRC: un registro GeoKeyDirectory con el código EPSG del SRC del terreno y, si el SRC vertical tiene código EPSG, ese código, con el metro como unidad horizontal y vertical, como el GeoTIFF; y un registro con la representación de texto del SRC en formato WKT (Well-Known Text) (el SRC compuesto si el SRC vertical tiene código EPSG).
+* Tamaño: 26 bytes por punto. Un archivo LAS 1.2 admite como máximo 4.294.967.295 puntos.
 
 ### Informe final
 
@@ -153,6 +186,7 @@ Cuando el cálculo finaliza correctamente, la barra de mensajes muestra «MDS ca
   * Descartadas: teselas cuyo residuo máximo de rectificación supera el valor admitido y que no se pueden dividir. Sus celdas quedan sin altura.
   * Recalculadas: teselas y subteselas que el cálculo vuelve a calcular con el intervalo de alturas ampliado. El cálculo amplía un extremo del intervalo 30 m, sin salir del intervalo de alturas de la zona, si al menos el 3 % de las celdas con altura de la tesela está a 1 m o menos de ese extremo. Cada tesela se recalcula como máximo 3 veces.
 * Número de puntos del terreno que la orden calcula antes de las teselas para acotar el intervalo de alturas de cada tesela.
+* Con la nube de puntos: ruta de la nube, número de puntos, número de puntos sin color (escritos con color 0) porque su proyección no existe o cae fuera de la imagen izquierda, y tiempo de cálculo del color y escritura de los puntos, en segundos, incluido en el tiempo del cálculo.
 
 Si cancelas el cálculo, la orden muestra «Se ha cancelado el cálculo del MDS.» en la barra de mensajes y en un cuadro de mensaje.
 
@@ -163,7 +197,7 @@ La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, s
 | Mensaje | Qué hacer |
 | :--- | :--- |
 | Para calcular un MDS, la licencia tiene que incluir el módulo de fotogrametría. | Utiliza una llave de protección con el módulo de fotogrametría. |
-| Los parámetros de la orden no corresponden a ninguna de sus formas. | Escribe los parámetros de una de las cuatro formas. |
+| Los parámetros de la orden no corresponden a ninguna de sus formas. | Escribe los parámetros de una de las cinco formas. |
 | No hay ningún par estereoscópico cargado en la ventana fotogramétrica. | Carga un modelo en la ventana fotogramétrica. |
 | El sensor del par cargado no permite calcular un MDS por correlación. | Utiliza un modelo de cámara cónica o de satélite estereoscópico. |
 | La geometría seleccionada no es una línea cerrada con tres vértices como mínimo. | Selecciona una línea cerrada con tres vértices como mínimo y con superficie; la orden sigue pidiendo la línea. |
@@ -184,6 +218,9 @@ La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, s
 | Error al calcular el MDS: *motivo* | Comunica el motivo al soporte de Digi21. |
 | No hay memoria suficiente para calcular el MDS. | Cierra otros programas, reduce la zona o aumenta el lado de celda. |
 | El cálculo del MDS se ha detenido porque falló la lectura de una imagen: *motivo* | Comprueba que las imágenes están accesibles y no están dañadas. |
+| No se pudo escribir la nube de puntos LAS: *ruta*: *motivo* | Comprueba que la carpeta existe, que puedes escribir en ella y que hay espacio libre. |
+| La nube de puntos tiene más de 4.294.967.295 puntos, el máximo de un archivo LAS 1.2. Aumenta el lado de celda o reduce la zona. | Aumenta el lado de celda o reduce la zona. |
+| El cálculo del MDS se ha detenido porque falló la lectura de la imagen izquierda para dar color a la nube de puntos: *motivo* | Comprueba que la imagen izquierda está accesible y no está dañada. El motivo es uno de los mensajes sobre una imagen de esta tabla. |
 | No se puede calcular el modelo digital de superficies mientras hay una orientación del modelo en curso. Termina o cancela la orientación y vuelve a ejecutar la orden. | Termina o cancela la orientación. |
 | No se puede calcular el modelo digital de superficies mientras está abierto el panel Modificar parámetros del modelo. Acepta o cancela los cambios y vuelve a ejecutar la orden. | Acepta o cancela los cambios del panel. |
 | No se puede calcular el modelo digital de superficies mientras está abierto el panel Ajuste en bloque de RPCs. Acepta o cancela el ajuste y vuelve a ejecutar la orden. | Acepta o cancela el ajuste del panel. |
