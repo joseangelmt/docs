@@ -16,7 +16,7 @@ Las preferencias, los instrumentos topográficos, los sistemas de referencia, la
 **Editar › Preferencias...** abre el cuadro «Preferencias», que funciona como el cuadro de [Topcal21 para Windows](../menus-de-la-aplicacion/menu-editar.md) con estas opciones:
 
 * **Directorio por defecto de datos**: carpeta de «Mis archivos» que el cuadro «Proyecto nuevo» propone como ubicación. El valor inicial es la raíz de «Mis archivos». El botón de la carpeta abre el selector de carpetas.
-* **Cargar automáticamente el último proyecto**: con la casilla marcada, el espacio de trabajo abre el proyecto más reciente cuando accedes a `https://topcal21.ai` con la sesión iniciada sin elegir un archivo de **Proyectos recientes**. La casilla está marcada por defecto.
+* **Cargar automáticamente el último proyecto**: con la casilla marcada, el espacio de trabajo abre el proyecto más reciente cuando abres el espacio de trabajo al iniciar sesión o con **Ir al espacio de trabajo**, sin elegir un archivo de **Proyectos recientes**. La casilla está marcada por defecto.
 * **Mostrar registros borrados**: la casilla aparece marcada y deshabilitada porque la web siempre muestra los registros borrados.
 * **Permitir visuales duplicadas**: permite añadir visuales con la misma estación y el mismo visado.
 * **Configurar HTML...**: abre el cuadro «Configurar archivos de salida HTML» con el color de fondo, la fuente y la casilla **Negrita** de los listados en HTML (lenguaje de marcado de hipertexto). El nombre de la fuente admite letras, dígitos, espacios, puntos, guiones y guiones bajos, hasta 64 caracteres.

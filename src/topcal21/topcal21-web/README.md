@@ -11,7 +11,7 @@ Las demás páginas de la ayuda de Topcal21 describen la versión para Windows. 
 
 ## Cómo empezar
 
-1. [Crea una cuenta o inicia sesión](acceso-y-cuenta.md). Al acceder por primera vez a la portada, a «Mis archivos» o al espacio de trabajo con la sesión iniciada, la web intenta activar la cuenta de Topcal21 y crear el espacio de archivos.
+1. [Crea una cuenta o inicia sesión](acceso-y-cuenta.md). Al acceder por primera vez a «Mis archivos» o al espacio de trabajo con la sesión iniciada, la web intenta activar la cuenta de Topcal21 y crear el espacio de archivos.
 2. [Sube los archivos de un proyecto](mis-archivos.md) a una carpeta de «Mis archivos». La web recomienda una carpeta por proyecto.
 3. Pulsa el botón «Abrir en Topcal21» de un archivo `.prt`, `.pts`, `.obs` o `.crq` de la lista. La web abre el archivo en el [espacio de trabajo](espacio-de-trabajo.md).
 4. Consulta y edita los datos en las [rejillas](rejillas-de-puntos-y-de-visuales.md), ejecuta los [cálculos](calculos.md) de los menús Herramientas y Cálculos y dibuja y edita el [croquis](croquis.md) con el ratón.

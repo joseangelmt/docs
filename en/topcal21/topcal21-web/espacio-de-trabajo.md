@@ -1,15 +1,18 @@
 # The workspace
 <!-- id: topcal21-web-espacio-de-trabajo -->
-<!-- origen: 56257abbad81c946fb79c6828ace663592c66b68 -->
+<!-- origen: 7f9bcdde5c70fa6fe17ccdae3b8677c0becee7f4 -->
 
 The workspace reproduces the main window of [Topcal21 for Windows](../introduccion/interfaz-de-usuario.md): menu bar, toolbar, project panel, grid or drawing view of the active document and status bar.
 
 ## Opening the workspace
 
-The website opens the workspace in two ways:
+The website opens the workspace in three ways:
 
+* When you sign in, if the account is active or suspended. If the website asked you to sign in when you opened another page, it returns to that page.
+* With the **Go to the workspace** entry in the navigation bar or with the **Go to the workspace** button on the home page (`https://topcal21.ai`), which appear when you are signed in.
 * With the **Open in Topcal21** button of a `.prt`, `.pts`, `.obs` or `.crq` file in [My files](mis-archivos.md). The website opens that file.
-* When you go to `https://topcal21.ai` with a signed-in session and an active or suspended account. The website opens the last project used if the **Automatically load the last project** preference is selected (it is selected by default). If the project no longer exists in "My files", the website removes it from "Recent projects" and reports it in the status bar.
+
+If the workspace opens without a file being chosen, the website opens the last project used if the **Automatically load the last project** preference is selected (it is selected by default). If the project no longer exists in "My files", the website removes it from "Recent projects" and reports in the status bar that the project no longer exists in "My files".
 
 Each browser tab keeps its own work session with its open files.
 

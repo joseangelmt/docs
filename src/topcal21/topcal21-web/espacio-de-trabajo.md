@@ -5,10 +5,13 @@ El espacio de trabajo reproduce la ventana principal de [Topcal21 para Windows](
 
 ## Abrir el espacio de trabajo
 
-La web abre el espacio de trabajo de dos maneras:
+La web abre el espacio de trabajo de tres maneras:
 
+* Al iniciar sesión, si la cuenta está activa o suspendida. Si la web pidió el inicio de sesión al abrir otra página, vuelve a esa página.
+* Con la entrada **Ir al espacio de trabajo** de la barra de navegación o con el botón **Ir al espacio de trabajo** de la portada (`https://topcal21.ai`), que aparecen con la sesión iniciada.
 * Con el botón **Abrir en Topcal21** de un archivo `.prt`, `.pts`, `.obs` o `.crq` en [Mis archivos](mis-archivos.md). La web abre ese archivo.
-* Al entrar en `https://topcal21.ai` con la sesión iniciada y la cuenta activa o suspendida. La web abre el último proyecto usado si la preferencia **Cargar automáticamente el último proyecto** está marcada (lo está por defecto). Si el proyecto ya no existe en «Mis archivos», la web lo quita de «Proyectos recientes» y lo avisa en la barra de estado.
+
+Si el espacio de trabajo se abre sin elegir un archivo, la web abre el último proyecto usado cuando la preferencia **Cargar automáticamente el último proyecto** está marcada (lo está por defecto). Si el proyecto ya no existe en «Mis archivos», la web lo quita de «Proyectos recientes» e indica en la barra de estado que el proyecto ya no existe en «Mis archivos».
 
 Cada pestaña del navegador mantiene su propia sesión de trabajo con sus archivos abiertos.
 

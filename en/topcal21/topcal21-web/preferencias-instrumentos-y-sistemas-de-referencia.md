@@ -1,6 +1,6 @@
 # Preferences, instruments and reference systems
 <!-- id: topcal21-web-preferencias -->
-<!-- origen: 3861eebc024b1c52a3f23b6e170abf56495bd59b -->
+<!-- origen: 69aead9ba43ef3d2cfe83de42b264fa7abe07444 -->
 
 The preferences, the surveying instruments, the reference systems, the code library and the symbol library of each user are stored in the `.topcal21` folder of the file space. "My files" does not show that folder and rejects operations on it. The workspace dialog boxes edit those files: those of preferences, instruments and reference systems are described on this page and those of the sketch, in [Sketches](croquis.md#sketch-preferences). When the website creates the file space of a user, it copies into that folder an initial list of instruments and reference systems and a code library. While the folder does not contain `Simbolos.dat`, the website uses the symbol library that is installed with Topcal21 and writes it to `Simbolos.dat` when the user accepts the "Symbols library" dialog box.
 
@@ -17,7 +17,7 @@ The preferences, the surveying instruments, the reference systems, the code libr
 **Edit › Preferences...** opens the "Preferences" dialog box, which works like the dialog box of [Topcal21 for Windows](../menus-de-la-aplicacion/menu-editar.md) with these options:
 
 * **Data default folder**: the folder of "My files" that the "New project" dialog box proposes as the location. The initial value is the root of "My files". The folder button opens the folder selector.
-* **Automatically load the last project**: with the check box selected, the workspace opens the most recent project in **Recent projects** when you access `https://topcal21.ai` with a signed-in session without choosing a file. The check box is selected by default.
+* **Automatically load the last project**: with the check box selected, the workspace opens the most recent project in **Recent projects** when you open the workspace by signing in or with **Go to the workspace**, without choosing a file. The check box is selected by default.
 * **Show deleted records**: the check box appears selected and disabled because the website always shows deleted records.
 * **Allow duplicate observations**: allows adding observations with the same station and the same target.
 * **Setting HTML...**: opens the "Setting HTML output files" dialog box with the background color, the font and the **Bold** check box of listings in HTML (Hypertext Markup Language). The font name accepts letters, digits, spaces, periods, hyphens and underscores, up to 64 characters.

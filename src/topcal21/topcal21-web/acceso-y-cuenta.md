@@ -21,13 +21,15 @@ Con una cuenta creada en Topcal21 web o en www.digi21.net:
 3. Pulsa **Enviar código de verificación**. La web envía un correo con un código de 6 dígitos, que caduca 5 minutos después de generarse.
 4. Escribe el código y pulsa **Verificar**.
 
+Después de iniciar sesión, la web vuelve a la página que pidió el inicio de sesión, si la hay. Si no la hay, la web abre el [espacio de trabajo](espacio-de-trabajo.md) cuando la cuenta de Topcal21 está activa o suspendida después del intento de activación, y la página «Alta en Topcal21» en los demás casos.
+
 Si el código ha caducado o no ha llegado, pulsa **Reenviar código** para recibir otro. Después de 5 intentos fallidos de verificación, la web rechaza el código y hay que solicitar uno nuevo.
 
 Si el correo no aparece en la bandeja de entrada, busca el mensaje en la carpeta de correo no deseado y añade `servidor@digi21.net` a los contactos del programa de correo.
 
 ## Activación de la cuenta de Topcal21
 
-La cuenta de Topcal21 es el espacio de archivos asociado a la cuenta de www.digi21.net. La web la activa la primera vez que se abre la portada, «Mis archivos» o el espacio de trabajo con la sesión iniciada, y, si completa la activación, intenta enviar un correo de confirmación. No hace falta rellenar ninguna solicitud. Mientras la web crea el espacio de archivos, muestra la página «Preparando tu espacio»; vuelve a cargar la página unos segundos después.
+La cuenta de Topcal21 es el espacio de archivos asociado a la cuenta de www.digi21.net. La web activa la cuenta de Topcal21 la primera vez que se abre «Mis archivos» o el espacio de trabajo con la sesión iniciada, y, si completa la activación, intenta enviar un correo de confirmación. No hace falta rellenar ninguna solicitud. Mientras la web crea el espacio de archivos, muestra la página «Preparando tu espacio»; espera unos segundos desde que aparece esa página y vuelve a cargarla.
 
 Si la activación automática no se completa, la cuenta queda en estado «Solicitada» y un administrador de Digi21 revisa la solicitud. La página «Alta en Topcal21» muestra el estado de la cuenta. El menú de la cuenta incluye esa página cuando la cuenta no existe, está en estado «Solicitada» o está en estado «Rechazada». Los estados son:
 
