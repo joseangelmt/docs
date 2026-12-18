@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 25067b813d17d71f63d05edc82fe2b75c86e44d6 -->
+<!-- origen: bdd7d8f2be9599ba793d7cbb3fa4edabddba47cc -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -77,7 +77,7 @@ CREATE_DSM=modelo 10 "c:\mds\par.tif" 600 900 7 1
 CREATE_DSM=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
 ```
 
-Forms 2 and 3 do not write the point cloud and do not change the value of the **Point cloud with the colour of the left image** check box that the program saves for the next run.
+Forms 2 and 3 do not write the point cloud and do not change the value of the **Create a LAS file with the colour of the left image** check box that the program saves for the next run of CREA_MDS.
 
 ### Valid values
 
@@ -113,7 +113,8 @@ Form 1 and form 4 display this dialog box.
 * **Minimum height (m)** and **Maximum height (m)**: terrain height range of the area, in meters. The matching searches for heights within this range: the calculation divides the grid into tiles (parts that are calculated separately), can narrow and extend the range of each tile, but the height range of each tile remains within the range you specify. Below these boxes, a text indicates where the proposed values come from.
 * **Number of threads**: number of threads that calculate the DSM in parallel.
 * **GeoTIFF file**: path of the file to create. The **...** button opens a dialog box to choose the path of a TIFF file.
-* **Point cloud with the colour of the left image**: if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)). If the LAS file already exists, the **OK** button asks "The file *path* already exists. Do you want to replace it?": with **Yes** the dialog box closes and the command replaces the LAS file when the calculation completes successfully; with **No** the dialog box stays open. The dialog box for choosing the GeoTIFF file warns only that the GeoTIFF exists, not the LAS file.
+* **Create a LAS file with the colour of the left image** (check box in the **Point cloud** row): if the check box is selected, the command also writes the LAS point cloud (see [LAS point cloud file](#las-point-cloud-file)). If the LAS file already exists, the **OK** button asks "The file *path* already exists. Do you want to replace it?": with **Yes** the CREA_MDS dialog box closes and the command replaces the LAS file when the calculation completes successfully; with **No** the CREA_MDS dialog box stays open. The dialog box for choosing the GeoTIFF file warns only that the GeoTIFF exists, not the LAS file.
+* **LAS file**: read-only box with the path of the LAS file that is created: the path in **GeoTIFF file** without leading and trailing spaces, with its extension replaced by `.las`, or with `.las` appended if it has no extension. If the path in **GeoTIFF file** already ends in `.las`, another `.las` is appended. The box is updated when **GeoTIFF file** changes, is empty if **GeoTIFF file** is empty and, together with its label, is disabled while the **Create a LAS file with the colour of the left image** check box is cleared.
 * **OK**: checks the values and starts the calculation. **Cancel**: closes the dialog box without calculating.
 
 ### Proposed values
@@ -124,14 +125,14 @@ Form 1 and form 4 display this dialog box.
 * **Heights**, in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
 * **GeoTIFF file**: the last file path saved for the loaded model. If there is none, the path made of the working directory of the model, the model name, `_mds_`, the proposed cell size, and `m.tif`; for example, `par01_mds_10m.tif` for the model `par01` and a cell size of 10 m.
 * **Number of threads**: the last one saved, if it is between 1 and the number of threads of the computer; otherwise, the number of threads of the computer minus 1, and at least 1.
-* **Point cloud with the colour of the left image**: the last value saved; if there is none, cleared.
+* **Create a LAS file with the colour of the left image**: the last value saved; if there is none, cleared.
 
 The range proposed by the sensor is as follows:
 
 * With a perspective camera, the range of the Z coordinates of the points of the absolute orientation that use the Z coordinate, extended by 50 m below and above. Without such points, the sensor proposes no range.
 * With a stereo satellite, the height range shared by the two RPCs, converted to terrain Z coordinate with the absolute orientation.
 
-After validating the parameters and before calculating the area and the grid, the command saves for the next run the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the file path, and, with the **Rectangle** area, the rectangle. The command saves these values with the five forms, except for the value that determines whether the point cloud is written: with forms 1 and 4 it saves the value of the **Point cloud with the colour of the left image** check box, with form 5 it saves the value of the `colored_point_cloud` parameter, and with forms 2 and 3, which do not have that value, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
+After validating the parameters and before calculating the area and the grid, the command saves for the next run of CREA_MDS the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the GeoTIFF file path, and, with the **Rectangle** area, the rectangle. The command saves these values with the five forms, except for the value that determines whether the point cloud is written: with forms 1 and 4 it saves the value of the **Create a LAS file with the colour of the left image** check box, with form 5 it saves the value of the `colored_point_cloud` parameter, and with forms 2 and 3, which do not have that value, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
 
 ## Calculation
 
@@ -186,7 +187,7 @@ With an image without fill, the command only checks that the projection exists a
 
 ### LAS point cloud file
 
-The command writes the point cloud if the **Point cloud with the colour of the left image** check box is selected or if the `colored_point_cloud` parameter of form 5 is `1`. In photogrammetry mode, Magic Surface in MDTopX and in Lot Of Points uses the point cloud and its color to separate buildings from vegetation.
+The command writes the point cloud if the **Create a LAS file with the colour of the left image** check box is selected or if the `colored_point_cloud` parameter of form 5 is `1`. In photogrammetry mode, Magic Surface in MDTopX and in Lot Of Points uses the point cloud and its color to separate buildings from vegetation.
 
 * Path: the GeoTIFF path with the `.las` extension; for example, `c:\mds\par.las` for `c:\mds\par.tif`. If the GeoTIFF path already ends in `.las`, the command appends `.las`.
 * Format: LAS 1.2 with point records of format 2 (coordinates, class, and red, green, and blue (RGB) color with 16 bits per channel). Digi3D.AI, MDTopX, and Lot Of Points read this format.

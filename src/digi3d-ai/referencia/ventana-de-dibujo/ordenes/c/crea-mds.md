@@ -76,7 +76,7 @@ CREA_MDS=modelo 10 "c:\mds\par.tif" 600 900 7 1
 CREA_MDS=rectangulo 450000 4500000 451000 4501000 0.5 "c:\mds\zona.tif" 600 900 7 1
 ```
 
-Las formas 2 y 3 no escriben la nube de puntos y no cambian el valor de la casilla **Nube de puntos con el color de la imagen izquierda** que el programa guarda para la próxima vez.
+Las formas 2 y 3 no escriben la nube de puntos y no cambian el valor de la casilla **Crear un archivo LAS con el color de la imagen izquierda** que el programa guarda para la siguiente ejecución de CREA_MDS.
 
 ### Valores válidos
 
@@ -112,7 +112,8 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 * **Altura mínima (m)** y **Altura máxima (m)**: intervalo de alturas del terreno de la zona, en metros. La correlación busca las alturas dentro de este intervalo: el cálculo divide la rejilla en teselas (partes que se calculan por separado), puede acotar y ampliar el intervalo de cada tesela, pero el intervalo de alturas de cada tesela permanece dentro del intervalo indicado. Debajo de estas casillas, un texto indica de dónde proceden los valores propuestos.
 * **Número de hilos**: número de hilos que calculan el MDS en paralelo.
 * **Archivo GeoTIFF**: ruta del archivo que se crea. El botón **...** abre un cuadro para elegir la ruta de un archivo TIFF.
-* **Nube de puntos con el color de la imagen izquierda**: si la casilla está activada, la orden escribe también la nube de puntos LAS (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)). Si el archivo LAS ya existe, el botón **Aceptar** pregunta «El archivo *ruta* ya existe. ¿Quieres sustituirlo?»: con **Sí** el cuadro se cierra y la orden sustituye el archivo LAS al finalizar correctamente el cálculo; con **No** el cuadro sigue abierto. El cuadro para elegir el archivo GeoTIFF avisa solo de que existe el GeoTIFF, no el archivo LAS.
+* **Crear un archivo LAS con el color de la imagen izquierda** (casilla de la fila **Nube de puntos**): si la casilla está activada, la orden escribe también la nube de puntos LAS (consulta [Archivo LAS de la nube de puntos](#archivo-las-de-la-nube-de-puntos)). Si el archivo LAS ya existe, el botón **Aceptar** pregunta «El archivo *ruta* ya existe. ¿Quieres sustituirlo?»: con **Sí** se cierra el cuadro de diálogo de CREA_MDS y la orden sustituye el archivo LAS al finalizar correctamente el cálculo; con **No** el cuadro de diálogo de CREA_MDS sigue abierto. El cuadro para elegir el archivo GeoTIFF avisa solo de que existe el GeoTIFF, no el archivo LAS.
+* **Archivo LAS**: cuadro de solo lectura con la ruta del archivo LAS que se crea: la ruta de **Archivo GeoTIFF** sin los espacios iniciales y finales, con su extensión sustituida por `.las`, o con `.las` añadido al final si no tiene extensión. Si la ruta de **Archivo GeoTIFF** ya termina en `.las`, se añade otro `.las` al final. El cuadro se actualiza al cambiar **Archivo GeoTIFF**, queda vacío si **Archivo GeoTIFF** está vacío y, junto con su etiqueta, está deshabilitado mientras la casilla **Crear un archivo LAS con el color de la imagen izquierda** está desactivada.
 * **Aceptar**: comprueba los valores y empieza el cálculo. **Cancelar**: cierra el cuadro sin calcular.
 
 ### Valores propuestos
@@ -123,14 +124,14 @@ Con la forma 1 o la forma 4 se muestra este cuadro de diálogo.
 * **Alturas**, por orden de prioridad: las últimas guardadas para el modelo cargado; el intervalo de alturas de los MDT cargados como archivos de referencia en el rectángulo de la zona propuesta, ampliado 50 m por debajo y por encima; el intervalo que propone el sensor. Si no hay ninguno, las casillas están vacías y el texto pide escribir las alturas.
 * **Archivo GeoTIFF**: la última ruta guardada para el modelo cargado. Si no hay ninguna, la ruta formada por el directorio de trabajo del modelo, el nombre del modelo, `_mds_`, el lado de celda propuesto y `m.tif`; por ejemplo, `par01_mds_10m.tif` para el modelo `par01` y un lado de celda de 10 m.
 * **Número de hilos**: el último guardado, si está entre 1 y el número de hilos del ordenador; si no, el número de hilos del ordenador menos 1, y como mínimo 1.
-* **Nube de puntos con el color de la imagen izquierda**: el último valor guardado; si no hay ninguno, desactivada.
+* **Crear un archivo LAS con el color de la imagen izquierda**: el último valor guardado; si no hay ninguno, desactivada.
 
 El intervalo que propone el sensor es el siguiente:
 
 * Con una cámara cónica, el intervalo de las coordenadas Z de los puntos de la orientación absoluta que usan la coordenada Z, ampliado 50 m por debajo y por encima. Sin esos puntos, el sensor no propone ningún intervalo.
 * Con un satélite estereoscópico, el intervalo de alturas que comparten los dos RPC, convertido a coordenada Z del terreno con la orientación absoluta.
 
-Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la próxima vez la zona (si no es la línea cerrada), el número de hilos, si se escribe la nube de puntos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cinco formas, salvo el valor que indica si se escribe la nube de puntos: con las formas 1 y 4 guarda el valor de la casilla **Nube de puntos con el color de la imagen izquierda**, con la forma 5 guarda el valor del parámetro `colored_point_cloud`, y con las formas 2 y 3, que no tienen ese valor, conserva el valor guardado. Las formas 2, 3 y 5 no usan los valores guardados: usan los parámetros escritos.
+Después de validar los parámetros y antes de calcular la zona y la rejilla, la orden guarda para la siguiente ejecución de CREA_MDS la zona (si no es la línea cerrada), el número de hilos, si se escribe la nube de puntos y, para el modelo cargado, el lado de celda, las alturas, la ruta del archivo GeoTIFF y, con la zona **Rectángulo**, el rectángulo. La orden guarda estos valores con las cinco formas, salvo el valor que indica si se escribe la nube de puntos: con las formas 1 y 4 guarda el valor de la casilla **Crear un archivo LAS con el color de la imagen izquierda**, con la forma 5 guarda el valor del parámetro `colored_point_cloud`, y con las formas 2 y 3, que no tienen ese valor, conserva el valor guardado. Las formas 2, 3 y 5 no usan los valores guardados: usan los parámetros escritos.
 
 ## Cálculo
 
@@ -185,7 +186,7 @@ Con una imagen sin relleno, la orden solo comprueba que la proyección existe y 
 
 ### Archivo LAS de la nube de puntos
 
-La orden escribe la nube de puntos si se activa la casilla **Nube de puntos con el color de la imagen izquierda** o si el parámetro `colored_point_cloud` de la forma 5 es `1`. En modo fotogrametría, Superficie mágica de MDTopX y de Lot Of Points usa la nube de puntos y su color para separar los edificios de la vegetación.
+La orden escribe la nube de puntos si se activa la casilla **Crear un archivo LAS con el color de la imagen izquierda** o si el parámetro `colored_point_cloud` de la forma 5 es `1`. En modo fotogrametría, Superficie mágica de MDTopX y de Lot Of Points usa la nube de puntos y su color para separar los edificios de la vegetación.
 
 * Ruta: la ruta del GeoTIFF con la extensión `.las`; por ejemplo, `c:\mds\par.las` para `c:\mds\par.tif`. Si la ruta del GeoTIFF ya termina en `.las`, la orden añade `.las` al final.
 * Formato: LAS 1.2 con registros de punto de formato 2 (coordenadas, clase y color rojo, verde y azul, RGB, con 16 bits por canal). Digi3D.AI, MDTopX y Lot Of Points leen este formato.
