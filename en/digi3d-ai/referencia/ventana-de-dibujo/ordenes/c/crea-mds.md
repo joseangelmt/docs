@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 9ac58c5aa1a11bfddc0c3e7b2b231e45ddb32cdc -->
+<!-- origen: 25067b813d17d71f63d05edc82fe2b75c86e44d6 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
