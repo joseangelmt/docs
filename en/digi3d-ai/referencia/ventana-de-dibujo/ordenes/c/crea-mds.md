@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 73f0c9dc633becc554daa1977ae3db702a289330 -->
+<!-- origen: 109fdd993208ea7fc28eef4e5332589e67c8b5b8 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -159,8 +159,8 @@ The calculation takes a few seconds: with a large-format aerial pair and 8 threa
 
 If the search finds fewer than 100 points:
 
-* With forms 1 and 4, the command displays the message "Not enough points were found to calculate the heights. Enter the minimum and maximum heights." and opens the dialog box again with the **Calculate heights automatically** check box cleared and the other values you chose.
-* With form 2, the command displays the message "Not enough points were found to calculate the heights. Add min_height, max_height and thread_count to the parameters." and ends.
+* With forms 1 and 4, the command displays the message "Fewer than 100 terrain points were found, and at least 100 are needed to calculate the height range. Enter the minimum and maximum heights." and opens the dialog box again with the **Calculate heights automatically** check box cleared and the other values you chose.
+* With form 2, the command displays the message "Fewer than 100 terrain points were found, and at least 100 are needed to calculate the height range. Add min_height, max_height and thread_count to the parameters." and ends.
 
 ## Calculation
 
@@ -262,8 +262,8 @@ The command displays each error in the message bar and in a message box, except 
 | The cell size must be greater than 0. | Enter a cell size greater than 0. |
 | The minimum easting and northing of the rectangle must be less than the maximum ones. | Correct the limits of the rectangle. |
 | The minimum height must be less than the maximum height. | Correct the heights. |
-| Not enough points were found to calculate the heights. Enter the minimum and maximum heights. | Clear the **Calculate heights automatically** check box and enter the terrain heights of the area. The command opens the dialog box again with the check box cleared. |
-| Not enough points were found to calculate the heights. Add min_height, max_height and thread_count to the parameters. | Use form 3 and write `min_height`, `max_height`, and `thread_count`. |
+| Fewer than 100 terrain points were found, and at least 100 are needed to calculate the height range. Enter the minimum and maximum heights. | Clear the **Calculate heights automatically** check box and enter the terrain heights of the area. The command opens the dialog box again with the check box cleared. |
+| Fewer than 100 terrain points were found, and at least 100 are needed to calculate the height range. Add min_height, max_height and thread_count to the parameters. | Use form 3 and write `min_height`, `max_height`, and `thread_count`. |
 | Enter the path of the DSM GeoTIFF file. | Enter the path in the dialog box. |
 | The number of threads must be between 1 and N, inclusive. | Enter a number of threads between 1 and the number of threads of the computer (N). |
 | The footprints of the two images overlap at neither the minimum height nor the maximum height of the area. | Check the minimum and maximum heights: the command calculates the image footprints at those two heights. |
@@ -299,7 +299,7 @@ Exceptions to the rule that the command displays each error in the message bar a
 
 * The message "The selected geometry is not a closed line with at least three vertices." appears only in the message bar, and the command keeps waiting for you to select the line.
 * If the **Create DSM by image matching** dialog box does not accept the values, it displays a message box with the error and stays open. This happens with the messages "Enter the path of the DSM GeoTIFF file.", "The cell size must be greater than 0.", "The minimum easting and northing of the rectangle must be less than the maximum ones." and "The minimum height must be less than the maximum height.". When the dialog box causes them, these messages do not appear in the message bar. If the number of threads is not between 1 and the number of threads of the computer, the dialog box displays the standard message that asks for a whole number between those two values. With the **Calculate heights automatically** check box selected, the dialog box does not check the heights.
-* After the message "Not enough points were found to calculate the heights. Enter the minimum and maximum heights.", the command does not end: it opens the **Create DSM by image matching** dialog box again.
+* After the message "Fewer than 100 terrain points were found, and at least 100 are needed to calculate the height range. Enter the minimum and maximum heights.", the command does not end: it opens the **Create DSM by image matching** dialog box again.
 
 ## Command characteristics
 

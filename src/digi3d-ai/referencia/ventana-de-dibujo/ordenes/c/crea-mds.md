@@ -158,8 +158,8 @@ El cálculo tarda unos segundos: con un par aéreo de gran formato y 8 hilos, un
 
 Si la búsqueda encuentra menos de 100 puntos:
 
-* Con las formas 1 y 4, la orden muestra el mensaje «No se han encontrado puntos suficientes para calcular las alturas. Escribe la altura mínima y la máxima.» y abre otra vez el cuadro de diálogo con la casilla **Calcular las alturas automáticamente** desactivada y los demás valores que elegiste.
-* Con la forma 2, la orden muestra el mensaje «No se han encontrado puntos suficientes para calcular las alturas. Añade a los parámetros min_height, max_height y thread_count.» y termina.
+* Con las formas 1 y 4, la orden muestra el mensaje «Se han encontrado menos de 100 puntos del terreno, y se necesitan al menos 100 para calcular el intervalo de alturas. Escribe la altura mínima y la máxima.» y abre otra vez el cuadro de diálogo con la casilla **Calcular las alturas automáticamente** desactivada y los demás valores que elegiste.
+* Con la forma 2, la orden muestra el mensaje «Se han encontrado menos de 100 puntos del terreno, y se necesitan al menos 100 para calcular el intervalo de alturas. Añade a los parámetros min_height, max_height y thread_count.» y termina.
 
 ## Cálculo
 
@@ -261,8 +261,8 @@ La orden muestra cada error en la barra de mensajes y en un cuadro de mensaje, s
 | El lado de celda tiene que ser mayor que 0. | Escribe un lado de celda mayor que 0. |
 | El este y el norte mínimos del rectángulo tienen que ser menores que los máximos. | Corrige los límites del rectángulo. |
 | La altura mínima tiene que ser menor que la máxima. | Corrige las alturas. |
-| No se han encontrado puntos suficientes para calcular las alturas. Escribe la altura mínima y la máxima. | Desactiva la casilla **Calcular las alturas automáticamente** y escribe las alturas del terreno de la zona. La orden abre otra vez el cuadro de diálogo con la casilla desactivada. |
-| No se han encontrado puntos suficientes para calcular las alturas. Añade a los parámetros min_height, max_height y thread_count. | Usa la forma 3 y escribe `min_height`, `max_height` y `thread_count`. |
+| Se han encontrado menos de 100 puntos del terreno, y se necesitan al menos 100 para calcular el intervalo de alturas. Escribe la altura mínima y la máxima. | Desactiva la casilla **Calcular las alturas automáticamente** y escribe las alturas del terreno de la zona. La orden abre otra vez el cuadro de diálogo con la casilla desactivada. |
+| Se han encontrado menos de 100 puntos del terreno, y se necesitan al menos 100 para calcular el intervalo de alturas. Añade a los parámetros min_height, max_height y thread_count. | Usa la forma 3 y escribe `min_height`, `max_height` y `thread_count`. |
 | Escribe la ruta del archivo GeoTIFF del MDS. | Escribe la ruta en el cuadro de diálogo. |
 | El número de hilos tiene que estar entre 1 y N, ambos incluidos. | Escribe un número de hilos entre 1 y el número de hilos del ordenador (N). |
 | Las huellas de las dos imágenes no se solapan ni a la altura mínima ni a la altura máxima de la zona. | Comprueba las alturas mínima y máxima: la orden calcula las huellas de las imágenes a esas dos alturas. |
@@ -298,7 +298,7 @@ Excepciones a la regla de que la orden muestra cada error en la barra de mensaje
 
 * El mensaje «La geometría seleccionada no es una línea cerrada con tres vértices como mínimo.» aparece solo en la barra de mensajes, y la orden sigue esperando la selección de la línea.
 * Si el cuadro de diálogo **Crear MDS por correlación** no admite los valores, muestra un cuadro de mensaje con el error y permanece abierto. Esto ocurre con los mensajes «Escribe la ruta del archivo GeoTIFF del MDS.», «El lado de celda tiene que ser mayor que 0.», «El este y el norte mínimos del rectángulo tienen que ser menores que los máximos.» y «La altura mínima tiene que ser menor que la máxima.». Cuando los provoca el cuadro de diálogo, estos mensajes no aparecen en la barra de mensajes. Si el número de hilos no está entre 1 y el número de hilos del ordenador, el cuadro de diálogo muestra el mensaje estándar que pide un número entero entre esos dos valores. Con la casilla **Calcular las alturas automáticamente** activada, el cuadro de diálogo no comprueba las alturas.
-* Después del mensaje «No se han encontrado puntos suficientes para calcular las alturas. Escribe la altura mínima y la máxima.», la orden no termina: abre otra vez el cuadro de diálogo **Crear MDS por correlación**.
+* Después del mensaje «Se han encontrado menos de 100 puntos del terreno, y se necesitan al menos 100 para calcular el intervalo de alturas. Escribe la altura mínima y la máxima.», la orden no termina: abre otra vez el cuadro de diálogo **Crear MDS por correlación**.
 
 ## Características de la orden
 
