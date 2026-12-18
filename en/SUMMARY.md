@@ -464,6 +464,7 @@
         * [M](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/README.md)
           * [MACRO_INSTRUCTIONS](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/macroinstrucciones.md)
           * [DTM\_MOVES\_DIGI3D](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdt-mueve-digi3d.md)
+          * [MDTPC](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md)
           * [MENU](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/menu.md)
           * [MEASURE](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mide.md)
           * [MEASURE+](digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mide-mas.md)

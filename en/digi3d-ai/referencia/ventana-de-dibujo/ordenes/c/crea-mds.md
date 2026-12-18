@@ -1,8 +1,8 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 620e6f1d3d18d67d784b0963d83413e87c1b5107 -->
+<!-- origen: 47a02facb8516b99dc6d06a0ed324aec5b13fecc -->
 
-Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
+Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
 Dense image matching compares the two images of the pair to obtain the height of each cell of a regular grid. The result is a raster (an image made of cells) of heights in meters, with square cells whose side is the specified cell size.
 

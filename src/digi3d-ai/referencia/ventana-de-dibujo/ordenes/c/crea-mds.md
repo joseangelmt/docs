@@ -1,7 +1,7 @@
 # CREA\_MDS
 <!-- id: crea-mds -->
 
-Calcula por correlación densa el modelo digital de superficies (MDS) del par estereoscópico cargado, en la zona común de las dos imágenes, en un rectángulo o en el interior de la zona delimitada por una línea cerrada seleccionada, lo guarda en un GeoTIFF y lo carga como archivo de referencia. Si se activa la nube de puntos, la orden escribe además junto al GeoTIFF una nube de puntos LAS con un punto por celda con altura y el color de la imagen izquierda.
+Calcula por correlación densa el modelo digital de superficies (MDS) del par estereoscópico cargado, en la zona común de las dos imágenes, en un rectángulo o en el interior de la zona delimitada por una línea cerrada seleccionada, lo guarda en un GeoTIFF y lo carga como archivo de referencia. CREA\_MDS sustituye a la orden [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md), que ya no existe. Si se activa la nube de puntos, la orden escribe además junto al GeoTIFF una nube de puntos LAS con un punto por celda con altura y el color de la imagen izquierda.
 
 La correlación densa compara las dos imágenes del par para obtener la altura de cada celda de una rejilla regular. El resultado es un ráster (imagen formada por celdas) de alturas en metros, con celdas cuadradas cuyo lado es el lado de celda indicado.
 
