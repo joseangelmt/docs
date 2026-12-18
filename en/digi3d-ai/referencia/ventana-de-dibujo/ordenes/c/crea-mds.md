@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: bdd7d8f2be9599ba793d7cbb3fa4edabddba47cc -->
+<!-- origen: 73f0c9dc633becc554daa1977ae3db702a289330 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -16,7 +16,7 @@ The command has five forms. Digi3D.AI chooses the form from the parameters you w
 CREATE_DSM
 ```
 
-Opens the **Create DSM by image matching** dialog box with the proposed values, and calculates with the values you accept. When you accept the dialog box, the command parameters are replaced with the chosen values, in form 3 or, if the point cloud is enabled, in form 5.
+Opens the **Create DSM by image matching** dialog box with the proposed values, and calculates with the values you accept. When you accept the dialog box, the command parameters are replaced with the chosen values, in form 3 or, if the point cloud is enabled, in form 5. If the **Calculate heights automatically** check box is selected, the command calculates the heights before it calculates the DSM (see [Automatic height calculation](#automatic-height-calculation)) and writes the heights it has calculated in the parameters.
 
 ### Form 2: without heights
 
@@ -30,7 +30,7 @@ Opens the **Create DSM by image matching** dialog box with the proposed values, 
 | 2 | 6 | `cell_size` | Cell size, in meters | No |
 | 3 | 7 | `file` | Path of the GeoTIFF file to create | No |
 
-Without the heights, the command calculates the minimum and maximum terrain heights with the height range of the digital terrain models (DTMs) loaded as reference files. It measures that range on a grid of 65 × 65 points over the rectangle of the area (with `modelo`, the bounding rectangle of the area shared by the two images) and extends it by 50 m below and above. If no loaded DTM has heights in that rectangle, it uses the range proposed by the sensor (see [Proposed values](#proposed-values)). Without the number of threads, the command uses the number of threads of the computer minus 1, and at least 1.
+Without the heights, the command calculates the minimum and maximum terrain heights of the area with the terrain points that it finds in the two images (see [Automatic height calculation](#automatic-height-calculation)). If it finds fewer than 100 points, the command displays an error and ends without calculating the DSM: use form 3 and write `min_height`, `max_height`, and `thread_count`. Without the number of threads, the command uses the number of threads of the computer minus 1, and at least 1.
 
 ```text
 CREATE_DSM=modelo 10 "c:\mds\par.tif"
@@ -110,6 +110,7 @@ Form 1 and form 4 display this dialog box.
 * **Cell size (m)**: side of each DSM cell, in meters.
 * **Calculate**: writes the calculated cell size in **Cell size (m)**, even if a value is saved for the loaded model; it does not change the other boxes. It is disabled if the ground size of a pixel cannot be calculated.
 * Text below **Cell size (m)**: "Ground size of a left image pixel: *size* m. Calculated cell size: *side* m." *size* is the square root of the area that the central pixel of the left image covers on the terrain, at the mean height of the saved height range or of the range proposed by the sensor (at a height of 0 m if neither range is available), with three significant digits. *side* is the result of multiplying the pixel size by four and rounding it to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10. If the ground size of a pixel cannot be calculated, the text is "The ground size of a left image pixel cannot be calculated."
+* **Calculate heights automatically**: if the check box is selected, the **Minimum height (m)** and **Maximum height (m)** boxes are disabled, the text below them is "Calculated when the command runs", the **OK** button does not check the heights, and the command calculates the height range when you accept the dialog box (see [Automatic height calculation](#automatic-height-calculation)). If the check box is cleared, the command uses the heights you enter.
 * **Minimum height (m)** and **Maximum height (m)**: terrain height range of the area, in meters. The matching searches for heights within this range: the calculation divides the grid into tiles (parts that are calculated separately), can narrow and extend the range of each tile, but the height range of each tile remains within the range you specify. Below these boxes, a text indicates where the proposed values come from.
 * **Number of threads**: number of threads that calculate the DSM in parallel.
 * **GeoTIFF file**: path of the file to create. The **...** button opens a dialog box to choose the path of a TIFF file.
@@ -122,7 +123,8 @@ Form 1 and form 4 display this dialog box.
 * **Area**: the area of the last run of the command with an area other than the closed line; if there is none, **Area shared by the two images**.
 * **Rectangle**: the rectangle saved for the loaded model, if it is valid; otherwise, the bounding rectangle of the area shared by the two images, calculated over the saved height range or the range proposed by the sensor, between its minimum height and its maximum height (at a height of 0 m if neither range is available). With form 4, the bounding rectangle of the selected line.
 * **Cell size**: the last one saved for the loaded model. If there is none, the calculated cell size that the text below the box shows (four times the square root of the area that the central pixel of the left image covers on the terrain, rounded to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10). If the cell size cannot be calculated, the proposed value is 1 m.
-* **Heights**, in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
+* **Calculate heights automatically**: the last value saved; if there is none, selected.
+* **Heights** (visible when you clear the **Calculate heights automatically** check box), in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
 * **GeoTIFF file**: the last file path saved for the loaded model. If there is none, the path made of the working directory of the model, the model name, `_mds_`, the proposed cell size, and `m.tif`; for example, `par01_mds_10m.tif` for the model `par01` and a cell size of 10 m.
 * **Number of threads**: the last one saved, if it is between 1 and the number of threads of the computer; otherwise, the number of threads of the computer minus 1, and at least 1.
 * **Create a LAS file with the colour of the left image**: the last value saved; if there is none, cleared.
@@ -132,14 +134,41 @@ The range proposed by the sensor is as follows:
 * With a perspective camera, the range of the Z coordinates of the points of the absolute orientation that use the Z coordinate, extended by 50 m below and above. Without such points, the sensor proposes no range.
 * With a stereo satellite, the height range shared by the two RPCs, converted to terrain Z coordinate with the absolute orientation.
 
-After validating the parameters and before calculating the area and the grid, the command saves for the next run of CREA_MDS the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the GeoTIFF file path, and, with the **Rectangle** area, the rectangle. The command saves these values with the five forms, except for the value that determines whether the point cloud is written: with forms 1 and 4 it saves the value of the **Create a LAS file with the colour of the left image** check box, with form 5 it saves the value of the `colored_point_cloud` parameter, and with forms 2 and 3, which do not have that value, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
+After validating the parameters and calculating the heights, if required, and before calculating the area and the grid, the command saves for the next run of CREA_MDS the area (if it is not the closed line), the number of threads, whether the point cloud is written and, for the loaded model, the cell size, the heights, the GeoTIFF file path, and, with the **Rectangle** area, the rectangle. The heights it saves are the ones you entered or the calculated ones. The command saves these values with the five forms, except for two: the value that determines whether the point cloud is written and the value of the **Calculate heights automatically** check box. With forms 1 and 4 it saves the value of the **Create a LAS file with the colour of the left image** check box and the value of the **Calculate heights automatically** check box. With form 5 it saves the value of the `colored_point_cloud` parameter. With forms 2 and 3, which do not have the point cloud value, it keeps the saved value; with forms 2, 3, and 5, which do not have the value of the **Calculate heights automatically** check box, it keeps the saved value. Forms 2, 3, and 5 do not use the saved values: they use the parameters you write.
+
+## Automatic height calculation
+
+The command calculates the height range of the area, before determining the area and the grid of the DSM, in these cases:
+
+* With forms 1 and 4, if the **Calculate heights automatically** check box is selected when you accept the dialog box.
+* With form 2, which has no `min_height` or `max_height`.
+
+Forms 3 and 5, and forms 1 and 4 with the check box cleared, use the heights you enter and do not run this calculation.
+
+The calculation has three stages and runs in a progress dialog box that you can cancel:
+
+1. **Search range.** This is the height range in which the command searches for terrain points:
+   * With a perspective camera, it goes from −500 m to the greatest height at which the common area of the footprints of the two images on the terrain is at least 20 % of the area of the smaller of the two footprints. The command explores the heights from 9000 m downward in steps of 100 m and refines the result in steps of 10 m. If no height greater than −500 m meets that condition, the command finds no points.
+   * With a stereo satellite, it is the height range shared by the two RPCs, converted to terrain Z coordinate with the absolute orientation (see [Proposed values](#proposed-values)).
+2. **Terrain points.** The command searches for matching points (points that it identifies in both images), with search cells whose sides measure 64 m, in the bounding rectangle of the DSM area within the area shared by the two images at the heights of the search range. With **Rectangle**, the area is the rectangle you entered; with the closed line, the inside of the line. The command splits the search into north-to-south bands, which the threads process in parallel without exceeding the chosen number of threads.
+3. **Height range.** With at least 100 points, the range goes from the 0.5th percentile of the heights of the points minus 20 m to the 99.5th percentile plus 30 m. The percentiles are interpolated linearly between the sorted heights. With fewer than 100 points, the command obtains no range.
+
+The calculated range replaces the heights in the rest of the command: the command calculates the footprints, the area, and the DSM with it, saves it for the next run as if you had entered it, and writes it in the command parameters when you use form 1 (which replaces them with those of form 3 or 5).
+
+The calculation takes a few seconds: with a large-format aerial pair and 8 threads, about 3 s to read the overview levels of the images and about 7 s to search for the terrain points. If the height calculation has read the overview levels, the DSM calculation does not read them again. If you cancel the height calculation, the command displays "The DSM calculation has been cancelled." and ends without calculating the DSM.
+
+If the search finds fewer than 100 points:
+
+* With forms 1 and 4, the command displays the message "Not enough points were found to calculate the heights. Enter the minimum and maximum heights." and opens the dialog box again with the **Calculate heights automatically** check box cleared and the other values you chose.
+* With form 2, the command displays the message "Not enough points were found to calculate the heights. Add min_height, max_height and thread_count to the parameters." and ends.
 
 ## Calculation
 
-1. The command determines the area. The area shared by the two images is the convex hull of the union of two intersections of the footprints of the two images on the terrain: the intersection at the minimum height of the height range and the intersection at the maximum height. If the footprints overlap at only one of the two heights, the shared area is the intersection at that height. With **Area shared by the two images**, the area is the shared area. With **Rectangle**, the area is the intersection of the rectangle you entered with the shared area. With the closed line, the area is the inside of the line.
-2. The command creates a grid that covers the bounding rectangle of the area (with **Rectangle**, the rectangle you entered) and is aligned with multiples of the cell size: the west edge is the largest multiple of the cell size less than or equal to the minimum easting, and the north edge is the smallest multiple greater than or equal to the maximum northing. The width is the smallest whole number of cells that reaches the maximum easting, and the height is the smallest whole number of cells that reaches the minimum northing.
-3. A progress dialog box shows the stages of the calculation.
-4. When the calculation completes successfully, the command attempts to load the GeoTIFF file as a reference file and displays the calculation report. The command does not load the point cloud.
+1. If the command does not have the heights, it calculates them (see [Automatic height calculation](#automatic-height-calculation)).
+2. The command determines the area. The area shared by the two images is the convex hull of the union of two intersections of the footprints of the two images on the terrain: the intersection at the minimum height of the height range and the intersection at the maximum height. If the footprints overlap at only one of the two heights, the shared area is the intersection at that height. With **Area shared by the two images**, the area is the shared area. With **Rectangle**, the area is the intersection of the rectangle you entered with the shared area. With the closed line, the area is the inside of the line.
+3. The command creates a grid that covers the bounding rectangle of the area (with **Rectangle**, the rectangle you entered) and is aligned with multiples of the cell size: the west edge is the largest multiple of the cell size less than or equal to the minimum easting, and the north edge is the smallest multiple greater than or equal to the maximum northing. The width is the smallest whole number of cells that reaches the maximum easting, and the height is the smallest whole number of cells that reaches the minimum northing.
+4. A progress dialog box shows the stages of the calculation.
+5. When the calculation completes successfully, the command attempts to load the GeoTIFF file as a reference file and displays the calculation report. The command does not load the point cloud.
 
 When the GeoTIFF file is loaded, with forms 1 and 4 the program can display the import parameters dialog box of the format if the importer requests it. This dialog box does not appear in unattended mode or if default parameters are already saved for the format. If you cancel the dialog box, the file is not loaded and the command displays the report anyway. With forms 2, 3, and 5, no import parameters dialog box appears. If the program already has a file with the same path and the same importer loaded as a reference file, it displays an error notice and does not load it again.
 
@@ -149,7 +178,9 @@ The pixel origin of the images is taken from the [Pixel origin](/digi3d-ai/refer
 
 ### Calculating the DSM dialog box
 
-* **Stage text**: current stage. The stages are **Reading the overview levels of the images**, **Detecting the fill of the images** (see [Fill of the images](#fill-of-the-images)), **Calculating the terrain points**, **Calculating the DSM tiles**, and **Writing the DSM GeoTIFF**.
+The command displays one progress dialog box during the height calculation and another during the subsequent DSM calculation.
+
+* **Stage text**: current stage. The stages of the height calculation are **Reading the overview levels of the images** and **Calculating the height range of the area**. The stages of the DSM calculation are **Reading the overview levels of the images** (which ends immediately if the height calculation has already read them), **Detecting the fill of the images** (see [Fill of the images](#fill-of-the-images)), **Calculating the terrain points**, **Calculating the DSM tiles**, and **Writing the DSM GeoTIFF**.
 * **Stage bar** and **Total progress**: progress of the current stage and of the whole calculation.
 * **Cancel** or **Esc**: requests cancellation, disables the button, and changes the dialog box title to "Cancelling the DSM calculation...". The dialog box closes when the calculation stops. **Enter** does not close the dialog box.
 
@@ -211,6 +242,7 @@ When the calculation completes successfully, the message bar shows "DSM calculat
   * Discarded: tiles whose maximum rectification residual exceeds the allowed value and that cannot be divided. Their cells have no height.
   * Recalculated: tiles and subtiles that the calculation calculates again with the extended height range. The calculation extends one end of the range by 30 m, without going outside the height range of the area, if at least 3 % of the cells with a height of the tile are within 1 m of that end. Each tile is recalculated at most 3 times.
 * Number of terrain points that the command calculates before the tiles to narrow the height range of each tile.
+* Height range of the area, with its origin: if the command calculated it, the number of terrain points used to calculate it, the 0.5th and 99.5th percentiles of their heights, and the calculation time, in seconds; if you entered it, "entered in the dialog box" (forms 1 and 4 with the **Calculate heights automatically** check box cleared) or "entered in the command parameters" (forms 3 and 5). The height calculation time is not included in the DSM calculation time.
 * Number of cells without a height because, in either image, their projection does not exist, falls outside the image, or falls on the fill, or because one of the four points located 16 pixels from the projection in the same row or column falls on the fill (see [Fill of the images](#fill-of-the-images)). These cells had a calculated height before the check.
 * With the point cloud: path of the point cloud, number of points, number of points without color (written with color 0) because their projection does not exist or falls outside the left image, and time spent calculating the colors and writing the points, in seconds, included in the calculation time.
 
@@ -230,7 +262,8 @@ The command displays each error in the message bar and in a message box, except 
 | The cell size must be greater than 0. | Enter a cell size greater than 0. |
 | The minimum easting and northing of the rectangle must be less than the maximum ones. | Correct the limits of the rectangle. |
 | The minimum height must be less than the maximum height. | Correct the heights. |
-| There are no heights for the area: no loaded DEM has heights in the area and the sensor does not propose any. Add the minimum height, the maximum height and the number of threads to the parameters. | Use form 3, or load a DTM that covers the area. |
+| Not enough points were found to calculate the heights. Enter the minimum and maximum heights. | Clear the **Calculate heights automatically** check box and enter the terrain heights of the area. The command opens the dialog box again with the check box cleared. |
+| Not enough points were found to calculate the heights. Add min_height, max_height and thread_count to the parameters. | Use form 3 and write `min_height`, `max_height`, and `thread_count`. |
 | Enter the path of the DSM GeoTIFF file. | Enter the path in the dialog box. |
 | The number of threads must be between 1 and N, inclusive. | Enter a number of threads between 1 and the number of threads of the computer (N). |
 | The footprints of the two images overlap at neither the minimum height nor the maximum height of the area. | Check the minimum and maximum heights: the command calculates the image footprints at those two heights. |
@@ -265,7 +298,8 @@ The command displays each error in the message bar and in a message box, except 
 Exceptions to the rule that the command displays each error in the message bar and in a message box:
 
 * The message "The selected geometry is not a closed line with at least three vertices." appears only in the message bar, and the command keeps waiting for you to select the line.
-* If the **Create DSM by image matching** dialog box does not accept the values, it displays a message box with the error and stays open. This happens with the messages "Enter the path of the DSM GeoTIFF file.", "The cell size must be greater than 0.", "The minimum easting and northing of the rectangle must be less than the maximum ones." and "The minimum height must be less than the maximum height.". When the dialog box causes them, these messages do not appear in the message bar. If the number of threads is not between 1 and the number of threads of the computer, the dialog box displays the standard message that asks for a whole number between those two values.
+* If the **Create DSM by image matching** dialog box does not accept the values, it displays a message box with the error and stays open. This happens with the messages "Enter the path of the DSM GeoTIFF file.", "The cell size must be greater than 0.", "The minimum easting and northing of the rectangle must be less than the maximum ones." and "The minimum height must be less than the maximum height.". When the dialog box causes them, these messages do not appear in the message bar. If the number of threads is not between 1 and the number of threads of the computer, the dialog box displays the standard message that asks for a whole number between those two values. With the **Calculate heights automatically** check box selected, the dialog box does not check the heights.
+* After the message "Not enough points were found to calculate the heights. Enter the minimum and maximum heights.", the command does not end: it opens the **Create DSM by image matching** dialog box again.
 
 ## Command characteristics
 
