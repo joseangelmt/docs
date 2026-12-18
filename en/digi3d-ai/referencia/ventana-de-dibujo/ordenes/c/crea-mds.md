@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 47a02facb8516b99dc6d06a0ed324aec5b13fecc -->
+<!-- origen: 9ac58c5aa1a11bfddc0c3e7b2b231e45ddb32cdc -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -108,6 +108,8 @@ Form 1 and form 4 display this dialog box.
 * **Area**: **Area shared by the two images** or **Rectangle**. With form 4 it contains only **Selected closed line** and is disabled.
 * **Minimum easting**, **Minimum northing**, **Maximum easting**, and **Maximum northing**: limits of the rectangle, in meters of the terrain CRS. They are enabled only if **Area** is **Rectangle**.
 * **Cell size (m)**: side of each DSM cell, in meters.
+* **Calculate**: writes the calculated cell size in **Cell size (m)**, even if a value is saved for the loaded model; it does not change the other boxes. It is disabled if the ground size of a pixel cannot be calculated.
+* Text below **Cell size (m)**: "Ground size of a left image pixel: *size* m. Calculated cell size: *side* m." *size* is the square root of the area that the central pixel of the left image covers on the terrain, at the mean height of the saved height range or of the range proposed by the sensor (at a height of 0 m if neither range is available), with three significant digits. *side* is the result of multiplying the pixel size by four and rounding it to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10. If the ground size of a pixel cannot be calculated, the text is "The ground size of a left image pixel cannot be calculated."
 * **Minimum height (m)** and **Maximum height (m)**: terrain height range of the area, in meters. The matching searches for heights within this range: the calculation divides the grid into tiles (parts that are calculated separately), can narrow and extend the range of each tile, but the height range of each tile remains within the range you specify. Below these boxes, a text indicates where the proposed values come from.
 * **Number of threads**: number of threads that calculate the DSM in parallel.
 * **GeoTIFF file**: path of the file to create. The **...** button opens a dialog box to choose the path of a TIFF file.
@@ -118,7 +120,7 @@ Form 1 and form 4 display this dialog box.
 
 * **Area**: the area of the last run of the command with an area other than the closed line; if there is none, **Area shared by the two images**.
 * **Rectangle**: the rectangle saved for the loaded model, if it is valid; otherwise, the bounding rectangle of the area shared by the two images, calculated over the saved height range or the range proposed by the sensor, between its minimum height and its maximum height (at a height of 0 m if neither range is available). With form 4, the bounding rectangle of the selected line.
-* **Cell size**: the last one saved for the loaded model. If there is none, four times the square root of the area that the central pixel of the left image covers on the terrain, at the mean height of the saved height range or of the range proposed by the sensor (at a height of 0 m if neither range is available), rounded to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10. If the cell size cannot be calculated, the proposed value is 1 m.
+* **Cell size**: the last one saved for the loaded model. If there is none, the calculated cell size that the text below the box shows (four times the square root of the area that the central pixel of the left image covers on the terrain, rounded to the nearest value, on a logarithmic scale, of the series 1, 2, 2.5, 5, and 10 multiplied by a power of 10). If the cell size cannot be calculated, the proposed value is 1 m.
 * **Heights**, in order of priority: the last ones saved for the loaded model; the height range of the DTMs loaded as reference files in the rectangle of the proposed area, extended by 50 m below and above; the range proposed by the sensor. If there is none, the boxes are empty and the text asks you to enter the heights.
 * **GeoTIFF file**: the last file path saved for the loaded model. If there is none, the path made of the working directory of the model, the model name, `_mds_`, the proposed cell size, and `m.tif`; for example, `par01_mds_10m.tif` for the model `par01` and a cell size of 10 m.
 * **Number of threads**: the last one saved, if it is between 1 and the number of threads of the computer; otherwise, the number of threads of the computer minus 1, and at least 1.
