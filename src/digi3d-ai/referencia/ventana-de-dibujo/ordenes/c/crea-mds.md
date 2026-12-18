@@ -145,7 +145,7 @@ El origen del píxel de las imágenes se toma de la opción [Origen del píxel](
 
 ### Cuadro de diálogo Calculando el MDS
 
-* **Texto de la etapa**: etapa en curso. Las etapas son **Lectura de los niveles de vista general de las imágenes**, **Cálculo de los puntos del terreno**, **Cálculo de las teselas del MDS** y **Escritura del GeoTIFF del MDS**.
+* **Texto de la etapa**: etapa en curso. Las etapas son **Lectura de los niveles de vista general de las imágenes**, **Detección del relleno de las imágenes** (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)), **Cálculo de los puntos del terreno**, **Cálculo de las teselas del MDS** y **Escritura del GeoTIFF del MDS**.
 * **Barra de la etapa** y **Progreso total**: progreso de la etapa en curso y del cálculo completo.
 * **Cancelar** o **Esc**: solicita la cancelación, deshabilita el botón y cambia el título del cuadro a «Cancelando el cálculo del MDS...». El cuadro se cierra cuando el cálculo se detiene. **Enter** no cierra el cuadro.
 
@@ -160,11 +160,25 @@ Con la forma 5 y `colored_point_cloud` igual a `1`, la orden sustituye el archiv
 
 Con la nube de puntos, la orden calcula el color de los puntos y los escribe en `<nube>.tmp` durante la etapa **Cálculo de las teselas del MDS**, cada vez que termina una fila de teselas. Al finalizar correctamente el cálculo, la orden renombra primero `<archivo>.tmp` con la ruta del GeoTIFF indicado y después `<nube>.tmp` con la ruta de la nube, y sustituye la nube de destino si ya existe. Si cancelas o el cálculo falla, la nube de destino no cambia y se elimina `<nube>.tmp`. Si falla el renombrado de la nube después del renombrado del GeoTIFF, el GeoTIFF queda escrito, la orden muestra el error de la nube y no carga el GeoTIFF.
 
+### Relleno de las imágenes
+
+Algunas imágenes tienen la zona con datos rodeada de píxeles de un color constante, el relleno; por ejemplo, una imagen girada al georreferenciarla tiene relleno blanco o negro alrededor del cuadrilátero con datos. La correlación encuentra alturas falsas sobre el relleno, así que la orden deja sin altura las celdas cuya proyección, o alguno de los cuatro puntos situados a 16 píxeles de esa proyección en la misma fila o columna, cae sobre el relleno.
+
+En la etapa **Detección del relleno de las imágenes**, la orden lee el píxel de las cuatro esquinas de cada imagen a resolución completa. Si el valor de cada canal coincide en los cuatro píxeles, esos valores forman el color de relleno de la imagen; si no, la imagen no tiene relleno. En cada fila de una imagen con relleno, son relleno los píxeles del color de relleno contiguos al extremo izquierdo de la fila y los contiguos al extremo derecho. Un píxel del color de relleno rodeado de píxeles con datos, como una cubierta blanca, no es relleno. Una fila en la que todos los píxeles tienen el color de relleno es relleno entera. La orden lee la imagen solo desde cada extremo de la fila hasta el primer píxel con datos.
+
+Durante la etapa **Cálculo de las teselas del MDS**, antes de escribir cada fila de teselas en el GeoTIFF y en la nube de puntos, la orden proyecta en las dos imágenes, con la geometría del par, el centro de cada celda con altura, a la altura de la celda. La celda queda sin altura si, en alguna de las dos imágenes, se cumple una de estas condiciones:
+
+* La geometría no puede proyectar el centro de la celda.
+* La proyección cae fuera de la imagen.
+* La imagen tiene relleno y la proyección cae sobre el relleno, o alguno de los cuatro puntos situados a 16 píxeles de la proyección, en la misma fila o en la misma columna de la imagen, cae sobre el relleno. Un punto que queda fuera de la imagen no cuenta como relleno.
+
+Con una imagen sin relleno, la orden solo comprueba que la proyección existe y cae dentro de la imagen.
+
 ### Archivo GeoTIFF
 
 * Ráster de 32 bits en coma flotante, con las alturas en metros, en teselas de 512 × 512 celdas (estas teselas del archivo no son las teselas de cálculo del informe), comprimido con Deflate. Si el MDS ocupa más de 2 GiB sin comprimir, el archivo usa el formato BigTIFF.
 * Georreferencia: la esquina noroeste de la rejilla y celdas cuadradas de lado igual al lado de celda, con el código EPSG del SRC del terreno. Si el SRC vertical tiene código EPSG, el archivo contiene ese código y el metro como unidad vertical. El SRC vertical es el de la orientación absoluta, si esta tiene un SRC compuesto con parte vertical, o, si no, el SRC vertical del dibujo.
-* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor. Con la zona común, con **Rectángulo** y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
+* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor, también las que la orden deja sin altura por el relleno de las imágenes (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)). Con la zona común, con **Rectángulo** y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
 * Si el archivo se puede importar, se carga como archivo de referencia al terminar.
 
 ### Archivo LAS de la nube de puntos
@@ -185,14 +199,15 @@ La orden escribe la nube de puntos si se activa la casilla **Nube de puntos con 
 Cuando el cálculo finaliza correctamente, la barra de mensajes muestra «MDS calculado» y un cuadro de mensaje muestra:
 
 * Ruta del archivo GeoTIFF.
-* Tiempo del cálculo, en segundos, desde la lectura de los niveles de vista general hasta la escritura del archivo.
-* Porcentaje de celdas de la rejilla con altura.
+* Tiempo del cálculo, en segundos, desde la lectura de los niveles de vista general hasta la escritura del archivo, incluida la detección del relleno de las imágenes.
+* Porcentaje de celdas de la rejilla con altura en el GeoTIFF. Las celdas que la orden deja sin altura al comprobar su proyección forman parte del total de celdas de la rejilla, pero no del número de celdas con altura.
 * Número de teselas calculadas, divididas, descartadas y recalculadas. El cálculo divide la rejilla en teselas de 256 × 256 celdas.
   * Calculadas: teselas y subteselas calculadas. Una tesela recalculada cuenta una vez.
   * Divididas: teselas que el cálculo divide en cuatro subteselas porque el residuo máximo de la rectificación de la tesela supera el valor admitido o porque la estimación de memoria de la tesela supera el presupuesto de memoria.
   * Descartadas: teselas cuyo residuo máximo de rectificación supera el valor admitido y que no se pueden dividir. Sus celdas quedan sin altura.
   * Recalculadas: teselas y subteselas que el cálculo vuelve a calcular con el intervalo de alturas ampliado. El cálculo amplía un extremo del intervalo 30 m, sin salir del intervalo de alturas de la zona, si al menos el 3 % de las celdas con altura de la tesela está a 1 m o menos de ese extremo. Cada tesela se recalcula como máximo 3 veces.
 * Número de puntos del terreno que la orden calcula antes de las teselas para acotar el intervalo de alturas de cada tesela.
+* Número de celdas sin altura porque, en alguna de las dos imágenes, su proyección no existe, cae fuera de la imagen o cae sobre el relleno, o porque alguno de los cuatro puntos situados a 16 píxeles de la proyección en la misma fila o columna cae sobre el relleno (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)). Estas celdas tenían altura calculada antes de la comprobación.
 * Con la nube de puntos: ruta de la nube, número de puntos, número de puntos sin color (escritos con color 0) porque su proyección no existe o cae fuera de la imagen izquierda, y tiempo de cálculo del color y escritura de los puntos, en segundos, incluido en el tiempo del cálculo.
 
 Si cancelas el cálculo, la orden muestra «Se ha cancelado el cálculo del MDS.» en la barra de mensajes y en un cuadro de mensaje.

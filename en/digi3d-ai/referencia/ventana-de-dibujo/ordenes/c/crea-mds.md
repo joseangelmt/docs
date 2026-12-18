@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: c8cf80f0df4c2565ab993fe2d06998cfe2a8aa55 -->
+<!-- origen: 620e6f1d3d18d67d784b0963d83413e87c1b5107 -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -146,7 +146,7 @@ The pixel origin of the images is taken from the [Pixel origin](/digi3d-ai/refer
 
 ### Calculating the DSM dialog box
 
-* **Stage text**: current stage. The stages are **Reading the overview levels of the images**, **Calculating the terrain points**, **Calculating the DSM tiles**, and **Writing the DSM GeoTIFF**.
+* **Stage text**: current stage. The stages are **Reading the overview levels of the images**, **Detecting the fill of the images** (see [Fill of the images](#fill-of-the-images)), **Calculating the terrain points**, **Calculating the DSM tiles**, and **Writing the DSM GeoTIFF**.
 * **Stage bar** and **Total progress**: progress of the current stage and of the whole calculation.
 * **Cancel** or **Esc**: requests cancellation, disables the button, and changes the dialog box title to "Cancelling the DSM calculation...". The dialog box closes when the calculation stops. **Enter** does not close the dialog box.
 
@@ -161,11 +161,25 @@ With form 5 and `colored_point_cloud` set to `1`, the command replaces the exist
 
 With the point cloud, the command calculates the color of the points and writes them to `<cloud>.tmp` during the **Calculating the DSM tiles** stage, each time a row of tiles is finished. When the calculation completes successfully, the command first renames `<file>.tmp` to the specified GeoTIFF path and then renames `<cloud>.tmp` to the point cloud path, replacing the destination point cloud if it already exists. If you cancel or the calculation fails, the destination point cloud does not change and `<cloud>.tmp` is deleted. If renaming the point cloud fails after the GeoTIFF has been renamed, the GeoTIFF remains written, the command displays the point cloud error, and it does not load the GeoTIFF.
 
+### Fill of the images
+
+Some images have the area with data surrounded by pixels of a constant color, the fill; for example, an image rotated when it was georeferenced has white or black fill around the quadrilateral with data. The correlation finds false heights over the fill, so the command leaves without a height the cells whose projection, or one of the four points located 16 pixels from that projection in the same row or column, falls on the fill.
+
+In the **Detecting the fill of the images** stage, the command reads the pixel at each of the four corners of each image at full resolution. If each channel has the same value across the four pixels, those values make up the fill color of the image; otherwise, the image has no fill. In each row of an image with fill, the fill consists of the pixels of the fill color that are contiguous to the left end of the row and those contiguous to the right end. A pixel of the fill color surrounded by pixels with data, such as a white roof, is not fill. A row in which every pixel has the fill color is entirely fill. The command reads the image only from each end of the row up to the first pixel with data.
+
+During the **Calculating the DSM tiles** stage, before writing each row of tiles to the GeoTIFF and to the point cloud, the command projects the center of each cell with a height onto the two images, at the height of the cell, using the geometry of the pair. The cell is left without a height if, in either image, one of these conditions is met:
+
+* The geometry cannot project the center of the cell.
+* The projection falls outside the image.
+* The image has fill and the projection falls on the fill, or one of the four points located 16 pixels from the projection, in the same row or in the same column of the image, falls on the fill. A point outside the image does not count as fill.
+
+With an image without fill, the command only checks that the projection exists and falls inside the image.
+
 ### GeoTIFF file
 
 * 32-bit floating-point raster, with the heights in meters, in tiles of 512 × 512 cells (these file tiles are not the calculation tiles of the report), compressed with Deflate. If the DSM takes more than 2 GiB uncompressed, the file uses the BigTIFF format.
 * Georeferencing: the northwest corner of the grid and square cells whose side equals the cell size, with the EPSG code of the terrain CRS. If the vertical CRS has an EPSG code, the file contains that code and the meter as the vertical unit. The vertical CRS is the one of the absolute orientation, if that orientation has a compound CRS with a vertical part, or, otherwise, the vertical CRS of the drawing.
-* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value. With the shared area, with **Rectangle**, and with the closed line, the cells whose center is outside the area also contain it. With **Rectangle**, the grid covers the rectangle you entered and the area is the intersection of the rectangle with the area shared by the two images, so the cells of the rectangle that are outside the shared area contain the no-data value.
+* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value, as do the cells that the command leaves without a height because of the fill of the images (see [Fill of the images](#fill-of-the-images)). With the shared area, with **Rectangle**, and with the closed line, the cells whose center is outside the area also contain it. With **Rectangle**, the grid covers the rectangle you entered and the area is the intersection of the rectangle with the area shared by the two images, so the cells of the rectangle that are outside the shared area contain the no-data value.
 * If the file can be imported, it is loaded as a reference file when the command finishes.
 
 ### LAS point cloud file
@@ -186,14 +200,15 @@ The command writes the point cloud if the **Point cloud with the colour of the l
 When the calculation completes successfully, the message bar shows "DSM calculated" and a message box shows:
 
 * Path of the GeoTIFF file.
-* Calculation time, in seconds, from reading the overview levels to writing the file.
-* Percentage of grid cells with a height.
+* Calculation time, in seconds, from reading the overview levels to writing the file, including the detection of the fill of the images.
+* Percentage of grid cells with a height in the GeoTIFF. The cells that the command leaves without a height after checking their projection are part of the total number of grid cells but not of the number of cells with a height.
 * Number of tiles calculated, divided, discarded, and recalculated. The calculation divides the grid into tiles of 256 × 256 cells.
   * Calculated: tiles and subtiles calculated. A recalculated tile counts once.
   * Divided: tiles that the calculation divides into four subtiles because the maximum rectification residual of the tile exceeds the allowed value or because the memory estimate of the tile exceeds the memory budget.
   * Discarded: tiles whose maximum rectification residual exceeds the allowed value and that cannot be divided. Their cells have no height.
   * Recalculated: tiles and subtiles that the calculation calculates again with the extended height range. The calculation extends one end of the range by 30 m, without going outside the height range of the area, if at least 3 % of the cells with a height of the tile are within 1 m of that end. Each tile is recalculated at most 3 times.
 * Number of terrain points that the command calculates before the tiles to narrow the height range of each tile.
+* Number of cells without a height because, in either image, their projection does not exist, falls outside the image, or falls on the fill, or because one of the four points located 16 pixels from the projection in the same row or column falls on the fill (see [Fill of the images](#fill-of-the-images)). These cells had a calculated height before the check.
 * With the point cloud: path of the point cloud, number of points, number of points without color (written with color 0) because their projection does not exist or falls outside the left image, and time spent calculating the colors and writing the points, in seconds, included in the calculation time.
 
 If you cancel the calculation, the command displays "The DSM calculation has been cancelled." in the message bar and in a message box.
