@@ -14,8 +14,9 @@ Uno de los métodos de visualización estereoscópica disponibles en tu equipo (
 * **Entrelazado vertical**: para monitores o pantallas con columnas alternas polarizadas.
 * **Anaglifo**: para gafas con un filtro de distinto color para cada ojo.
 * **3D lado a lado a medio ancho (Half SBS)**: para gafas o televisores 3D en modo lado a lado a medio ancho. La pantalla estira cada mitad al doble de ancho y Digi3D.AI dibuja cada mitad comprimida a la mitad en horizontal.
+* **Realidad virtual**: para visores de realidad virtual compatibles con OpenXR. El visor muestra la ventana fotogramétrica en una ventana rectangular situada delante de ti y el monitor muestra la imagen del ojo izquierdo. Las opciones [Ancho de la ventana de realidad virtual (m)](ancho-de-la-ventana-de-realidad-virtual.md), [Distancia a la ventana de realidad virtual (m)](distancia-a-la-ventana-de-realidad-virtual.md) y [Passthrough en realidad virtual](passthrough-en-realidad-virtual.md) configuran la ventana del visor.
 
-La página [Pantalla completa](../../../ventana-fotogrametrica/pantalla-completa.md) explica cómo elegir la disposición según el modo de la pantalla de unas gafas o de un televisor 3D.
+La página [Pantalla completa](../../../ventana-fotogrametrica/pantalla-completa.md) explica cómo elegir la disposición según el modo de la pantalla de unas gafas o de un televisor 3D. La página [Realidad virtual](../../../ventana-fotogrametrica/realidad-virtual.md) explica los requisitos, la sesión y los avisos del tipo **Realidad virtual**.
 
 <details>
 <summary>Dónde se almacena</summary>

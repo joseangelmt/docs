@@ -1,6 +1,6 @@
 # Stereoscopy
 <!-- id: estereoscopia -->
-<!-- origen: 756ef5a7bf5f005e1d616a771758c9727feced34 -->
+<!-- origen: 31aa96f061f71b7f108f09799b2b42bceb890622 -->
 
 Specifies the method used to display stereoscopy.
 
@@ -15,8 +15,9 @@ One of the stereoscopic display methods available on your computer (depending on
 * **Vertically interlaced**: for monitors or screens with alternate polarized columns.
 * **Anaglyph**: for glasses with a different color filter for each eye.
 * **Half-width 3D side-by-side (Half SBS)**: for 3D glasses or televisions in half-width side-by-side mode. The screen stretches each half to twice its width, and Digi3D.AI draws each half compressed to half its width.
+* **Virtual reality**: for virtual reality headsets compatible with OpenXR. The headset shows the photogrammetric window in a rectangular window in front of you and the monitor shows the left-eye image. The options [Virtual reality window width (m)](ancho-de-la-ventana-de-realidad-virtual.md), [Virtual reality window distance (m)](distancia-a-la-ventana-de-realidad-virtual.md) and [Virtual reality passthrough](passthrough-en-realidad-virtual.md) configure the window in the headset.
 
-The [Full screen](../../../ventana-fotogrametrica/pantalla-completa.md) page explains how to choose the layout according to the display mode of 3D glasses or a 3D television.
+The [Full screen](../../../ventana-fotogrametrica/pantalla-completa.md) page explains how to choose the layout according to the display mode of 3D glasses or a 3D television. The [Virtual reality](../../../ventana-fotogrametrica/realidad-virtual.md) page explains the requirements, the session and the notices of the **Virtual reality** type.
 
 <details>
 <summary>Where it is stored</summary>
