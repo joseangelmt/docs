@@ -66,6 +66,8 @@ Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el
 
 El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre su losa, a lo largo de la vía) es muro, también su remate inclinado hacia fuera, aunque se vea algo detrás de él o la nube acabe en él.
 
+Sobre la losa de un andén (hasta 4 m por encima) no hay vegetación: los pilares de la marquesina son techado; los carteles con el nombre de la estación (sobre dos postes o colgados entre pilares), señal, con su prisma en el vectorial; lo demás (un banco, una persona), sin clasificar. La copa de un árbol de fuera que cuelga sobre el andén sí es vegetación. Un cartel de menos de 1,5 m, o de través a la vía, queda sin clasificar.
+
 ## Los muros
 
 Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos, por poco metido que esté (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
