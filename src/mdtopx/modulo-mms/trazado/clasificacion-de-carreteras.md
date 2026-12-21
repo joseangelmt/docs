@@ -7,7 +7,7 @@ Clasifica la nube de una carretera tomada con un sistema de cartografía móvil 
 
 Detecta los elementos siguientes:
 
-* la calzada, los arcenes, las marcas viales (lineales y superficiales), el otro asfalto (accesos, apartaderos), la mediana, las cunetas, los taludes y el resto del suelo;
+* la calzada, los arcenes, las marcas viales (lineales y superficiales), el otro asfalto (accesos, apartaderos; también con una marca vial o un parcheo más oscuro dentro), la mediana (entre las dos calzadas), las cunetas, los taludes y el resto del suelo;
 * los vehículos sobre la calzada (también uno visto solo por un costado y uno que va a la velocidad del sensor, que sale estirado); el asfalto que se ve por debajo de ellos, calzada;
 * los pasos superiores y los túneles;
 * los pórticos y banderolas de señalización, con los pilares que los sostienen;
@@ -19,6 +19,9 @@ Detecta los elementos siguientes:
 * los cables aéreos (las líneas eléctricas y telefónicas que cruzan la carretera o van a lo largo), solo con la clase de sus
   puntos: no van al vectorial ni a la base de datos;
 * la vegetación baja y el ruido bajo el suelo.
+
+La mediana, las cunetas, los taludes y el resto del suelo toman en cada sitio lo más abundante en 5 m a lo largo de la
+carretera: así no salen a rayas.
 
 Si se pide, rellena con puntos sintéticos los huecos que dejan en la calzada los vehículos.
 
