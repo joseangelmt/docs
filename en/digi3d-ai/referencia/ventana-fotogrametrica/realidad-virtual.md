@@ -1,6 +1,6 @@
 # Virtual reality
 <!-- id: realidad-virtual -->
-<!-- origen: 5b5a326ad7801a209978454fd7a84c81472e2d99 -->
+<!-- origen: 6d66e6a6d26dad0a7fa7fc75b249c4ecfe2914d4 -->
 
 The **Virtual reality** stereo type shows the photogrammetric window in a virtual reality headset through OpenXR, the Khronos Group standard interface that connects programs with headsets. The headset shows the stereo pair of the model in a rectangular window in front of you: the left eye of the headset receives the image of the left eye of the model and the right eye of the headset receives the image of the right eye. The monitor of the computer still shows the photogrammetric window.
 
@@ -8,7 +8,7 @@ The **Virtual reality** stereo type shows the photogrammetric window in a virtua
 
 * A headset and its software, which includes an OpenXR runtime: the component from the headset manufacturer that receives the images from Digi3D.AI and sends them to the headset. Install the software of the headset (for example, Meta Quest Link) and set it as the active OpenXR runtime.
 * The headset connected when the virtual reality session starts.
-* A runtime that offers the `XR_KHR_opengl_enable` extension (delivery of OpenGL images) and whose minimum OpenGL version does not exceed the one of the photogrammetric window.
+* A runtime that offers the `XR_KHR_opengl_enable` extension (delivery of OpenGL images) and whose minimum OpenGL version does not exceed the one of the OpenGL context that Digi3D.AI creates for the session. Digi3D.AI creates the OpenGL context for the virtual reality session with the highest OpenGL version in the range from 4.0 to 4.6, inclusive, that the graphics card driver supports, even if the photogrammetric window uses an earlier version. If the driver supports none of the OpenGL versions from 4.0 to 4.6, inclusive, Digi3D.AI uses the version of the photogrammetric window.
 * A model whose sensor supports stereoscopy. If the sensor does not support it, Digi3D.AI displays the model monoscopically, whatever the stereo type.
 
 The Digi3D.AI installer copies the OpenXR loader (`openxr_loader.dll`) and the `jsoncpp.dll` library, which this loader needs, to the installation folder.
@@ -62,7 +62,7 @@ Digi3D.AI shows the notices of the virtual reality session in a warning balloon 
 | :--- | :--- |
 | The virtual reality session could not be started because no OpenXR runtime is available (*detail*). Install the software of the headset (for example, Meta Quest Link), set it as the active OpenXR runtime and run the START\_VR\_SESSION command. | Digi3D.AI cannot load `openxr_loader.dll`, or OpenXR reports that no runtime is available, or the runtime fails when it lists its extensions or when it creates the OpenXR instance. Install the software of the headset, set it as the active OpenXR runtime and run START\_VR\_SESSION |
 | The virtual reality session could not be started because the OpenXR runtime has no headset available (*detail*). Connect the headset and run the START\_VR\_SESSION command. | The OpenXR runtime finds no headset. Connect the headset and run START\_VR\_SESSION |
-| The virtual reality session could not be started (*detail*). | The session fails for another reason; for example, the runtime does not offer the `XR_KHR_opengl_enable` extension, requires a higher OpenGL version than the one of the window, does not offer a compatible image format or does not offer a reference space. The *detail* text indicates the call that failed |
+| The virtual reality session could not be started (*detail*). | The session fails for another reason; for example, the runtime does not offer the `XR_KHR_opengl_enable` extension, requires a higher OpenGL version than the one of the context that Digi3D.AI creates for the session, does not offer a compatible image format or does not offer a reference space. The *detail* text indicates the call that failed |
 | The OpenXR runtime has not finished closing the previous virtual reality session. Try again in a few seconds. | A previous close is still in progress. Wait a few seconds and run START\_VR\_SESSION |
 | A virtual reality session is already running. | You run START\_VR\_SESSION while a session is running, in the same window or in another one. Digi3D.AI does not show this notice when a window opens |
 | The active photogrammetric window does not use the “Virtual reality” stereo type. | You run START\_VR\_SESSION in a window that does not use this stereo type. Choose **Virtual reality** in the [Stereoscopy](../cuadros-de-dialogo/configuracion/ventana-fotogrametrica/estereoscopia.md) option and open another photogrammetric window |
