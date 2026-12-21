@@ -2944,6 +2944,7 @@
     * [Lista de códigos](mdtopx/otras-herramientas/lista-de-codigos/README.md)
       * [Código Nuevo](mdtopx/otras-herramientas/lista-de-codigos/codigo-nuevo.md)
       * [Cargar DIGI.TAB](mdtopx/otras-herramientas/lista-de-codigos/cargar-digi.tab.md)
+      * [Códigos de los archivos DGN (DGNBIN.tab)](mdtopx/otras-herramientas/lista-de-codigos/dgnbin-tab.md)
     * [Editar elementos](mdtopx/otras-herramientas/editar-elementos/README.md)
       * [Información de línea](mdtopx/otras-herramientas/editar-elementos/informacion-de-linea.md)
       * [Información adicional de línea](mdtopx/otras-herramientas/editar-elementos/informacion-adicional-de-linea.md)
