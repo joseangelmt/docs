@@ -67,7 +67,7 @@ A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.
 
 The wall at the outer edge of a platform (a wall 2 m high or more standing on its slab, along the track) is wall, also its top leaning outwards, even if something is seen behind it or the cloud ends at it.
 
-On the slab of a platform (up to 4 m above it) there is no vegetation: the pillars of the canopy are canopy; the signs with the name of the station (on two posts or hanging between pillars), signal, with their prism in the vector data; anything else (a bench, a person), unclassified. The crown of a tree from outside hanging over the platform is vegetation. A sign shorter than 1.5 m, or across the track, stays unclassified.
+On the slab of a platform (up to 4 m above it) there is no vegetation: the pillars of the canopy are canopy; the signs with the name of the station (on two posts or hanging between pillars) and the information panels on two posts, signal, with their prism in the vector data; anything else (a bench, a person, a panel hanging from a pillar), unclassified. This also applies to the points that already had another class, except with **Keep what is already classified**. The crown of a tree from outside hanging over the platform is vegetation. A sign less than 1.5 m long (1 m, for a panel on two posts), or across the track, stays unclassified.
 
 ## The walls
 
