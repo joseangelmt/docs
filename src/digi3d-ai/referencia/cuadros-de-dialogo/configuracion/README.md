@@ -654,10 +654,6 @@ Configura la visualización estereoscópica y el comportamiento de la ventana fo
 * **[Duración mínima del desplazamiento animado (s)](ventana-fotogrametrica/duracion-minima-del-desplazamiento-animado.md)** — Duración mínima de las animaciones de desplazamiento; con 0, ningún desplazamiento se anima.
 * **[Duración máxima del desplazamiento animado (s)](ventana-fotogrametrica/duracion-maxima-del-desplazamiento-animado.md)** — Duración de la animación de un desplazamiento igual a la distancia máxima, si supera la duración mínima.
 * **[Distancia máxima del desplazamiento animado](ventana-fotogrametrica/distancia-maxima-del-desplazamiento-animado.md)** — Distancia por encima de la cual el desplazamiento se aplica sin animación.
-* **[Cambiar resolución](ventana-fotogrametrica/cambiar-resolucion.md)** — Cambia la resolución del monitor al abrir la vista estereoscópica.
-* **[Monitor a cambiar la resolución](ventana-fotogrametrica/monitor-a-cambiar-la-resolucion.md)** — Pantalla cuya resolución se cambia.
-* **[Resolución](ventana-fotogrametrica/resolucion.md)** — Resolución a seleccionar para el monitor.
-* **[Frecuencia](ventana-fotogrametrica/frecuencia.md)** — Frecuencia (Hz) a seleccionar para el monitor.
 * **[Capturar el ratón al hacer clic](ventana-fotogrametrica/capturar-el-raton-al-hacer-clic.md)** — Captura el ratón en la vista estereoscópica al hacer clic.
 * **[Decimales de precisión](ventana-fotogrametrica/decimales-de-precision.md)** — Decimales para mostrar coordenadas y residuos.
 * **[Memorizar parámetros](ventana-fotogrametrica/memorizar-parametros.md)** — Memoriza coordenadas, zoom, etc. para la próxima carga del modelo.

@@ -1,5 +1,5 @@
 # Table of contents
-<!-- origen: 3dd8a40e63228d2244f29aee9b162cde45ca4946 -->
+<!-- origen: 6237b7c6d73de02d7890f7114e6a638d8b2e1872 -->
 
 * [Digi21 help](README.md)
 * [Digi3D.AI](digi3d-ai/README.md)
@@ -1341,10 +1341,6 @@
           * [Thread priority](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/prioridad-de-los-hilos-de-carga.md)
           * [Project vectors](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/proyectar-vectores.md)
           * [Animate zoom changes](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/animar-los-cambios-de-zoom.md)
-          * [Change resolution](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/cambiar-resolucion.md)
-          * [Resolution change monitor](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/monitor-a-cambiar-la-resolucion.md)
-          * [Resolution](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/resolucion.md)
-          * [Frequency](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/frecuencia.md)
           * [Click to capture mouse](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/capturar-el-raton-al-hacer-clic.md)
           * [Precision decimals](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/decimales-de-precision.md)
           * [Memorize parameters](digi3d-ai/referencia/cuadros-de-dialogo/configuracion/ventana-fotogrametrica/memorizar-parametros.md)

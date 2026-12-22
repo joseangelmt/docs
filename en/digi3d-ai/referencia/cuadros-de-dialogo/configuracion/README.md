@@ -1,6 +1,6 @@
 # Configuration
 <!-- id: configuracion -->
-<!-- origen: 47eae04f3a1a5dcdcba34a580c25e0e00ec01d4c -->
+<!-- origen: ea338e8417ab27952f40e09e11d0f5e988757e5c -->
 
 ![Configuration dialog](../../../../images/configuracion.png)
 
@@ -652,10 +652,6 @@ Configures stereo display and photogrammetric window behavior.
 * **[Size of tiles](ventana-fotogrametrica/tamano-de-las-teselas.md)** — Tile size for non-tiled images (JPG, etc.).
 * **[Thread priority](ventana-fotogrametrica/prioridad-de-los-hilos-de-carga.md)** — Priority of background tile loading threads.
 * **[Project vectors](ventana-fotogrametrica/proyectar-vectores.md)** — Synchronous or asynchronous vector projection.
-* **[Change resolution](ventana-fotogrametrica/cambiar-resolucion.md)** — Changes monitor resolution when opening the stereoscopic view.
-* **[Resolution change monitor](ventana-fotogrametrica/monitor-a-cambiar-la-resolucion.md)** — Display whose resolution is changed.
-* **[Resolution](ventana-fotogrametrica/resolucion.md)** — Resolution to select for the monitor.
-* **[Frequency](ventana-fotogrametrica/frecuencia.md)** — Frequency (Hz) to select for the monitor.
 * **[Click to capture mouse](ventana-fotogrametrica/capturar-el-raton-al-hacer-clic.md)** — Captures the mouse in the stereoscopic view on a click.
 * **[Precision decimals](ventana-fotogrametrica/decimales-de-precision.md)** — Decimal places for displaying coordinates and residuals.
 * **[Memorize parameters](ventana-fotogrametrica/memorizar-parametros.md)** — Remembers coordinates, zoom, etc. for the next model load.
