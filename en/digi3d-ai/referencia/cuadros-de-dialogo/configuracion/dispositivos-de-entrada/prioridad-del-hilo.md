@@ -1,8 +1,10 @@
 # Thread priority
 <!-- id: prioridad-del-hilo -->
-<!-- origen: 28c9f0a2f5c59d14b7311f859d9b6ac9868b5d52 -->
+<!-- origen: 3406c1a028b1033425796b095c59e7ef9d0106a0 -->
 
 Specifies the priority of the worker thread communicating with encoders in the background. A higher priority improves input device response but uses more computer resources.
+
+Only the Rest4 and TopoMouse Serie input devices use the **Thread priority** option. The other devices in [Configuration of input devices](../../configuracion-de-dispositivos-de-entrada.md) do not use this option.
 
 ## Possible values
 
