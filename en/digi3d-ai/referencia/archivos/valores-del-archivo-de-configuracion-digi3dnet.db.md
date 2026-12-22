@@ -1,6 +1,6 @@
 # Digi3DNET.db configuration file values
 <!-- id: valores-del-archivo-de-configuracion-digi3dnet.db -->
-<!-- origen: 95efac301f6c5be98dbcc69f93acd7ae4bb13c69 -->
+<!-- origen: b69aebe3bc5d80e9fd7c4a103899a39f665d085d -->
 
 This page lists values in the [Digi3DNET.db configuration file](archivo-de-configuracion-digi3dnet.db.md) that have no option page: those that can only be changed with SQL and those written by dialogs other than **Configuration**, **Configure projects**, and **Configuration of input devices**. Values are grouped by folder (the `Path` column in the `Keys` table) and modified with the [Advanced configuration](../cuadros-de-dialogo/configuracion-avanzada.md) dialog.
 
@@ -45,7 +45,6 @@ General application configuration.
 | `DirectorioInstalacion` | `Texts` | (empty) | Digi3D.AI installation folder. Importers and exporters are loaded from it. | SQL only (the installer writes the initial value) |
 | `EpsgCrsKitSqlite` | `Texts` | `C:\ProgramData\Digi3D.NET\OpenGis\epsg-fiel.sqlite` | Path of the EPSG database used by the reference system library. | SQL only (the installer writes the initial value) |
 | `InstallDirDebugUnicode` | `Texts` | (empty) | Installation folder used by debug builds. Not used by the installed version. | SQL only |
-| `InterseccionPuntoRectaNuevo` | `Ints` | 1 | If 1, projecting a point onto a line uses the algorithm optimized for 3D. | SQL only. The Configuration dialog does not display the option, but clicking **Accept** saves the value it read again. |
 | `MonitorizarFirstChanceExceptions` | `Ints` | 0 | If 1, Digi3D.AI logs .NET first-chance exceptions at startup. Used for diagnostics. | SQL only |
 | `OpenGisFiles` | `Texts` | (empty) | Reference system library data folder (grids and auxiliary files). | SQL only (the installer writes the initial value) |
 | `SegundosVigilanteCierre` | `Ints` | 120 | Seconds Digi3D.AI waits for its threads to finish on closing before generating a diagnostic dump. 0 or a negative value disables monitoring. | SQL only |

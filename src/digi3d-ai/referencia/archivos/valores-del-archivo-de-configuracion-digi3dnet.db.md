@@ -44,7 +44,6 @@ Configuración general de la aplicación.
 | `DirectorioInstalacion` | `Texts` | (vacío) | Carpeta de instalación de Digi3D.AI. Desde ella se cargan los importadores y exportadores. | Solo por SQL (el instalador escribe el valor inicial) |
 | `EpsgCrsKitSqlite` | `Texts` | `C:\ProgramData\Digi3D.NET\OpenGis\epsg-fiel.sqlite` | Ruta de la base de datos EPSG que usa la biblioteca de sistemas de referencia. | Solo por SQL (el instalador escribe el valor inicial) |
 | `InstallDirDebugUnicode` | `Texts` | (vacío) | Carpeta de instalación que usan las compilaciones de depuración. No la usa la versión instalada. | Solo por SQL |
-| `InterseccionPuntoRectaNuevo` | `Ints` | 1 | Si vale 1, la proyección de un punto sobre una recta usa el algoritmo optimizado para 3D. | Solo por SQL. El cuadro Configuración no muestra la opción, pero al pulsar **Aceptar** vuelve a guardar el valor que leyó. |
 | `MonitorizarFirstChanceExceptions` | `Ints` | 0 | Si vale 1, Digi3D.AI registra las excepciones de primera oportunidad de .NET al arrancar. Sirve para diagnóstico. | Solo por SQL |
 | `OpenGisFiles` | `Texts` | (vacío) | Carpeta de datos de la biblioteca de sistemas de referencia (rejillas y archivos auxiliares). | Solo por SQL (el instalador escribe el valor inicial) |
 | `SegundosVigilanteCierre` | `Ints` | 120 | Segundos que Digi3D.AI espera a que terminen sus hilos al cerrarse antes de generar un volcado de diagnóstico. 0 o un valor negativo desactiva la vigilancia. | Solo por SQL |

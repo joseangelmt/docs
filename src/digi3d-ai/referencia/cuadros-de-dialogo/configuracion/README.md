@@ -91,12 +91,6 @@ Configura la orden BUSCAR\_CENTROIDE.
 
 * **[Tipo de zoom](buscar-centroide/tipo-de-zoom.md)** — Centra la ventana en el centroide localizado o hace zoom sobre él.
 
-### Comportamiento de la ventana de dibujo
-
-Contiene la opción **Número de recientes**.
-
-* **[Número de recientes](comportamiento-de-diging/numero-de-recientes.md)** — Número de archivos de la lista de recientes.
-
 ### Comunicación con el usuario
 
 Configura los parámetros relacionados con la comunicación y la interfaz de usuario.
@@ -111,7 +105,6 @@ Configura los parámetros relacionados con la comunicación y la interfaz de usu
 * **[Entrar](comunicacion-con-el-usuario/entrar.md)** — Sonido al entrar en el polígono de LIMITE_1.
 * **[Salir](comunicacion-con-el-usuario/salir.md)** — Sonido al salir del polígono de LIMITE_1.
 * **[Texto a voz en barra de estado](comunicacion-con-el-usuario/texto-a-voz-en-barra-de-estado.md)** — Narra por voz los mensajes de la barra de estado.
-* **[Texto a voz en globos](comunicacion-con-el-usuario/texto-a-voz-en-globos.md)** — Narra por voz el contenido de los globos.
 * **[Las órdenes pueden abrir la ventana de resultados](comunicacion-con-el-usuario/las-ordenes-pueden-abrir-la-ventana-de-resultados.md)** — Las órdenes, guiones y complementos abren la ventana de resultados al escribir en ella.
 * **[Confidencia reconocimiento voz](comunicacion-con-el-usuario/confidencia-reconocimiento-voz.md)** — Factor de confidencia del reconocimiento de voz.
 * **[Color de la ventana de tentativo](comunicacion-con-el-usuario/color-de-la-ventana-de-tentativo.md)** — Color de las coordenadas en la barra Tentativo.
@@ -202,7 +195,6 @@ Genera archivos de depuración que permiten detectar problemas.
 Configura el comportamiento de los dispositivos de entrada (pedales, manivelas y codificadores).
 
 * **[Prioridad del hilo](dispositivos-de-entrada/prioridad-del-hilo.md)** — Prioridad del hilo que se comunica con los codificadores.
-* **[Tras leer coordenada](dispositivos-de-entrada/tras-leer-coordenada.md)** — Si el hilo cede el control tras leer una coordenada o sigue analizando.
 * **[Tiempo de espera para pedales](dispositivos-de-entrada/tiempo-de-espera-para-pedales.md)** — Milisegundos que se ignoran los pedales tras un evento (evita ruido).
 * **[Tiempo de espera para modo contínuo](dispositivos-de-entrada/tiempo-de-espera-para-modo-continuo.md)** — Tiempo con el botón de Dato pulsado para bloquearlo.
 * **[Analizar doble clic](dispositivos-de-entrada/analizar-doble-clic.md)** — Detecta las pulsaciones dobles del botón/pedal de Dato.
@@ -351,13 +343,6 @@ Configura cómo se guardan las instantáneas que generan algunas órdenes.
 
 * **[Directorio relativo](instantaneas/directorio-relativo.md)** — Subdirectorio donde se almacenan las instantáneas.
 * **[Tamaño](instantaneas/tamano.md)** — Tamaño en píxeles de las instantáneas.
-
-### Interpolación de subpixel
-
-Configura si se usa interpolación de subpixel en los cálculos, cuando el sensor lo admite.
-
-* **[Al desplazarse por el modelo](interpolacion-de-subpixel/al-desplazarse-por-el-modelo.md)** — Interpolación de subpixel al desplazarse por el modelo.
-* **[Al proyectar las entidades en cada cámara](interpolacion-de-subpixel/al-proyectar-las-entidades-en-cada-camara.md)** — Interpolación de subpixel al proyectar las entidades.
 
 ### Medida de aerotriangulación
 
@@ -529,7 +514,6 @@ Configura el comportamiento de la rueda del ratón en la ventana de dibujo.
 Configura las rutas de trabajo de Digi3D.AI.
 
 * **[Sustituir rutas por sustituidores](rutas/sustituir-rutas-por-sustituidores.md)** — Evita directorios absolutos en los archivos de configuración.
-* **[Directorio temporal](rutas/directorio-temporal.md)** — Directorio temporal donde se almacenan, entre otros, los archivos de errores.
 
 ### Satélite RPC (estereoscópico)
 
@@ -653,7 +637,6 @@ Agrupa las opciones de la ventana de dibujo: zoom, selección de códigos, órde
 
 Configura la visualización estereoscópica y el comportamiento de la ventana fotogramétrica.
 
-* **[Mostrar panel lateral](ventana-fotogrametrica/mostrar-panel-lateral.md)** — Muestra el panel lateral de radiometría.
 * **[Modo benchmark](ventana-fotogrametrica/modo-benchmark.md)** — Regenera la vista continuamente para medir el rendimiento.
 * **[Estereoscopía](ventana-fotogrametrica/estereoscopia.md)** — Método de visualización estereoscópica.
 * **[Origen del píxel](ventana-fotogrametrica/origen-del-pixel.md)** — Origen del píxel (centro o esquina superior izquierda).
@@ -666,10 +649,8 @@ Configura la visualización estereoscópica y el comportamiento de la ventana fo
 * **[Consumo de memoria por cámara](ventana-fotogrametrica/consumo-de-memoria-por-camara.md)** — Memoria máxima (MB) por cámara al cargar un modelo.
 * **[Consumo de memoria bajo demanda](ventana-fotogrametrica/consumo-de-memoria-bajo-demanda.md)** — Solicita memoria a medida que se carga la imagen.
 * **[Tamaño de las teselas](ventana-fotogrametrica/tamano-de-las-teselas.md)** — Tamaño de las teselas para imágenes no teseladas (JPG…).
-* **[Proyectar solo geometrías que solapan con modelo (BETA)](ventana-fotogrametrica/proyectar-solo-geometrias-que-solapan-con-modelo.md)** — Proyecta solo las geometrías que solapan con el modelo.
 * **[Prioridad de los hilos de carga](ventana-fotogrametrica/prioridad-de-los-hilos-de-carga.md)** — Prioridad de los hilos de carga de teselas en segundo plano.
 * **[Proyectar vectores](ventana-fotogrametrica/proyectar-vectores.md)** — Proyección de vectores síncrona o asíncrona.
-* **[Permitir animaciones de opacidad](ventana-fotogrametrica/permitir-animaciones-de-opacidad.md)** — Muestra las teselas recién cargadas con una animación.
 * **[Duración mínima del desplazamiento animado (s)](ventana-fotogrametrica/duracion-minima-del-desplazamiento-animado.md)** — Duración mínima de las animaciones de desplazamiento; con 0, ningún desplazamiento se anima.
 * **[Duración máxima del desplazamiento animado (s)](ventana-fotogrametrica/duracion-maxima-del-desplazamiento-animado.md)** — Duración de la animación de un desplazamiento igual a la distancia máxima, si supera la duración mínima.
 * **[Distancia máxima del desplazamiento animado](ventana-fotogrametrica/distancia-maxima-del-desplazamiento-animado.md)** — Distancia por encima de la cual el desplazamiento se aplica sin animación.
