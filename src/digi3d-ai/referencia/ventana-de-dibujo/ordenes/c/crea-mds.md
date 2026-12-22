@@ -208,11 +208,22 @@ Durante la etapa **Cálculo de las teselas del MDS**, antes de escribir cada fil
 
 Con una imagen sin relleno, la orden solo comprueba que la proyección existe y cae dentro de la imagen.
 
+### Celdas aisladas y grupos pequeños elevados
+
+La correlación puede asignar una altura falsa a una celda que solo se ve en una de las dos imágenes; por ejemplo, a una celda del terreno que un edificio alto tapa en la otra imagen. En la nube de puntos, esas celdas aparecen como puntos sueltos por encima de los edificios. Después de comprobar la proyección de las celdas y antes de escribirlas en el GeoTIFF y en la nube de puntos, la orden aplica dos filtros, en este orden:
+
+1. **Celdas aisladas**. Una celda queda sin altura si tiene menos de 60 celdas con altura a una distancia menor o igual que 10 veces el lado de celda. La distancia se mide en tres dimensiones entre los centros de las celdas. La orden aplica este filtro dos veces, y la segunda vez parte del resultado de la primera.
+2. **Grupos pequeños elevados**. Un grupo está formado por celdas contiguas cuyas alturas se diferencian en 1 m como máximo. La orden compara cada grupo de menos de 40 m² con su entorno: las celdas de los grupos de 40 m² o más situadas a 10 m o menos, en este y en norte, de alguna celda del grupo. Las celdas del grupo quedan sin altura si la altura mínima del grupo supera la altura máxima del entorno en más de 10 m. Las celdas del grupo también quedan sin altura si la altura mínima del grupo supera la altura máxima del entorno en más de 4 m y, además, el entorno tiene un desnivel de más de 15 m, como ocurre junto a un edificio alto. Un grupo sin entorno conserva sus alturas.
+
+Los filtros también pueden dejar sin altura celdas con alturas correctas de objetos pequeños y altos, como una farola, una grúa o la punta de un árbol. Los valores de los filtros no se pueden cambiar.
+
+La orden no calcula la altura del terreno que un edificio tapa en una de las dos imágenes: esas celdas quedan sin altura en el MDS.
+
 ### Archivo GeoTIFF
 
 * Ráster de 32 bits en coma flotante, con las alturas en metros, en teselas de 512 × 512 celdas (estas teselas del archivo no son las teselas de cálculo del informe), comprimido con Deflate. Si el MDS ocupa más de 2 GiB sin comprimir, el archivo usa el formato BigTIFF.
 * Georreferencia: la esquina noroeste de la rejilla y celdas cuadradas de lado igual al lado de celda, con el código EPSG del SRC del terreno. Si el SRC vertical tiene código EPSG, el archivo contiene ese código y el metro como unidad vertical. El SRC vertical es el de la orientación absoluta, si esta tiene un SRC compuesto con parte vertical, o, si no, el SRC vertical del dibujo.
-* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor, también las que la orden deja sin altura por el relleno de las imágenes (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)). Con la zona común, con **Rectángulo** y con la línea cerrada, también lo contienen las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
+* Valor sin datos: -32767 (etiqueta `GDAL_NODATA`). Las celdas para las que el cálculo no obtiene altura contienen ese valor, también las que la orden deja sin altura por el relleno de las imágenes (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)) y las que deja sin altura por estar aisladas o en grupos pequeños elevados (consulta [Celdas aisladas y grupos pequeños elevados](#celdas-aisladas-y-grupos-pequeños-elevados)). Con la zona común, con **Rectángulo** y con la línea cerrada, también contienen el valor sin datos las celdas cuyo centro queda fuera de la zona. Con **Rectángulo**, la rejilla cubre el rectángulo escrito y la zona es la intersección del rectángulo con la zona común de las dos imágenes, de modo que las celdas del rectángulo que quedan fuera de la zona común contienen el valor sin datos.
 * Si el archivo se puede importar, se carga como archivo de referencia al terminar.
 
 ### Archivo LAS de la nube de puntos
@@ -234,7 +245,7 @@ Cuando el cálculo finaliza correctamente, la barra de mensajes muestra «MDS ca
 
 * Ruta del archivo GeoTIFF.
 * Tiempo del cálculo, en segundos, desde la lectura de los niveles de vista general hasta la escritura del archivo, incluida la detección del relleno de las imágenes.
-* Porcentaje de celdas de la rejilla con altura en el GeoTIFF. Las celdas que la orden deja sin altura al comprobar su proyección forman parte del total de celdas de la rejilla, pero no del número de celdas con altura.
+* Porcentaje de celdas de la rejilla con altura en el GeoTIFF. Las celdas que la orden deja sin altura al comprobar su proyección o al aplicar los filtros forman parte del total de celdas de la rejilla, pero no del número de celdas con altura.
 * Número de teselas calculadas, divididas, descartadas y recalculadas. El cálculo divide la rejilla en teselas de 256 × 256 celdas.
   * Calculadas: teselas y subteselas calculadas. Una tesela recalculada cuenta una vez.
   * Divididas: teselas que el cálculo divide en cuatro subteselas porque el residuo máximo de la rectificación de la tesela supera el valor admitido o porque la estimación de memoria de la tesela supera el presupuesto de memoria.
@@ -243,6 +254,7 @@ Cuando el cálculo finaliza correctamente, la barra de mensajes muestra «MDS ca
 * Número de puntos del terreno que la orden calcula antes de las teselas para acotar el intervalo de alturas de cada tesela.
 * Intervalo de alturas de la zona, con su origen: si la orden lo ha calculado, el número de puntos del terreno con que lo ha calculado, los percentiles 0,5 y 99,5 de sus alturas y el tiempo del cálculo, en segundos; si lo has escrito, «escrito en el cuadro de diálogo» (formas 1 y 4 con la casilla **Calcular las alturas automáticamente** desactivada) o «escrito en los parámetros de la orden» (formas 3 y 5). El tiempo del cálculo de las alturas no está incluido en el tiempo del cálculo del MDS.
 * Número de celdas sin altura porque, en alguna de las dos imágenes, su proyección no existe, cae fuera de la imagen o cae sobre el relleno, o porque alguno de los cuatro puntos situados a 16 píxeles de la proyección en la misma fila o columna cae sobre el relleno (consulta [Relleno de las imágenes](#relleno-de-las-imágenes)). Estas celdas tenían altura calculada antes de la comprobación.
+* Número de celdas que los filtros han dejado sin altura por estar aisladas o en grupos pequeños elevados (consulta [Celdas aisladas y grupos pequeños elevados](#celdas-aisladas-y-grupos-pequeños-elevados)). Estas celdas tenían altura calculada antes de aplicar los filtros.
 * Con la nube de puntos: ruta de la nube, número de puntos, número de puntos sin color (escritos con color 0) porque su proyección no existe o cae fuera de la imagen izquierda, y tiempo de cálculo del color y escritura de los puntos, en segundos, incluido en el tiempo del cálculo.
 
 Si cancelas el cálculo, la orden muestra «Se ha cancelado el cálculo del MDS.» en la barra de mensajes y en un cuadro de mensaje.

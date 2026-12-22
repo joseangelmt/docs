@@ -1,6 +1,6 @@
 # CREATE\_DSM
 <!-- id: crea-mds -->
-<!-- origen: 78769d731ec38517fb27e5ab20886cbf4cf37a2f -->
+<!-- origen: de2b7fe99333310dc85f29deae6142170165139d -->
 
 Calculate by dense image matching the digital surface model (DSM) of the loaded stereo pair, in the area shared by the two images, in a rectangle or inside the area bounded by a selected closed line, save it in a GeoTIFF, and load it as a reference file. CREATE\_DSM replaces the [MDTPC](/digi3d-ai/referencia/ventana-de-dibujo/ordenes/m/mdtpc.md) command, which no longer exists. If the point cloud is enabled, the command also writes next to the GeoTIFF a LAS point cloud with one point for each cell with a height and the color of the left image.
 
@@ -209,11 +209,22 @@ During the **Calculating the DSM tiles** stage, before writing each row of tiles
 
 With an image without fill, the command only checks that the projection exists and falls inside the image.
 
+### Isolated cells and small raised groups
+
+The correlation can assign a false height to a cell that is visible in only one of the two images; for example, to a terrain cell that a tall building hides in the other image. In the point cloud, those cells appear as scattered points above the buildings. After checking the projection of the cells and before writing them to the GeoTIFF and to the point cloud, the command applies two filters, in this order:
+
+1. **Isolated cells**. A cell is left without a height if it has fewer than 60 cells with a height at a distance less than or equal to 10 times the cell size. The distance is measured in three dimensions between the cell centers. The command applies this filter twice, and the second time starts from the result of the first.
+2. **Small raised groups**. A group consists of contiguous cells whose heights differ by at most 1 m. The command compares each group smaller than 40 m² with its surroundings: the cells of groups of 40 m² or more located within 10 m, in easting and in northing, of any cell of the group. The cells of the group are left without a height if the minimum height of the group exceeds the maximum height of the surroundings by more than 10 m. The cells of the group are also left without a height if the minimum height of the group exceeds the maximum height of the surroundings by more than 4 m and the surroundings have a height difference of more than 15 m, as happens next to a tall building. A group without surroundings keeps its heights.
+
+The filters can also remove correct heights from the cells of small, tall objects, such as a lamppost, a crane, or the tip of a tree. The filter values cannot be changed.
+
+The command does not calculate the height of the terrain that a building hides in one of the two images: those cells have no height in the DSM.
+
 ### GeoTIFF file
 
 * 32-bit floating-point raster, with the heights in meters, in tiles of 512 × 512 cells (these file tiles are not the calculation tiles of the report), compressed with Deflate. If the DSM takes more than 2 GiB uncompressed, the file uses the BigTIFF format.
 * Georeferencing: the northwest corner of the grid and square cells whose side equals the cell size, with the EPSG code of the terrain CRS. If the vertical CRS has an EPSG code, the file contains that code and the meter as the vertical unit. The vertical CRS is the one of the absolute orientation, if that orientation has a compound CRS with a vertical part, or, otherwise, the vertical CRS of the drawing.
-* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value, as do the cells that the command leaves without a height because of the fill of the images (see [Fill of the images](#fill-of-the-images)). With the shared area, with **Rectangle**, and with the closed line, the cells whose center is outside the area also contain it. With **Rectangle**, the grid covers the rectangle you entered and the area is the intersection of the rectangle with the area shared by the two images, so the cells of the rectangle that are outside the shared area contain the no-data value.
+* No-data value: -32767 (`GDAL_NODATA` tag). Cells for which the calculation obtains no height contain that value, as do the cells that the command leaves without a height because of the fill of the images (see [Fill of the images](#fill-of-the-images)) and those it leaves without a height because they are isolated or in small raised groups (see [Isolated cells and small raised groups](#isolated-cells-and-small-raised-groups)). With the shared area, with **Rectangle**, and with the closed line, the cells whose center is outside the area also contain the no-data value. With **Rectangle**, the grid covers the rectangle you entered and the area is the intersection of the rectangle with the area shared by the two images, so the cells of the rectangle that are outside the shared area contain the no-data value.
 * If the file can be imported, it is loaded as a reference file when the command finishes.
 
 ### LAS point cloud file
@@ -235,7 +246,7 @@ When the calculation completes successfully, the message bar shows "DSM calculat
 
 * Path of the GeoTIFF file.
 * Calculation time, in seconds, from reading the overview levels to writing the file, including the detection of the fill of the images.
-* Percentage of grid cells with a height in the GeoTIFF. The cells that the command leaves without a height after checking their projection are part of the total number of grid cells but not of the number of cells with a height.
+* Percentage of grid cells with a height in the GeoTIFF. The cells that the command leaves without a height after checking their projection or applying the filters are part of the total number of grid cells but not of the number of cells with a height.
 * Number of tiles calculated, divided, discarded, and recalculated. The calculation divides the grid into tiles of 256 × 256 cells.
   * Calculated: tiles and subtiles calculated. A recalculated tile counts once.
   * Divided: tiles that the calculation divides into four subtiles because the maximum rectification residual of the tile exceeds the allowed value or because the memory estimate of the tile exceeds the memory budget.
@@ -244,6 +255,7 @@ When the calculation completes successfully, the message bar shows "DSM calculat
 * Number of terrain points that the command calculates before the tiles to narrow the height range of each tile.
 * Height range of the area, with its origin: if the command calculated it, the number of terrain points used to calculate it, the 0.5th and 99.5th percentiles of their heights, and the calculation time, in seconds; if you entered it, "entered in the dialog box" (forms 1 and 4 with the **Calculate heights automatically** check box cleared) or "entered in the command parameters" (forms 3 and 5). The height calculation time is not included in the DSM calculation time.
 * Number of cells without a height because, in either image, their projection does not exist, falls outside the image, or falls on the fill, or because one of the four points located 16 pixels from the projection in the same row or column falls on the fill (see [Fill of the images](#fill-of-the-images)). These cells had a calculated height before the check.
+* Number of cells that the filters have left without a height because they are isolated or in small raised groups (see [Isolated cells and small raised groups](#isolated-cells-and-small-raised-groups)). These cells had a calculated height before the filters were applied.
 * With the point cloud: path of the point cloud, number of points, number of points without color (written with color 0) because their projection does not exist or falls outside the left image, and time spent calculating the colors and writing the points, in seconds, included in the calculation time.
 
 If you cancel the calculation, the command displays "The DSM calculation has been cancelled." in the message bar and in a message box.
