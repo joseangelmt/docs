@@ -12,8 +12,9 @@ It detects the following elements:
 * the vehicles on the carriageway (also one seen only from one side and one travelling at the speed of the sensor, which comes out stretched); the pavement seen below them, carriageway;
 * the overpasses and the tunnels;
 * the sign gantries and cantilever signs, with the pillars that hold them;
-* the safety barriers: the W-beams (with the motorcyclist protection screen below the beam, if they have one) and the walls
-  (New Jersey barriers, parapets);
+* the safety barriers: the W-beams (with the motorcyclist protection screen below the beam, if they have one, and the
+  double-height ones; also the stretches that, seen from the ground, look like a wall, if they are joined to the W-beam and in
+  line with it) and the walls (New Jersey barriers, parapets);
 * the street lights, the signs and the signs on posts (also a street light next to a hedge or behind a W-beam and a sign with two plates facing different ways);
 * the bollards (the plastic cylindrical delineators that separate the lanes) and the delineator posts;
 * the overhead cables (the power and telephone lines that cross the road or run along it), only with the class of their points:
@@ -55,7 +56,7 @@ The MMS module dongle is needed to save the classified point cloud, the vector d
   * the bottom of the ditches;
   * the top and the toe of the slopes;
   * the axis of each safety barrier and of each wall, with its prism (at its foot at the bottom, and at its top);
-  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana/README.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
+  * each street light and each sign, as in the [urban classification](../urbana/clasificacion-urbana.md): the prism of its pole, the prism of its head (the arm with the lamp, or the plate) and a point at its foot;
   * each bollard and each delineator post: a prism from the ground to its top and a point at its foot;
   * each arrow and each give way triangle: the outline of its figure of the 8.2-IC Standard, placed where it is (see
     [below](#the-arrows-and-the-give-way-triangles));
@@ -111,7 +112,7 @@ They are searched among what, with everything else already classified, would be 
 
 * **Street light**: 6 m high or more, with an arm of 0.6 m or more in its head; without an arm, 9 m high or more.
 * **Sign**: 1.4 m high or more, with a pole of 0.3 m or less and a plate 0.25 m long or more and 0.2 m thick or less. Also a plate hanging next to another pole already recognised, even if it does not reach the ground, or with its own pole below it, apart from it; and a plate on top of a New Jersey barrier. With the foot hidden, only with a thin plate (0.12 m thick or less): a bush measures more.
-* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more. On a single post, even with a large panel, it is a sign. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
+* **Sign on posts**: 2 m high or more, with a panel 1.8 m long or more and 0.3 m thick or less, on two posts or more (up to four, 0.5 m wide or less). It is enough that the foot of one of its posts is on the ground or hidden: a wide one may have one post behind a wall and another further away. On a single post, even with a large panel, it is a sign. The supports of a cantilever sign, which touch its panel, are also a sign on posts.
 
 The signs and the signs on posts must be next to the road: with the ground 1.5 m or less above or below that of the nearest asphalt. Those with the foot hidden, with the plate on a barrier or with the pole apart, and the supports of cantilever signs, also 4 m or less from the asphalt. This way, plates seen on top of a slope or far from the road are not detected.
 

@@ -16,3 +16,4 @@ Tools for railway point clouds in the MMS module:
 * [**Platforms**](buscar-andenes.md)
 * [**Railway element**](inventario-ffcc.md)
 * [**Railway classification**](clasificacion-ffcc.md): classifies the point cloud of a railway line and generates its vector data.
+* [**Railway vector**](clasificacion-ffcc.md#railway-vector): generates the vector data from an already classified point cloud, without changing it.

@@ -50,6 +50,17 @@ The class of each element and its default, in [Railway classification LiDAR clas
 
 The code of each element and its default, in [Railway classification vector codes](codigos-vector-ffcc.md).
 
+## Railway vector
+
+In the **MMS** ribbon, **FFCC** group, **Railway vector** generates the vector data from an already classified point cloud, without changing it, with the same dialog box without the classification fields or the trajectory. If requested, also the alignment and the inventory database. It works with a file and with a project, like Railway classification.
+
+The tracks come from the classified rails, without the trajectory. It gives the same as Railway classification (the tracks, the sleepers, the catenary, the tunnels, the face of the platforms and that of the walls, the signals and their objects, and the street lights) from the points of their class, so it picks up the corrections made by hand and works with a point cloud classified by another program:
+
+* A platform or a wall with 2 m or more of its points moved to another class comes out split at that stretch. Gaps of 3 m or less with no points are skipped.
+* What is in the class of a signal, a track peg, a balise, a cable pit, a cabinet or a street light and no detector recognises (placed by hand, for example) comes out as a prism for each group of 10 points or more.
+
+Without the trajectory, the frame of the tracks is somewhat different: the ends of the platforms and of the walls may move up to 1 m from those of Railway classification, and the signals and the street lights, a few centimetres.
+
 ## The platforms
 
 A platform is a flat surface along the track, 0.4 to 1.4 m above the rail and 1.2 m wide or more and 20 m long or more, with its edge 5 m or less from the track axis. Its edge is searched from the track: a slot next to it, through which lower ground is seen, does not cut it, nor does what is seen under a platform overhanging its refuge; what is not a surface (a bush in front of the platform) is not platform. The face of the platform, from its edge to its foot, is platform. Its ends reach as far as its slab; at the border of a file, the platform continues in the next one.
@@ -59,6 +70,10 @@ The wall at the outer edge of a platform (a wall 2 m high or more standing on it
 ## The walls
 
 A wall is wall from top to bottom, also above a recess in its face 1 m high or less, however shallow (some grilles, a niche) if above it the face goes on in its plane; what is inside the recess may stay unclassified. What lies in the plane of the face with air behind it (a sign, the edge of an overpass) is not wall.
+
+A fence on a low wall is wall as a whole, with both its layers if it has two; whatever is attached behind it (a tree crown, a hedge) is not.
+
+A wall or a fence along the track is wall from one end of its alignment to the other: also the short stretches, or those next to the edge of the cloud, that follow another one; the panels of the plinth between the pillars, and the gaps of 3 m or less between two stretches of the same alignment. What covers the face (a bush or a post against it) and what lies behind it, not.
 
 ## The catenary wires
 
@@ -140,13 +155,13 @@ The balise, the cable pit and the cabinet are classified whole: what lies in the
 
 A tuft of grass (it has few points per voxel), a stone, a round bush and the foot of a bollard or of a bin are not trackside objects.
 
-What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
+What already had the signal class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a signal now becomes unclassified, but only where a trackside signal could be (from 0.55 to 5.25 m from the axis of a track and up to about 7.5 m high). What was a track peg, a balise or a cable pit, in the whole strip where they are searched for.
 
 ## Street lights
 
 A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights.
 
-What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana/README.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
+What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
 
 In the vector output, each street light is two prisms, as in the urban and road classifications: the pole, from its foot to the head, and the head (the arm with the lamp), oriented along the arm. The head is the wide part that reaches the top: a small box or plate attached to the pole lower down is not, but another, lower lamp is. The identical street lights of a station (consecutive along the track, 25 m or less from one another, of a similar height and three or more, on both sides) are all drawn with the same model, that of their median measurements: each one in its place, at its foot and with the arm towards its side (that of the others on its platform, or towards the other platform). This way the extra points of one street light do not distort its drawing. Those that belong to no series keep their own measurements.
 

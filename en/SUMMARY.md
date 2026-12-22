@@ -2799,7 +2799,7 @@
       * [Buffer in MMS data](mdtopx/modulo-mms/trazado/buffer-en-datos-mms.md)
       * [Guardrail](mdtopx/modulo-mms/trazado/guardarrail.md)
     * [Urban](mdtopx/modulo-mms/urbana/README.md)
-      * [Urban classification](mdtopx/modulo-mms/urbana/clasificacion-urbana/README.md)
+      * [Urban classification](mdtopx/modulo-mms/urbana/clasificacion-urbana.md)
         * [Classes and codes](mdtopx/modulo-mms/urbana/clasificacion-urbana/clases-y-codigos.md)
     * [Railways](mdtopx/modulo-mms/ffcc/README.md)
       * [Classify railway ground](mdtopx/modulo-mms/ffcc/clasificar-suelo-de-ffcc.md)

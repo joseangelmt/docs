@@ -49,6 +49,17 @@ La clase de cada elemento y la de por defecto, en [Clases LiDAR de la clasificac
 
 El código de cada elemento y el de por defecto, en [Códigos vector de la clasificación FFCC](codigos-vector-ffcc.md).
 
+## Vectorial FFCC
+
+En la cinta **MMS**, grupo **FFCC**, **Vectorial FFCC** genera el vectorial desde una nube ya clasificada, sin cambiarla, con el mismo cuadro de diálogo sin los campos de la clasificación ni la trayectoria. Si se piden, también el trazado y la base de datos del inventario. Sirve con un fichero y con un proyecto, como Clasificación FFCC.
+
+Las vías salen de los carriles clasificados, sin la trayectoria. Saca lo mismo que Clasificación FFCC (las vías, las traviesas, la catenaria, los túneles, la cara de los andenes y la de los muros, las señales y sus objetos, y las farolas) de los puntos de su clase, de modo que recoge las correcciones a mano y vale para una nube clasificada con otro programa:
+
+* Un andén o un muro con 2 m o más de sus puntos pasados a otra clase sale partido en ese tramo. Los huecos de 3 m o menos sin puntos se saltan.
+* Lo que está en la clase de una señal, un piquete, una baliza, una caja de registro, un armario o una farola y no reconoce ningún detector (puesto a mano, por ejemplo) sale como un prisma por cada grupo de 10 puntos o más.
+
+Sin la trayectoria, el marco de las vías es algo distinto: los extremos de los andenes y de los muros pueden moverse hasta 1 m respecto a los de Clasificación FFCC, y las señales y las farolas, unos centímetros.
+
 ## Los andenes
 
 Un andén es una superficie plana a lo largo de la vía, de 0,4 a 1,4 m sobre el carril y de 1,2 m de ancho o más y de 20 m de largo o más, con su borde a 5 m o menos del eje de la vía. Su borde se busca desde la vía: una ranura junto a él, por la que se ve más abajo, no lo corta, ni lo que se ve debajo de un andén volado sobre su refugio; lo que no es una superficie (una mata delante del andén) no es andén. La cara del andén, de su borde al pie, es andén. Sus extremos llegan hasta donde llega su losa; en el borde de un fichero, el andén sigue en el de al lado.
@@ -58,6 +69,10 @@ El muro del borde de fuera de un andén (una pared de 2 m de alto o más sobre s
 ## Los muros
 
 Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos, por poco metido que esté (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
+
+Una valla sobre un muro bajo es muro entera, con sus dos capas si las tiene; lo que hay pegado detrás de ella (una copa, un seto) no.
+
+Un muro o una valla a lo largo de la vía es muro de un extremo al otro de su alineación: también los tramos cortos, o los que quedan junto al borde de la nube, que siguen a otro; los paños del zócalo entre los pilares, y los huecos de 3 m o menos entre dos tramos de la misma alineación. Lo que tapa la cara (una mata o un poste pegados a ella) y lo que hay detrás, no.
 
 ## Los hilos de la catenaria
 
@@ -139,13 +154,13 @@ La baliza, la caja de registro y el armario se clasifican enteros: lo que hay en
 
 No son objetos de la vía una mata de hierba (tiene pocos puntos por vóxel), una piedra, una mata redonda ni el pie de una pilona o de una papelera.
 
-Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
+Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale como señal pasa a sin clasificar, pero solo donde podría haber una señal de la vía (de 0,55 a 5,25 m del eje de una vía y hasta unos 7,5 m de alto). Lo que era piquete, baliza o caja de registro, en toda la franja donde se buscan.
 
 ## Las farolas
 
 Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro.
 
-Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana/README.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
+Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
 
 En el vectorial, cada farola son dos prismas, como en la clasificación urbana y en la de carreteras: el fuste, de su pie a la cabeza, y la cabeza (el brazo con la luminaria), orientada a lo largo del brazo. La cabeza es lo ancho que llega a lo alto: una caja o una placa pequeña pegada al fuste más abajo no lo es, pero otra luminaria más baja sí. Las farolas iguales de una estación (seguidas a lo largo de la vía, a 25 m o menos unas de otras, de un alto parecido y tres o más, de los dos lados) se dibujan todas con el mismo modelo, el de sus medidas medianas: cada una en su sitio, con su pie y con el brazo hacia su lado (el de las demás de su andén, o hacia el otro andén). Así los puntos de más de una farola no deforman su dibujo. Las que no son de ninguna serie, con sus propias medidas.
 

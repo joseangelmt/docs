@@ -1,7 +1,7 @@
 # Clasificación urbana
 <!-- id: clasificacion-urbana -->
 
-[Ficha de herramientas MMS Urbana](../)
+[Ficha de herramientas MMS Urbana](README.md)
 
 Clasifica una nube de puntos urbana (calzada, acera, bordillo, fachadas, árboles, mobiliario, marcas viales, tapas, cables aéreos…) y genera las líneas de rotura y el inventario urbano como entidades vectoriales.
 
@@ -62,7 +62,7 @@ Las tres últimas opciones solo se activan con alguna de las dos casillas de ort
 
 ### Clases LiDAR… y Códigos vector…
 
-Abren las tablas con la clase LiDAR de cada tipo de punto y el código vector de cada línea o elemento del inventario. Ver [Clases y códigos](clases-y-codigos.md).
+Abren las tablas con la clase LiDAR de cada tipo de punto y el código vector de cada línea o elemento del inventario. Ver [Clases y códigos](clasificacion-urbana/clases-y-codigos.md).
 
 ## Un archivo
 
@@ -110,7 +110,7 @@ Una ortofoto en planta del suelo, con los puntos de las clases del suelo a la vi
 
 Se escribe en la carpeta **`suelo`** junto a la nube, como `<nombre de la nube>_suelo.tif`, con su `.ORT` y su `.TFW`. La esquina de la imagen está en un múltiplo del píxel, así que, en un proyecto, las ortofotos de los distintos archivos (una por archivo, con su zona) encajan sin solaparse.
 
-Se puede cargar como textura del modelo digital del terreno con [Cargar texturas](../../../modulo-virtualand/cargar-texturas/README.md) e [integrarla en él](../../../modulo-virtualand/integrar-texturas.md).
+Se puede cargar como textura del modelo digital del terreno con [Cargar texturas](../../modulo-virtualand/cargar-texturas/README.md) e [integrarla en él](../../modulo-virtualand/integrar-texturas.md).
 
 Una calle muy grande y densa puede necesitar mucha memoria para rellenar los huecos de la ortofoto del suelo. Si no hay memoria suficiente, la ortofoto del suelo no se genera y la clasificación sigue.
 

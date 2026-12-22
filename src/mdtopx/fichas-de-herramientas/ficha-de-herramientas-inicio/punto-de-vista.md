@@ -15,3 +15,5 @@ En este epígrafe están agrupados los comandos relativos al punto de vista:
   * _Abajo_
   * _Izquierda_
   * _Derecha_
+
+Elegir una vista de esta lista, o pulsar \[CTRL] y los cursores, solo gira la vista: el punto que se ve en el centro de la ventana sigue en el centro y la escala no cambia. Para ver todo el documento, use [**Ajustar a ventana**](zoom.md) o pulse \[INICIO].

@@ -2,7 +2,7 @@
 <!-- id: clasificacion-urbana -->
 <!-- origen: 346f627b120a91536b916e5904e1804626859f19 -->
 
-[MMS Urban tab](../)
+[MMS Urban tab](README.md)
 
 Classifies an urban point cloud, including roadway, sidewalk, curb, facades, trees, street furniture, road markings, covers and overhead wires, and generates breaklines and urban inventory as vector entities.
 
@@ -63,7 +63,7 @@ The last three options are enabled only when at least one orthophoto option is s
 
 ### LiDAR classes... and Vector codes...
 
-Open tables assigning LiDAR classes to point types and vector codes to inventory lines or elements. See [Classes and codes](clases-y-codigos.md).
+Open tables assigning LiDAR classes to point types and vector codes to inventory lines or elements. See [Classes and codes](clasificacion-urbana/clases-y-codigos.md).
 
 ## Single file
 
@@ -100,7 +100,7 @@ One ground plan orthophoto using visible ground classes: roadway, sidewalk, curb
 
 Written to **`suelo`** beside the cloud, as `<nombre de la nube>_suelo.tif`, with `.ORT` and `.TFW`. The image corner is aligned to a pixel multiple so project orthophotos, one per file and its area, fit together without overlapping.
 
-Load it as a digital terrain model texture with [Load textures](../../../modulo-virtualand/cargar-texturas/README.md) and [integrate it](../../../modulo-virtualand/integrar-texturas.md).
+Load it as a digital terrain model texture with [Load textures](../../modulo-virtualand/cargar-texturas/README.md) and [integrate it](../../modulo-virtualand/integrar-texturas.md).
 
 A very large, dense street can require substantial memory to fill ground orthophoto gaps. If memory is insufficient, ground orthophoto generation is skipped while classification continues.
 

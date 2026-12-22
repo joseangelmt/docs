@@ -2823,7 +2823,7 @@
       * [Buffer en datos MMS](mdtopx/modulo-mms/trazado/buffer-en-datos-mms.md)
       * [Guardarraíl](mdtopx/modulo-mms/trazado/guardarrail.md)
     * [Urbana](mdtopx/modulo-mms/urbana/README.md)
-      * [Clasificación urbana](mdtopx/modulo-mms/urbana/clasificacion-urbana/README.md)
+      * [Clasificación urbana](mdtopx/modulo-mms/urbana/clasificacion-urbana.md)
         * [Clases y códigos](mdtopx/modulo-mms/urbana/clasificacion-urbana/clases-y-codigos.md)
     * [FFCC](mdtopx/modulo-mms/ffcc/README.md)
       * [Clasificar suelo de FFCC](mdtopx/modulo-mms/ffcc/clasificar-suelo-de-ffcc.md)

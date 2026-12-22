@@ -9,7 +9,7 @@ Al pulsarlo, MDTopX pide el nombre del archivo `.obj` y escribe, en la misma car
 
 * **`<nombre>.obj`**: la superficie del modelo digital, con los vértices compartidos entre triángulos.
 * **`<nombre>.mtl`**: los materiales, uno por cada trozo de textura.
-* **`<nombre>_textura_N.png`**: las texturas, en PNG. Si la ortofoto tiene transparencia (por ejemplo, la [ortofoto del suelo](../modulo-mms/urbana/clasificacion-urbana/README.md#ortofotos) de la clasificación urbana), el PNG la conserva y el material la usa.
+* **`<nombre>_textura_N.png`**: las texturas, en PNG. Si la ortofoto tiene transparencia (por ejemplo, la [ortofoto del suelo](../modulo-mms/urbana/clasificacion-urbana.md#ortofotos) de la clasificación urbana), el PNG la conserva y el material la usa.
 * **`<nombre>_origen.txt`**: el origen de las coordenadas (ver más abajo).
 
 Al terminar, la ventana de resultados muestra cuántas de las texturas cargadas se han exportado, «Operación finalizada con éxito» y el tiempo empleado.
