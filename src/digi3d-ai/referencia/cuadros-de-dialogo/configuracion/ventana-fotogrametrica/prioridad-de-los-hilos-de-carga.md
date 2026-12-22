@@ -1,7 +1,7 @@
 # Prioridad de los hilos de carga
 <!-- id: prioridad-de-los-hilos-de-carga -->
 
-Indica la prioridad de los hilos de trabajo encargados de la carga de teselas en segundo plano.
+Indica la prioridad de los hilos de trabajo en segundo plano que cargan las teselas de las imágenes y de los que dibujan los vectores en las teselas.
 
 ## Valores posibles
 
@@ -19,7 +19,7 @@ Indica la prioridad de los hilos de trabajo encargados de la carga de teselas en
 | Carpeta | `App\Configuration\Scroll` |
 | Tabla | `Ints` |
 | Valor | `Prioridad` |
-| Valor por defecto | 1 o 0, según el código que lo lee primero |
+| Valor por defecto | 1 |
 
 Estas sentencias SQL asignan el valor 2, exista o no la fila. Ejecútalas en el cuadro de diálogo [Configuración avanzada](../../configuracion-avanzada.md) y reinicia Digi3D.AI:
 

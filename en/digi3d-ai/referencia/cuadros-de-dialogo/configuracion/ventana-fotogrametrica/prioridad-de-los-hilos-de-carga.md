@@ -1,8 +1,8 @@
 # Thread priority
 <!-- id: prioridad-de-los-hilos-de-carga -->
-<!-- origen: c70c11b9862f9b401167597fca89fd8dbc85c9c1 -->
+<!-- origen: 4fa591324d8dbf12550b0aae0c28b9930e632cf1 -->
 
-Specifies the priority of worker threads that load tiles in the background.
+Specifies the priority of the background worker threads that load image tiles and of those that draw vectors into the tiles.
 
 ## Possible values
 
@@ -20,7 +20,7 @@ Specifies the priority of worker threads that load tiles in the background.
 | Folder | `App\Configuration\Scroll` |
 | Table | `Ints` |
 | Value | `Prioridad` |
-| Default value | 1 or 0, depending on which code reads it first |
+| Default value | 1 |
 
 These SQL statements set the value 2, whether or not the row exists. Run them in the [Advanced configuration](../../configuracion-avanzada.md) dialog and restart Digi3D.AI:
 
