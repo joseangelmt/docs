@@ -15,8 +15,8 @@ En este epígrafe están agrupados los comandos relativos al aspecto de la vista
 * **Grosor puntos**: Permite indicar el grosor de las entidades que conforman un modelo digital, ya sean los puntos o las celdas. Este campo también afecta a la visualización de los puntos de un archivo láser
 * **Límites**: Esta opción permite visualizar un cubo con los límites del documento.
 * **Referencia**: Esta opción permite visualizar los documentos de referencia que se tengan cargados mediante la herramienta [Cargar referencia](../../operaciones-con-archivos/abrir-archivos-de-referencia.md).
-* **Superficies**: Esta opción permite visualizar las entidades cerradas con un relleno transparente, del mismo color que la entidad.
-* **Opacidad**: Esta opción permite dar mayor o menor opacidad al relleno de entidades vectoriales cerradas.
+* **Superficies**: Esta opción permite visualizar rellenas las entidades cerradas cuyo código tiene marcada la casilla [Rellenar si está cerrada](/mdtopx/otras-herramientas/lista-de-codigos/codigo-nuevo.md), con el color de relleno del código, y las superficies de los planos.
+* **Opacidad**: Esta opción permite dar mayor o menor opacidad a esos rellenos, de 1 (casi transparentes) a 10 (opacos).
 
 En esta ficha de herramientas existen comandos adicionales que no se muestran pero que puede ser agregados a la [barra de herramientas de acceso rápido](../../cinta-de-herramientas/barra-de-herramientas-de-acceso-rapido.md) o ser llamados mediante [teclas rápidas asociadas](../../introduccion/teclas-rapidas.md) y que son:
 

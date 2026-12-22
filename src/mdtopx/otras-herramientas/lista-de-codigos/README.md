@@ -5,7 +5,9 @@ En este cuadro de diálogo aparecen los códigos que el programa utilizará para
 
 Los códigos listados pueden ser referentes a textos o a líneas, pudiéndose especificar el grosor, color y estilo de la línea.
 
-Este listado se puede almacenar o cargar desde un archivo de texto.
+La columna **Relleno** indica si se rellenan las entidades cerradas de cada código: vacía, no se rellenan; **Perímetro**, con el color de la línea; con tres números, con ese color (rojo, verde y azul). Se cambia al editar el código, en el grupo [Relleno](codigo-nuevo.md).
+
+Este listado se puede almacenar o cargar desde un archivo de texto. El archivo guarda también el relleno de cada código; los códigos de un archivo de una versión anterior, que no lo tiene, se cargan sin relleno.
 
 Se pueden añadir códigos nuevos y editar o eliminar alguno de los existentes. Al pulsar el botón **Nuevo** o **Editar** aparece un [cuadro de diálogo](codigo-nuevo.md), donde se podrán dar las características de visualización del código.
 
