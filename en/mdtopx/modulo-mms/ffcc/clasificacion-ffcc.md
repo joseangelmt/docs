@@ -77,7 +77,7 @@ A fence on a low wall is wall as a whole, with both its layers if it has two (al
 
 A wall or a fence along the track is wall from one end of its alignment to the other: also the short stretches, or those next to the edge of the cloud, that follow another one; the panels of the plinth between the pillars, and the gaps of 3 m or less between two stretches of the same alignment; also a stretch between two of them through which what lies behind is seen (a fence). What covers the face (a bush or a post against it) and what lies behind it, not.
 
-Cables running against the foot of a wall, along it, are wall. A wall or a fence across the track (at the corner of another one) is wall along its whole length, except a hedge. What covers the top of a wall on both sides without coming from the ground (a bush wider than the wall) is not wall, but the crest of the wall is.
+Cables running against the foot of a wall, along it, are wall. A wall or a fence across the track (at the corner of another one) is wall along its whole length, also beyond the wall it crosses, except a hedge. A wall with vegetation against part of it (behind or in front) is wall in the rest. What covers the top of a wall on both sides without coming from the ground (a bush wider than the wall) is not wall, but the crest of the wall is.
 
 ## The catenary wires
 

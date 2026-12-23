@@ -76,7 +76,7 @@ Una valla sobre un muro bajo es muro entera, con sus dos capas si las tiene (tam
 
 Un muro o una valla a lo largo de la vía es muro de un extremo al otro de su alineación: también los tramos cortos, o los que quedan junto al borde de la nube, que siguen a otro; los paños del zócalo entre los pilares, y los huecos de 3 m o menos entre dos tramos de la misma alineación; también un tramo entre dos de ellos por el que se ve lo de detrás (una valla). Lo que tapa la cara (una mata o un poste pegados a ella) y lo que hay detrás, no.
 
-Los cables que van pegados al pie de un muro, a lo largo de él, son muro. Un muro o una valla de través (en la esquina de otro) es muro en todo su largo, salvo un seto. Lo que cubre lo alto de un muro por los dos lados sin venir del suelo (una mata más ancha que él) no es muro, pero la cresta del muro sí.
+Los cables que van pegados al pie de un muro, a lo largo de él, son muro. Un muro o una valla de través (en la esquina de otro) es muro en todo su largo, también al otro lado del muro que cruza, salvo un seto. Un muro con vegetación pegada a una parte de él (detrás o delante) es muro en lo demás. Lo que cubre lo alto de un muro por los dos lados sin venir del suelo (una mata más ancha que él) no es muro, pero la cresta del muro sí.
 
 ## Los hilos de la catenaria
 
