@@ -58,19 +58,20 @@ Un punto de paso es un punto medido en las dos imágenes que no tiene coordenada
 
 La barra de estado indica qué imagen hay que digitalizar: **Digitaliza el punto de paso *nombre* en la imagen izquierda** y **Digitaliza el punto de paso *nombre* en la imagen derecha**. La tecla **Esc** y el botón **Saltar** cancelan la medida y el punto no se añade a la lista. Pulsar **Eliminar paralaje** o **Añadir punto de paso** durante la medida también la cancela.
 
-En la lista de puntos, un punto de paso muestra **Ef(i)**, **Ec(i)**, **Ef(d)**, **Ec(d)** y la descripción **Punto de paso**; las columnas **X**, **Y**, **Z**, **Ex**, **Ey** y **Ez** quedan vacías. Los residuos de los puntos de paso entran en las estadísticas de **Ef** y **Ec**, y no en las de **Ex**, **Ey** y **Ez**. Al hacer clic en un punto de paso, Digi3D.AI lo selecciona y, si hay un ajuste calculado, lleva el cursor a sus coordenadas ajustadas; el punto de paso no se vuelve a medir con el botón de registro. **Desmedir** y **Quitar punto** quitan el punto de paso de la lista. **¿Peor 2D?** y **¿Peor 3D?** no seleccionan puntos de paso.
+En la lista de puntos, un punto de paso muestra **Ef(i)**, **Ec(i)**, **Ef(d)**, **Ec(d)** y la descripción **Punto de paso**; las columnas **X**, **Y**, **Z**, **Ex**, **Ey** y **Ez** quedan vacías. Los residuos de los puntos de paso entran en las estadísticas de **Ef** y **Ec**, y no en las de **Ex**, **Ey** y **Ez**. Al hacer clic en un punto de paso, Digi3D.AI lo selecciona y, si hay un ajuste calculado, lleva el cursor a sus coordenadas ajustadas; el punto de paso no se vuelve a medir con el botón de registro. **Desmedir** y **Quitar punto** quitan el punto de paso de la lista. **¿Peor 2D?** también puede seleccionar puntos de paso; **¿Peor 3D?** no selecciona puntos de paso, porque no tienen coordenadas en el archivo de puntos.
 
 Los parámetros que estima el ajuste dependen de los puntos medidos:
 
 | Puntos medidos | Parámetros estimados |
 |---|---|
-| Solo puntos de paso | Desplazamiento de la imagen derecha (A0 y B0). La imagen izquierda no se corrige. No se aplica [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). |
+| Solo puntos de paso, 1 o 2 medidos en las dos imágenes | Desplazamiento de la imagen derecha (A0 y B0). La imagen izquierda no se corrige. No se aplica [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). |
+| Solo puntos de paso, 3 o más medidos en las dos imágenes | Corrección afín de las dos imágenes. No se aplica [Número de puntos para calcular](../../../cuadros-de-dialogo/configuracion/parametros-del-ajuste-rpcba/numero-de-puntos-para-calcular.md). |
 | 1 punto de apoyo y al menos un punto de paso | Desplazamiento de las dos imágenes. |
 | 2 o más puntos de apoyo, con o sin puntos de paso | Corrección afín de las dos imágenes, como sin puntos de paso; los puntos de paso entran como observaciones adicionales. |
 
 El umbral **Número de puntos para calcular** cuenta solo los puntos de apoyo medidos.
 
-Sin puntos de apoyo, el ajuste elimina el paralaje en Y. El desplazamiento en la dirección del paralaje en X no se distingue de un cambio de cota, así que las cotas conservan el error absoluto de los RPC originales.
+Sin puntos de apoyo, el ajuste elimina el paralaje en Y. El desplazamiento en la dirección del paralaje en X no se distingue de un cambio de cota, así que el ajuste mantiene cada punto de paso cerca del punto donde se cortan los rayos de sus dos medidas con los RPC originales. Las precisiones planimétrica y altimétrica de cada punto de paso respecto a la intersección calculada con los RPC originales son, respectivamente, los valores `PrecisionPlanimetricaPuntosPaso` (0,1 por defecto, en las unidades de medida del usuario) y `PrecisionAltimetricaPuntosPaso` (0,5 m por defecto) del [archivo de configuración Digi3DNET.db](../../../archivos/valores-del-archivo-de-configuracion-digi3dnet.db.md). Las cotas conservan el error absoluto de los RPC originales.
 
 ### Diferencias con Eliminar paralaje
 
@@ -94,7 +95,7 @@ Usa **Eliminar paralaje** para corregir el paralaje en una zona concreta sin mod
 | **Añadir punto de paso** | Crea un punto de paso y empieza su medida en la imagen izquierda y en la imagen derecha. Consulta [Puntos de paso](#puntos-de-paso). |
 | **Desmedir** | Borra las medidas del punto seleccionado y recalcula el ajuste. El punto sigue en la lista, salvo que sea un punto de paso: en ese caso, lo quita de la lista. |
 | **Quitar punto** | Quita el punto seleccionado de la lista y borra sus medidas. El archivo de puntos no se modifica. Si el punto quitado era el que se estaba midiendo, deja de estar seleccionado. |
-| **¿Peor 2D?** | Selecciona el punto con mayor residuo en imagen (el mayor valor absoluto de fila o columna en cualquiera de las dos imágenes) y lleva el cursor a él para remedirlo. |
+| **¿Peor 2D?** | Selecciona el punto de apoyo o de paso con mayor residuo en imagen (el mayor valor absoluto de los residuos de fila o columna en cualquiera de las dos imágenes). Si es un punto de apoyo, lleva el cursor a él para remedirlo. Si es un punto de paso, lleva el cursor a sus coordenadas ajustadas y lo deja seleccionado para **Desmedir** o **Quitar punto**. |
 | **¿Peor 3D?** | Selecciona el punto con mayor diferencia en X, Y o Z entre su posición ajustada y sus coordenadas del archivo de puntos, y lleva el cursor a él. |
 
 ## Estadísticas de los residuos

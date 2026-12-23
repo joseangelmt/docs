@@ -1,6 +1,6 @@
 # License and copyright
 <!-- id: licencia-y-copyright -->
-<!-- origen: 5f08c104eb52464689abd10e0285b7c353a3353c -->
+<!-- origen: ab955b9f4c012822b62b4003c32bb5909ed85428 -->
 
 Vexcel, UltraCam, ActiveX, Internet Explorer, Microsoft, Visual Basic, Visual Basic .NET, Visual C# .NET, Visual C++ .NET, Visual Studio, Visual Studio, Windows, Windows 95, Windows 98, Windows 2000, Windows Millennium Edition, Windows .NET server family, Windows NT, Windows XP, Windows Vista and Windows 7 are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
 
@@ -52,6 +52,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License or `MIT` (MIT license), at the licensee's choice | G-Truc Creation | Matrix calculations in the OpenGL engine. |
 | [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 | `MIT` (MIT license) | Microsoft Corporation | C++ helper types in all modules. |
 | [IFC++](https://github.com/ifcquery/ifcplusplus) | 4.1.1 | `MIT` (MIT license) | Fabian Gerold | IFC export. |
+| [JsonCpp](https://github.com/open-source-parsers/jsoncpp) | 1.9.6 | `MIT` (MIT license) | Baptiste Lepilleur and The JsonCpp Authors | Dependency of the OpenXR loader. |
 | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.7 | `MIT` (MIT license) | Kuba Podgórski | Reading ZIP files within assimp. |
 | [LASzip](https://laszip.org/) | 3.5.0 | `Apache-2.0` (Apache License 2.0) | rapidlasso GmbH | Reading LAZ files. |
 | [libE57Format](https://github.com/asmaloney/libE57Format) | 3.3.0 | `BSL-1.0` (Boost Software License 1.0) | Kevin Ackley and Andy Maloney | Reading E57 files. |
@@ -66,6 +67,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [MiniZip](https://github.com/madler/zlib/tree/master/contrib/minizip) | 1.3.1 | `Zlib` (zlib license) | Gilles Vollant and Mathias Svensson | Reading ZIP files within assimp. |
 | [nlohmann/json](https://github.com/nlohmann/json) | 3.12.0 | `MIT` (MIT license) | Niels Lohmann | Reading and writing JSON. |
 | [OpenSSL](https://www.openssl.org/) | 3.6.1 | `Apache-2.0` (Apache License 2.0) | The OpenSSL Project Authors | Encrypted connections for libpq and Python. |
+| [OpenXR SDK (OpenXR loader)](https://github.com/KhronosGroup/OpenXR-SDK) | 1.1.65 | `Apache-2.0` (Apache License 2.0) | The Khronos Group Inc. | Connection of the photogrammetric window with virtual reality headsets. |
 | [poly2tri](https://github.com/jhasse/poly2tri) | 2023-12-27 | `BSD-3-Clause` (3-clause BSD) | Poly2Tri Contributors | Polygon triangulation within assimp. |
 | [pugixml](https://github.com/zeux/pugixml) | 1.15 | `MIT` (MIT license) | Arseny Kapoulkine | Reading XML within assimp. |
 | [pybind11](https://github.com/pybind/pybind11) | 3.0.1 | `BSD-3-Clause` (3-clause BSD) | Wenzel Jakob | `digi21` Python modules. |

@@ -3,6 +3,8 @@
 
 Indica la prioridad del hilo de trabajo que se comunica con los codificadores en segundo plano. Una prioridad más alta mejora la respuesta de los dispositivos de entrada, pero consume más recursos del equipo.
 
+Solo los dispositivos de entrada Rest4 y TopoMouse Serie usan la opción **Prioridad del hilo**. Los demás dispositivos de [Configuración de dispositivos de entrada](../../configuracion-de-dispositivos-de-entrada.md) no usan esta opción.
+
 ## Valores posibles
 
 * **La mínima**.

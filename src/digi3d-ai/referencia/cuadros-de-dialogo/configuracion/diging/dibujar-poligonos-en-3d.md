@@ -3,6 +3,8 @@
 
 Si se activa, los polígonos se dibujan con coordenada Z. Si el polígono tiene diferencias muy grandes de Z, puede que no se represente correctamente.
 
+> Este cambio requiere reiniciar Digi3D.AI.
+
 ## Valores posibles
 
 * **Sí**. Los polígonos se dibujan con coordenada Z.

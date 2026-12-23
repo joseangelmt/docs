@@ -1,8 +1,10 @@
 # Draw polygons in 3D
 <!-- id: dibujar-poligonos-en-3d -->
-<!-- origen: 8e9a2ab11136ce24702550fe7dac8e3f81932d6b -->
+<!-- origen: fb80dfc3a6c25729be88e866837b77d9581d3ea6 -->
 
 If enabled, polygons are drawn with a Z coordinate. If a polygon has very large Z differences, it may not be displayed correctly.
+
+> This change requires restarting Digi3D.AI.
 
 ## Possible values
 
