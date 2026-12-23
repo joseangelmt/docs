@@ -69,6 +69,10 @@ Abren las tablas con la clase LiDAR de cada tipo de punto y el código vector de
 
 Abra la nube de puntos y pulse **Clasificación urbana**. La nube se clasifica en memoria. Si se clasifican los puntos, se puede deshacer (salvo en nubes muy grandes, de las que MDTopX no guarda copia).
 
+## Generar otra vez las entidades y las ortofotos
+
+Si corrige a mano la clase de algunos puntos de una nube ya clasificada, use el botón **Vectorial urbano**. Con esa clasificación, sin volver a clasificar los puntos, genera otra vez las líneas de rotura, el inventario urbano y, si se marcan, las ortofotos de fachada y la del suelo. Las fachadas salen solo de los puntos de las clases de edificación y de elementos de fachada: si quita esas clases a una parte de una fachada, esa parte deja de salir. Las ortofotos se escriben con los mismos nombres y sustituyen a las anteriores. Si ahora salen menos fachadas, las ortofotos que sobran no se borran.
+
 ## Un proyecto
 
 Con un proyecto abierto, pulse **Clasificación urbana** y elija los archivos que se van a procesar. Los archivos se procesan uno a uno, para no cargar el proyecto entero en memoria.
