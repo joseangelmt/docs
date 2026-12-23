@@ -1,6 +1,6 @@
 # Conical
 <!-- id: camara-conica-2 -->
-<!-- origen: e17ffcd7223a1f4cce45a517130b0ede670a67d8 -->
+<!-- origen: 892d9fd1ac8068ae275e24987859d69177b74450 -->
 
 The Conical sensor supports photogrammetric models from metric or perspective cameras (classic aerial and terrestrial photogrammetry): interior, relative, and absolute orientation, aerial triangulation measurements, and more.
 
@@ -45,3 +45,7 @@ Read absolute orientation from aerial triangulation if its extension provides it
 ## Coordinate reference system
 
 If aerial triangulation does not specify a coordinate reference system, or specifies one without a vertical component, loading requests it. See [Model without a coordinate reference system](sistema-de-referencia-del-modelo.md).
+
+## Automatic Z
+
+With the stereoscopic sensor, the [AUTO\_Z](../../ordenes/z/z-automatica.md) command and the **Automatic Z** button on the sensor toolbar enable the calculation of the cursor Z by image matching of the two images, without a loaded digital terrain model.
