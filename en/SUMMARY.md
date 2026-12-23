@@ -879,6 +879,7 @@
           * [SEE\_COORDINATES](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/v/ver-coordenadas.md)
           * [SEE\_MARKS](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/v/ver-puntos.md)
         * [Z](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/z/README.md)
+          * [AUTO\_Z](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/z/z-automatica.md)
           * [ZOOM\_MEMORY](digi3d-ai/referencia/ventana-fotogrametrica/ordenes/z/zoom_memoria.md)
       * [Sensors](digi3d-ai/referencia/ventana-fotogrametrica/sensores/README.md)
         * [Conical](digi3d-ai/referencia/ventana-fotogrametrica/sensores/camara-conica/README.md)
