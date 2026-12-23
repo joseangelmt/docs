@@ -72,9 +72,11 @@ Sobre la losa de un andén (hasta 4 m por encima) no hay vegetación: los pilare
 
 Un muro es muro de arriba abajo, también por encima de un entrante de su cara de 1 m de alto o menos, por poco metido que esté (unas rejillas, un nicho) si encima la cara sigue en su plano; lo de dentro del entrante puede quedar sin clase. Lo que está en el plano de la cara con aire detrás (un cartel, el canto de un paso superior) no es muro.
 
-Una valla sobre un muro bajo es muro entera, con sus dos capas si las tiene; lo que hay pegado detrás de ella (una copa, un seto) no.
+Una valla sobre un muro bajo es muro entera, con sus dos capas si las tiene (también una capa de atrás de barrotes ralos, que solo se ve desde arriba); lo que hay pegado detrás de ella (una copa, un seto) no.
 
-Un muro o una valla a lo largo de la vía es muro de un extremo al otro de su alineación: también los tramos cortos, o los que quedan junto al borde de la nube, que siguen a otro; los paños del zócalo entre los pilares, y los huecos de 3 m o menos entre dos tramos de la misma alineación. Lo que tapa la cara (una mata o un poste pegados a ella) y lo que hay detrás, no.
+Un muro o una valla a lo largo de la vía es muro de un extremo al otro de su alineación: también los tramos cortos, o los que quedan junto al borde de la nube, que siguen a otro; los paños del zócalo entre los pilares, y los huecos de 3 m o menos entre dos tramos de la misma alineación; también un tramo entre dos de ellos por el que se ve lo de detrás (una valla). Lo que tapa la cara (una mata o un poste pegados a ella) y lo que hay detrás, no.
+
+Los cables que van pegados al pie de un muro, a lo largo de él, son muro. Un muro o una valla de través (en la esquina de otro) es muro en todo su largo, salvo un seto. Lo que cubre lo alto de un muro por los dos lados sin venir del suelo (una mata más ancha que él) no es muro, pero la cresta del muro sí.
 
 ## Los hilos de la catenaria
 

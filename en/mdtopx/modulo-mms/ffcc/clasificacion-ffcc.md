@@ -73,9 +73,11 @@ On the slab of a platform (up to 4 m above it) there is no vegetation: the pilla
 
 A wall is wall from top to bottom, also above a recess in its face 1 m high or less, however shallow (some grilles, a niche) if above it the face goes on in its plane; what is inside the recess may stay unclassified. What lies in the plane of the face with air behind it (a sign, the edge of an overpass) is not wall.
 
-A fence on a low wall is wall as a whole, with both its layers if it has two; whatever is attached behind it (a tree crown, a hedge) is not.
+A fence on a low wall is wall as a whole, with both its layers if it has two (also a back layer of sparse bars, only seen from above); whatever is attached behind it (a tree crown, a hedge) is not.
 
-A wall or a fence along the track is wall from one end of its alignment to the other: also the short stretches, or those next to the edge of the cloud, that follow another one; the panels of the plinth between the pillars, and the gaps of 3 m or less between two stretches of the same alignment. What covers the face (a bush or a post against it) and what lies behind it, not.
+A wall or a fence along the track is wall from one end of its alignment to the other: also the short stretches, or those next to the edge of the cloud, that follow another one; the panels of the plinth between the pillars, and the gaps of 3 m or less between two stretches of the same alignment; also a stretch between two of them through which what lies behind is seen (a fence). What covers the face (a bush or a post against it) and what lies behind it, not.
+
+Cables running against the foot of a wall, along it, are wall. A wall or a fence across the track (at the corner of another one) is wall along its whole length, except a hedge. What covers the top of a wall on both sides without coming from the ground (a bush wider than the wall) is not wall, but the crest of the wall is.
 
 ## The catenary wires
 
