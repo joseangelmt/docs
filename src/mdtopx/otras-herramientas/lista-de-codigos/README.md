@@ -14,3 +14,5 @@ Se pueden añadir códigos nuevos y editar o eliminar alguno de los existentes. 
 También se pueden cargar los códigos almacenados en la tabla DIGI.TAB perteneciente al programa DIGI. Para ello se deberá pulsar el botón [Carga Digi.Tab](cargar-digi.tab.md).
 
 Los cambios efectuados sólo serán válidos si pulsa el botón **Aceptar** para salir.
+
+Al aceptar, solo se vuelven a dibujar los documentos que tienen alguno de los códigos cambiados. Los límites de los dibujos y de los MDT usan el código `LIMITE`. Cambiar solo la descripción de un código no redibuja nada. Las imágenes sin dibujos de referencia no se redibujan. En las nubes de puntos y en los MDT y las imágenes de trabajo, las referencias solo se vuelven a dibujar si alguna lleva uno de esos códigos; los puntos de una nube se pintan con la lista de clases, no con esta.
