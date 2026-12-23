@@ -217,6 +217,51 @@ El mensaje junto a **Guardar** identifica el esquema, la tabla, el campo y el va
 La creación de una capa también rechaza los valores almacenados repetidos de un campo, incluso en esquemas
 editados a mano. El programa muestra el error en la barra de estado e intenta borrar el GeoPackage incompleto.
 
+### Exportar un GeoPackage a DWG
+
+**Exportar a DWG…** escribe las tablas de geometrías de un GeoPackage en un archivo DWG, el formato de dibujo de
+AutoCAD. Sirve para cualquier GeoPackage del panel **Capas**, incluidos los que crean las extensiones. El GeoPackage
+no cambia. La exportación requiere la licencia `lop.gis`: sin ella, lop muestra el aviso «Licencia necesaria», con el
+botón **Abrir la Tienda**, y no escribe el DWG.
+
+1. Pulsa con el botón derecho, en **Capas**, la fila del archivo GeoPackage, no la de una de sus tablas.
+2. Elige **Exportar a DWG…**. La opción está desactivada en los grupos de capas sin archivo y durante otra
+   exportación a DWG.
+3. Elige la ruta del DWG. lop propone el nombre del GeoPackage.
+4. Espera el mensaje final «*n* entidad(es) exportada(s) a *ruta*.» en la barra de estado, que durante la
+   exportación muestra «Exportando a DWG… *n* %».
+
+El archivo tiene el formato de AutoCAD 2013 y este contenido:
+
+- Una capa por cada tabla de geometrías, incluidas las tablas vacías y las ocultas. La capa toma el color de relleno de
+  polígonos del estilo predeterminado de la tabla o, si no hay un color de relleno definido para la tabla, uno de
+  doce colores según el orden de la tabla.
+- Una entidad punto por cada punto, una polilínea 3D abierta por cada línea y una polilínea 3D cerrada, sin
+  relleno, por cada polígono. Cada hueco de un polígono es otra polilínea 3D cerrada en la misma capa.
+- Un texto por cada punto que tiene rótulo, con la justificación del estilo. La altura en unidades de la nube se
+  conserva; un rótulo cuya altura está expresada en píxeles tiene una altura de 1 unidad del dibujo. Los saltos de
+  línea pasan a ser espacios.
+- Los atributos, como nombre y valor, en los datos extendidos (XDATA, *extended data*) de cada entidad, con el nombre
+  de aplicación `LOP`. Los valores nulos y el identificador `fid` no se exportan.
+- Las coordenadas del GeoPackage, sin reproyectar ni convertir unidades. El DWG declara el metro como unidad de
+  inserción y no guarda el sistema de referencia. Las geometrías sin cota quedan con Z = 0.
+
+lop añade al mensaje final estas frases cuando corresponde:
+
+- «Geometrías omitidas: *n*.»: hay geometrías o huecos con coordenadas no finitas (infinitas o no numéricas), líneas
+  con menos de dos vértices o huecos con menos de tres.
+- «Registros con atributos omitidos: *n*.»: hay registros con valores binarios, como imágenes, o con atributos que
+  superan los 16 000 bytes de datos extendidos por entidad. Las geometrías de esos registros sí se exportan.
+- «Capas DWG con un nombre distinto del de la tabla de origen: *tabla → capa*.»: lop sustituye por `_` los caracteres
+  que AutoCAD no admite en un nombre de capa, como `/` o `:`, quita los espacios de los extremos, limita el nombre
+  a 255 caracteres y añade `_2`, `_3`, etc. a un nombre ya usado.
+
+Las filas sin geometría se omiten sin aviso. Las geometrías sin guardar en el GeoPackage tampoco se exportan: si lop
+muestra «Hay capas sin fichero o geometrías pendientes de guardar en GeoPackage.», pulsa **Guardar en GeoPackage**
+antes de iniciar la exportación. Puedes seguir digitalizando durante la exportación: el DWG contiene las geometrías
+que el GeoPackage tenía al comenzar la exportación, no las que dibujes después. Si la exportación falla, la barra de
+estado muestra «No se ha podido exportar a *ruta*: *motivo*» y un DWG que ya existiera en esa ruta no cambia.
+
 ## Editar una nube
 
 La edición comienza delimitando la zona de trabajo. La pestaña **Herramientas de selección** ofrece cinco herramientas:

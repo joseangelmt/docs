@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: ab8be4f3cccb959b69d3ca480b6f8c63073ca655 -->
+<!-- origen: 4f8fb078ac3d59b5c2a379b616f21383b0ba465e -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -126,6 +126,31 @@ The schema editor saves each allowed value's stored value and each field's initi
 The **+** button in the possible-values list creates `value` as the stored value and label. If it already exists in the field, it creates the first available among `value 2`, `value 3` and subsequent values. **Save** checks all schemas before writing files. If a field repeats a stored value, the editor saves no schemas and does not change the active schema. The message beside **Save** identifies the schema, table, field and duplicate value.
 
 Layer creation also rejects duplicate stored values in a field, including in manually edited schemas. The program reports the error in the status bar and attempts to delete the incomplete GeoPackage.
+
+### Export a GeoPackage to DWG
+
+**Export to DWG…** writes the geometry tables of a GeoPackage to a DWG file, the AutoCAD drawing format. It works with any GeoPackage in **Layers**, including those created by extensions. The GeoPackage does not change. Exporting requires the `lop.gis` license: without it, lop shows the "License required" notice, with the **Open the Store** button, and does not write the DWG.
+
+1. Right-click, in **Layers**, the row of the GeoPackage file, not the row of one of its tables.
+2. Choose **Export to DWG…**. The option is disabled for layer groups without a file and during another DWG export.
+3. Choose the DWG path. lop suggests the GeoPackage name.
+4. Wait for the final message "*n* entity(ies) exported to *path*." in the status bar, which shows "Exporting to DWG… *n* %" during the export.
+
+The file uses the AutoCAD 2013 format and has this content:
+
+- One layer for each geometry table, including empty or hidden tables. The layer takes the polygon fill color of the table's default style or, if no polygon fill color is defined for the table, one of twelve colors according to the table order.
+- A point entity for each point, an open 3D polyline for each line and a closed 3D polyline, without fill, for each polygon. Each hole in a polygon is another closed 3D polyline on the same layer.
+- A text for each point that has a label, with the style's justification. A height in cloud units is preserved; a label with its height in pixels is 1 drawing unit high. Line breaks become spaces.
+- The attributes, as name and value, in the extended data (XDATA) of each entity, under the application name `LOP`. Null values and the `fid` identifier are not exported.
+- The GeoPackage coordinates, without reprojection or unit conversion. The DWG declares the meter as its insertion unit and does not store the reference system. Geometries without elevation get Z = 0.
+
+lop adds these sentences to the final message when applicable:
+
+- "Skipped geometries: *n*.": there are geometries or holes with non-finite coordinates (infinite or not a number), lines with fewer than two vertices or holes with fewer than three.
+- "Records with omitted attributes: *n*.": there are records with binary values, such as images, or with attributes exceeding 16,000 bytes of extended data per entity. The geometries of those records are exported.
+- "DWG layers whose names differ from their source table names: *table → layer*.": lop replaces with `_` the characters that AutoCAD does not allow in a layer name, such as `/` or `:`, removes leading and trailing spaces, limits the name to 255 characters and adds `_2`, `_3`, etc. to a name already in use.
+
+Rows without geometry are skipped without notice. Geometries not saved to the GeoPackage are not exported either: if lop shows "Some layers have no file, or some geometries have not been saved to GeoPackage.", click **Save to GeoPackage** before starting the export. You can keep digitizing during the export; the DWG contains the geometries that the GeoPackage had when the export started, not those you draw afterwards. If the export fails, the status bar shows "Could not export to *path*: *reason*" and a DWG already existing at that path does not change.
 
 ## Edit a cloud
 
