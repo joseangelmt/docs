@@ -163,7 +163,7 @@ What already had the signal class (for example, from the [urban classification](
 
 ## Street lights
 
-A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights.
+A street light is a thin post (0.35 m or less) 3 m high or more above what it stands on (on a platform, its slab), with an arm at the top of 0.5 m or more (the lamp) or 9 m high or more without it, away from the catenary masts and 3.5 m or more from the centreline of any track (the catenary masts and the signals stand closer). A tree (its crown is thick), a pillar of a canopy or of an underground station (under a canopy or a tunnel vault, 1 m or less above its top, or touching them) or anything against a wall are not street lights. A sign at the top of a post 5 m high or less is not a street light either, even off the platform (a thin panel at least 1.2 m long and 0.4 m high, such as a station name sign sticking out from its post): it is a signal, with its prism in the vector data.
 
 What already had the street light class (for example, from the [urban classification](../urbana/clasificacion-urbana.md)) and is not found as a street light now becomes unclassified, but only in the track corridor.
 

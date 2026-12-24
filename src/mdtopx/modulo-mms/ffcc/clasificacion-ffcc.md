@@ -162,7 +162,7 @@ Lo que ya era de la clase de las señales (por ejemplo, de la [clasificación ur
 
 ## Las farolas
 
-Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro.
+Es farola un poste fino (de 0,35 m o menos) de 3 m de alto o más sobre lo que pisa (en un andén, su losa), con un brazo arriba de 0,5 m o más (la luminaria) o de 9 m o más sin él, lejos de los postes de la catenaria y a 3,5 m o más del eje de cualquier vía (más cerca van los postes de la catenaria y las señales). No son farolas un árbol (su copa es gruesa), un pilar de una marquesina o de una estación bajo tierra (bajo un techado o la bóveda de un túnel, a 1 m o menos sobre su cima, o pegado a ellos) ni lo que va pegado a un muro. Tampoco es farola un cartel en lo alto de un poste de 5 m o menos, aunque esté fuera del andén (un panel fino, de 1,2 m de largo y 0,4 m de alto o más, como el nombre de una estación en banderola): es señal, con su prisma en el vectorial.
 
 Lo que ya era farola (por ejemplo, de la [clasificación urbana](../urbana/clasificacion-urbana.md)) y ahora no sale pasa a sin clasificar, pero solo en el corredor de las vías.
 
