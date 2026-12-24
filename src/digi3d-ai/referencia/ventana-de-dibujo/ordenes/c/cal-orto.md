@@ -31,7 +31,7 @@ Los tres primeros parámetros se indican juntos. Sin ellos, la orden solicita qu
 * **Ruta al archivo GeoTIFF a crear**: pulsa el botón **...** para elegir la ruta.
 * **Guardar canal alpha (de transparencia)**: añade al TIFF un canal de transparencia.
 * **Tamaño de las teselas**: tamaño en píxeles de los mosaicos del TIFF.
-* **Nivel piramidal máximo a crear** y **Niveles piramidales autocontenidos**: niveles de resolución reducida que se guardan dentro del TIFF. La opción **Niveles piramidales autocontenidos** se habilita si el nivel máximo no es 0.
+* **Nivel piramidal máximo a crear** y **Niveles piramidales autocontenidos**: niveles de resolución reducida de la ortofoto. Con la opción **Niveles piramidales autocontenidos** activada, se guardan dentro del TIFF; desactivada, en archivos separados con el nombre del TIFF seguido de `_` y el nivel (`foto.tif_2`, `foto.tif_4`…). **Niveles piramidales autocontenidos** se habilita si el nivel máximo no es 0.
 
 **Archivos de georreferenciación adicionales**
 

@@ -1,6 +1,6 @@
 # CAL\_ORTHO
 <!-- id: cal-orto -->
-<!-- origen: 2b64e7193ea5c14b01b147a16bb0c34c4e42c022 -->
+<!-- origen: 7fd5941da402fb89432e12121c7d1117ad1d8769 -->
 
 Compute orthophotographs.
 
@@ -32,7 +32,7 @@ Supply the first three parameters together. Without them, the command asks you t
 * **Path to the GeoTIFF file to be created**: click **...** to choose the path.
 * **Save alpha channel (of transparency)**: add a transparency channel to the TIFF.
 * **Tile size**: size of TIFF tiles in pixels.
-* **Maximum pyramidal level to be created** and **Self-contained pyramidal levels**: reduced-resolution levels stored inside the TIFF. **Self-contained pyramidal levels** is enabled when the maximum level is not 0.
+* **Maximum pyramidal level to be created** and **Self-contained pyramidal levels**: reduced-resolution levels of the orthophoto. With **Self-contained pyramidal levels** enabled, the reduced-resolution levels are stored inside the TIFF; disabled, in separate files named after the TIFF followed by `_` and the level (`foto.tif_2`, `foto.tif_4`…). **Self-contained pyramidal levels** is available when the maximum level is not 0.
 
 **Additional geo-referencing files**
 
