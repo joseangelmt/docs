@@ -84,6 +84,15 @@ Con un proyecto abierto, pulse **Clasificación urbana** y elija los archivos qu
 * Con MMS, el proyecto se ordena por tiempo GPS antes de procesarlo, como en el Asfalto.
 * Si algún archivo no se puede procesar, al final aparece la lista.
 
+## Antenas y barandillas de las azoteas
+
+Las antenas y las barandillas que asoman por encima de los edificios no forman una superficie. Se clasifican como **Elemento de fachada** (la 89 por defecto, que se puede cambiar en **Clases LiDAR…**), no como edificación:
+
+* Una barandilla: los pasamanos de 13 cm de alto o menos y sus postes.
+* Una antena: el mástil y lo que lleva sujeto (parabólicas y varillas), si mide 3 m o menos.
+
+Solo cuenta lo que está a 3,5 m o más sobre el suelo y no tiene edificación por encima. Las chimeneas, los petos, los aleros, la barandilla de un balcón metido en la fachada y la carpintería de las ventanas se quedan en edificación. Con vóxeles de más de 8 cm no se buscan, porque una barandilla no se distingue.
+
 ## Barreras y vallas
 
 Con MMS, se detectan las barreras a lo largo de la vía y junto a la calzada: quitamiedos (biondas), barreras de hormigón (New Jersey), también las de obra en bloques sueltos alineados, y pretiles de puente. Se clasifican como **Barrera**. Las vallas de malla y las barandillas a lo largo de la vía, de hasta 3 m de alto, se clasifican como **Valla**.
