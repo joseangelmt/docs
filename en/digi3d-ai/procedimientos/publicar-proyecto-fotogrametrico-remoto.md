@@ -1,6 +1,6 @@
 # Publishing a photogrammetric project in Azure Blob Storage and loading it from a URL
 <!-- id: publicar-proyecto-fotogrametrico-remoto -->
-<!-- origen: a2752c6a8943737db1e1c2443c282b14a230afc9 -->
+<!-- origen: 7724bd3c2f5f52e58dbde5a81ac94bc35ff3373a -->
 
 Digi3D.AI can load a photogrammetric project published at a URL instead of in a folder of the computer. It reads the project images over HTTP or HTTPS, in pieces, without downloading them whole. The project can be in Azure Blob Storage (Microsoft Azure object storage) or on any HTTP or HTTPS server that answers byte-range requests (the `Range` header). If the server sends the entity tag (*ETag*, an identifier of the version of a file), Digi3D.AI uses it to detect that a file has changed while it reads it.
 
@@ -139,7 +139,7 @@ When the project loads, Digi3D.AI uses the local copy first and queries the serv
 * If Digi3D.AI cannot query the server (for example, because of a network failure) and a local copy of the file exists, it uses that copy and adds to the Tasks pane the warning “Digi3D.AI uses the local copy of *file* because it could not check the version on the server:” followed by the reason. If there is no local copy, the load fails with the error message, except in these cases:
   * If the download of the absolute orientation `.abs.xml` fails for a reason other than the rejection of the authorization and the local copy of the project contains the model's `.abs2` file, Digi3D.AI loads the `.abs2` file and shows the error in the Results pane.
   * If the download of a file that can contain the interior orientation of an analog camera (`.in.xml`, `.orientation.xml` or `.in`) fails and the local copy of the project contains another of those files with the interior orientation, Digi3D.AI uses the local file.
-* If the request for the project file fails because of a network error (for example, because the computer is offline) or the server answers with code 429 or a 5xx code, and a local copy of that file exists, Digi3D.AI uses the local copies of the associated files without querying the server. Digi3D.AI also skips requesting associated files that have no local copy and whose last request received a 404 response, and continues loading the project without those associated files.
+* If the request for the project file fails because of a network error or the server answers with code 429 or a 5xx code, and a local copy of that file exists, Digi3D.AI uses the local copies of the associated files without querying the server. Digi3D.AI also skips requesting associated files that have no local copy and whose last request received a 404 response, and continues loading the project without those associated files. The images need a connection to their server: when an image is opened, Digi3D.AI requests its first 64 KiB even if they are in the [remote image cache](#remote-image-cache), and if the request fails it does not load the model.
 * If the server answers 404 for the project file, the load fails even if a local copy exists. If the server rejects the authorization, the load also fails even if a local copy exists; see [Authorization expiry and rejection](#authorization-expiry-and-rejection).
 
 To replace the modified files with the server versions, [discard the local copy](#discarding-the-local-copy).
