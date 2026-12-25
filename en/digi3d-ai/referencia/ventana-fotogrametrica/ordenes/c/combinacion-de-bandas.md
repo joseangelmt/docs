@@ -18,14 +18,14 @@ Changes the band combination drawn for the images of the photogrammetric window.
 | `4` | Single band in gray |
 | `5` | Custom |
 
-With no parameter, the command selects the next available combination, in table order, after the one drawn in the left image and, after the last one, returns to the first. The available combinations are those offered by the **Combination** list of the pane with **Both images**. The command skips the combinations that cannot be drawn in both images. It also skips **Custom** if you have not previously selected, in the same photogrammetric window, a custom combination that can be drawn in both images. `BAND_COMBINATION=`, with nothing after it, is equivalent to running the command with no parameter.
+With no parameter, the command selects the next available combination, in table order, after the one drawn in the left image and, after the last one, returns to the first. The available combinations are those offered by the **Combination** list of the pane with **Both images**. The command skips the combinations that cannot be drawn in both images and those that draw the same bands as the current one. It also skips **Custom** if you have not previously selected its bands in the pane of the same photogrammetric window, or if those bands cannot be drawn in both images. `BAND_COMBINATION=`, with nothing after it, is equivalent to running the command with no parameter.
 
 The command applies the combination to both images of the photogrammetric window that receives it, regardless of the value of **Images to which changes are to be applied**, and updates the **Bands** section of the pane. It does not need the pane to be open.
 
-Until it is closed, the photogrammetric window remembers the last gray band and the last custom combination that you selected in the pane or with the parameters `4` and `5`. The command applies the remembered combination if it can be drawn in both images. Otherwise, it selects the bands as follows:
+Until it is closed, the photogrammetric window remembers the last bands that you selected in the **Band**, **Red**, **Green** and **Blue** lists of the pane for **Single band in gray** and for **Custom**. When it applies one of those two combinations, with or without a parameter, the command uses the bands remembered for that combination if they can be drawn in both images. Otherwise, it selects the bands as follows:
 
-* With `4`, the band that the left image draws in the red channel. If that band cannot be drawn in both images, the first band of the left image that can be drawn in both.
-* With `5`, the bands that the left image draws in the red, green and blue channels. If those bands cannot be drawn in both images, the natural color bands of the left image.
+* With `4`, the band that the left image draws in the red channel. If that band cannot be drawn in both images, or if it is already drawn in gray with another combination, the first band of the left image that can be drawn in both and that changes the bands drawn in at least one of them.
+* With `5`, the bands that the left image draws in the red, green and blue channels. If those bands cannot be drawn in both images, or if the left image is drawn with **Single band in gray**, the natural color bands of the left image.
 
 If a channel draws the transparency band, the command uses in that channel the first band that is not a transparency band. To choose other bands, use the [pane](/digi3d-ai/referencia/paneles/propiedades-de-visualizacion.md#combinations).
 

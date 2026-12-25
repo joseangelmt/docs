@@ -55,6 +55,8 @@ La sección admite imágenes TIFF, ECW (*Enhanced Compression Wavelet*), JPEG 20
 
 La lista **Combinación** solo ofrece las combinaciones que admiten todas las imágenes seleccionadas. **Personalizada** necesita tres bandas que no sean de transparencia.
 
+Al seleccionar **Una banda en grises** o **Personalizada**, el panel recupera las últimas bandas que has elegido en las listas para esa combinación en la misma ventana fotogramétrica. Si no has elegido bandas para la combinación que seleccionas, o si alguna de las bandas recordadas no se puede dibujar en todas las imágenes seleccionadas, el panel selecciona las bandas que se están dibujando en la imagen seleccionada o, con **Ambas imágenes**, en la izquierda.
+
 La combinación guarda la función de cada banda elegida. Con **Ambas imágenes**, Digi3D.AI busca en la imagen derecha una banda con la misma función que la banda elegida en la imagen izquierda, aunque ocupe otra posición. Si la imagen derecha no tiene esa función y su banda de la misma posición está sin identificar, dibuja esa banda; en otro caso, dibuja la imagen derecha en color natural. Una banda sin función identificada se elige por su número. Si a una imagen le falta una banda de **Falso color infrarrojo** o de **Agua y costa**, esa imagen se dibuja en color natural. Con **Ambas imágenes**, las listas de bandas muestran las de la imagen izquierda. Si las dos imágenes tienen combinaciones distintas y alguna no se dibuja en color natural, la lista **Combinación** no muestra ningún elemento seleccionado.
 
 La combinación pertenece a la ventana fotogramétrica: se conserva al cambiar de modelo en esa ventana y no se guarda al cerrarla.

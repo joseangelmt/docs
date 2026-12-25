@@ -56,6 +56,8 @@ The section supports TIFF, ECW (Enhanced Compression Wavelet), JPEG 2000 and NIT
 
 The **Combination** list only offers the combinations supported by all selected images. **Custom** needs three bands other than transparency bands.
 
+When you select **Single band in gray** or **Custom**, the pane recovers the last bands that you selected in the lists for that combination in the same photogrammetric window. If you have not selected bands for the combination you select, or if any of the remembered bands cannot be drawn in all selected images, the pane selects the bands currently drawn in the selected image or, with **Both images**, in the left image.
+
 The combination stores the function of each selected band. With **Both images**, Digi3D.AI looks in the right image for a band with the same function as the band selected in the left image, even if it occupies a different position. If the right image does not have that function and its band in the same position is unidentified, it draws that band; otherwise, it draws the right image in natural color. A band without an identified function is selected by its number. If an image lacks a band of **Infrared false color** or **Water and coast**, that image is drawn in natural color. With **Both images**, the band lists show the bands of the left image. If the two images have different combinations and one of them is not drawn in natural color, the **Combination** list shows no selected item.
 
 The combination belongs to the photogrammetric window: it is kept when you switch models in that window and is not saved when you close it.

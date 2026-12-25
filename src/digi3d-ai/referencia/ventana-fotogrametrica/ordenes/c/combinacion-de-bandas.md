@@ -17,14 +17,14 @@ Cambia la combinación de bandas que se dibuja en las imágenes de la ventana fo
 | `4` | Una banda en grises |
 | `5` | Personalizada |
 
-Sin parámetro, la orden selecciona la combinación disponible siguiente, en el orden de la tabla, a la que dibuja la imagen izquierda y, después de la última, vuelve a la primera. Las combinaciones disponibles son las que ofrece la lista **Combinación** del panel con **Ambas imágenes**. La orden salta las combinaciones que no se pueden dibujar en las dos imágenes. También salta **Personalizada** si no has elegido antes, en la misma ventana fotogramétrica, una combinación personalizada que se pueda dibujar en las dos imágenes. `COMBINACION_DE_BANDAS=`, sin nada detrás, equivale a ejecutar la orden sin parámetro.
+Sin parámetro, la orden selecciona la combinación disponible siguiente, en el orden de la tabla, a la que dibuja la imagen izquierda y, después de la última, vuelve a la primera. Las combinaciones disponibles son las que ofrece la lista **Combinación** del panel con **Ambas imágenes**. La orden salta las combinaciones que no se pueden dibujar en las dos imágenes y las que dibujan las mismas bandas que la actual. También salta **Personalizada** si no has elegido antes sus bandas en el panel de la misma ventana fotogramétrica, o si esas bandas no se pueden dibujar en las dos imágenes. `COMBINACION_DE_BANDAS=`, sin nada detrás, equivale a ejecutar la orden sin parámetro.
 
 La orden aplica la combinación a las dos imágenes de la ventana fotogramétrica que la recibe, con independencia del valor de **Imágenes a las que aplicar el cambio**, y actualiza la sección **Bandas** del panel. No necesita que el panel esté abierto.
 
-La ventana fotogramétrica recuerda, hasta que se cierra, la última banda en grises y la última combinación personalizada que has elegido en el panel o con los parámetros `4` y `5`. La orden aplica la combinación recordada si se puede dibujar en las dos imágenes. En otro caso, elige las bandas así:
+La ventana fotogramétrica recuerda, hasta que se cierra, las últimas bandas que has elegido en las listas **Banda**, **Rojo**, **Verde** y **Azul** del panel para **Una banda en grises** y para **Personalizada**. Al aplicar una de esas dos combinaciones, con parámetro o sin él, la orden usa las bandas recordadas para esa combinación si se pueden dibujar en las dos imágenes. En otro caso, elige las bandas así:
 
-* Con `4`, la banda que la imagen izquierda dibuja en el canal rojo. Si esa banda no se puede dibujar en las dos imágenes, la primera banda de la imagen izquierda que se puede dibujar en las dos.
-* Con `5`, las bandas que la imagen izquierda dibuja en los canales rojo, verde y azul. Si esas bandas no se pueden dibujar en las dos imágenes, las del color natural de la imagen izquierda.
+* Con `4`, la banda que la imagen izquierda dibuja en el canal rojo. Si esa banda no se puede dibujar en las dos imágenes, o si es la que ya se dibuja en gris con otra combinación, la primera banda de la imagen izquierda que se puede dibujar en las dos y que cambia las bandas dibujadas en alguna de ellas.
+* Con `5`, las bandas que la imagen izquierda dibuja en los canales rojo, verde y azul. Si esas bandas no se pueden dibujar en las dos imágenes, o si la imagen izquierda se dibuja con **Una banda en grises**, las del color natural de la imagen izquierda.
 
 Si un canal dibuja la banda de transparencia, la orden usa en ese canal la primera banda que no es de transparencia. Para elegir otras bandas, usa el [panel](/digi3d-ai/referencia/paneles/propiedades-de-visualizacion.md#combinaciones).
 
