@@ -92,6 +92,15 @@ La fachada (**edificación**) es el plano que forma la mayor parte del muro. Lo 
 * Un mirador o una cornisa junto a un árbol se distingue de la copa por el color. En una nube sin color, o con los árboles sin hojas, puede salir como vegetación.
 * Siguen como edificación lo que asoma por encima de una fachada (un ático, la medianera del edificio de al lado), la pared lateral de un edificio que se ve desde fuera y las paredes de las que no se ha podido medir la fachada, por ejemplo en el borde de la nube.
 
+## Vegetación suelta
+
+Solo se clasifican como **Vegetación** los puntos que forman un árbol, un seto o una mata. Los que no, cambian de clase:
+
+* Los que están repartidos por un muro, o en alto y pegados a él, pasan a la clase de ese muro: edificación o elemento de fachada.
+* Los pegados a un vehículo pasan a **Vehículo**.
+* Las superficies lisas no son plantas, aunque sean verdes: una persiana pintada, la chapa de un coche o una bionda. Pasan a la clase del vehículo o del muro que tocan; si no tocan ninguno, quedan sin clasificar. Un seto recortado con menos de 5 cm de rugosidad, medido solo por una cara, también puede quedar sin clasificar.
+* Los demás puntos sueltos, en alto o junto al suelo, quedan sin clasificar.
+
 ## Antenas y barandillas de las azoteas
 
 Las antenas y las barandillas que asoman por encima de los edificios no forman una superficie. Se clasifican como **Elemento de fachada** (la 89 por defecto, que se puede cambiar en **Clases LiDAR…**), no como edificación:
