@@ -1,6 +1,6 @@
 # Getting started
 <!-- id: stereosat.getting-started -->
-<!-- origen: cbc67330cbc0c219902ac753b3f2f0377dc2ae62 -->
+<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
 
 This page walks you through the basics: opening a sample model, viewing it in stereo, navigating it, and
 reading the terrain height. A stereo pair, also called a model, consists of two images of the same
@@ -59,7 +59,7 @@ The height is correct when the mark appears to rest on the terrain in the stereo
 
 1. Click the “Project Z” button in the “Mouse” group.
 2. Move the image. StereoSat automatically places the cursor on the terrain using the height from a digital
-   surface model (DSM, a grid of heights) or, if none is loaded, the height it calculates through
+   surface model (DSM, a grid of heights) or, if no loaded DSM provides a height at that point, the height it calculates through
    image matching, which finds the same features in both images.
 3. Read the height in the text at the lower-left corner of the image.
 

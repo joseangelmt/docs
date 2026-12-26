@@ -20,7 +20,7 @@ se puede ejecutar ahora. Comprueba que la imagen o el par estereoscópico que ne
 StereoSat recuerda hasta 50 comandos ejecutados.
 
 Intro y los demás atajos no actúan mientras escribes en una caja de texto o hay un cuadro o un menú
-abierto.
+abierto. La excepción es el atajo del comando `help`, explicada en [Atajos de teclado](configuracion/atajos.md).
 
 ## Comandos
 
