@@ -4,7 +4,7 @@
 
 Ribbon-eko (goialdeko aukera-zintako) «Hasiera» fitxak irudiak ikusteko eta haietan mugitzeko
 botoiak biltzen ditu.
-Instalatutako [hedapenek](../extensiones/README.md) beren fitxak gehitzen dituzte jarraian.
+Instalatutako [luzapenek](../extensiones/README.md) beren fitxak gehitzen dituzte jarraian.
 
 <!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
 

@@ -2,7 +2,7 @@
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
 <!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
 
-«Kalkulatu ortoargazkia» hedapenak ortoargazki bat sortzen du: perspektibak eta erliebeak eragindako
+«Kalkulatu ortoargazkia» luzapenak ortoargazki bat sortzen du: perspektibak eta erliebeak eragindako
 desplazamendurik gabeko irudi bat, mapa baten gainean jar daitekeena. Bikoteko bi irudietako bat eta
 gainazalen eredu digital (GED) baten altuerak edo altuera konstante bat erabiltzen ditu. Koefiziente
 polinomiko arrazionalak (RPC) dituen bikote bat eta [lizentzia](README.md) bat behar ditu.

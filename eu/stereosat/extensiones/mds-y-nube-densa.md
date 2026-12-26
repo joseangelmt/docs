@@ -2,7 +2,7 @@
 <!-- id: stereosat.dense-matching.compute-dsm -->
 <!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
 
-«Kalkulatu GED» hedapenak bikoteko bi irudiek hartzen duten eremuaren altuerak kalkulatzen ditu. Bi
+«Kalkulatu GED» luzapenak bikoteko bi irudiek hartzen duten eremuaren altuerak kalkulatzen ditu. Bi
 irudietan xehetasun berak bilatzen ditu (korrelazio trinkoa), eta emaitza gainazalen eredu digital gisa
 (GED, lurzoruaren eta haren gainean dagoenaren altuera duen sareta bat), LAS puntu-hodei gisa (puntu-hodeiak
 trukatzeko formatua) edo bi modutan gordetzen du. Koefiziente polinomiko arrazionalak (RPC) dituen bikote

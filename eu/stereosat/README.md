@@ -14,7 +14,7 @@ puntu batekin lotzen duen eredu matematikoa), bikotearen geometria kalkulatzen d
 - 64 biteko Windows 10, 2004 bertsioa (19041 konpilazioa) edo berriagoa.
 - Direct3D 11 onartzen duen txartel grafikoa.
 - Interneteko konexioa, web-helbide batetik irudiak irekitzeko, geoidearen sareta deskargatzeko, mapak
-  irekitzeko, hedapenak instalatzeko eta lizentziak aktibatzeko.
+  irekitzeko, luzapenak instalatzeko eta lizentziak aktibatzeko.
 
 Interfazea alemanez, katalanez, gaztelaniaz, euskaraz, frantsesez, galegoz, ingelesez, italieraz eta portugesez dago.
 StereoSat-ek Windowsen hizkuntza erabiltzen du, eta, hizkuntza hori bederatzi horietako bat ez bada, ingelesa erabiltzen du.
@@ -23,12 +23,12 @@ StereoSat-ek Windowsen hizkuntza erabiltzen du, eta, hizkuntza hori bederatzi ho
 
 | Atala | Edukia | Orria |
 |---|---|---|
-| Ribbon (aukeren zinta) | «Hasiera» fitxa eta instalatutako hedapenen fitxak | [«Hasiera» fitxa](pestana-inicio/README.md) |
+| Ribbon (aukeren zinta) | «Hasiera» fitxa eta instalatutako luzapenen fitxak | [«Hasiera» fitxa](pestana-inicio/README.md) |
 | Titulu-barra | «Sortu laguntza-ticketa» botoia, galdera-ikurra duen «Erakutsi tutoriala» botoia eta engranajea duen «Ezarpenak» botoia | [Ezarpenak](configuracion/README.md) |
 | «Geruzak» panela | Kargatutako irudiak eta gainazal-eredu digitalak | [«Geruzak» panela](panel-capas.md) |
 | Irudiaren eremua, erdian | Irudia edo bikotea, eta kurtsorearen koordenatuak | [Lehen urratsak](primeros-pasos.md) |
 | «Atzeko planoko zereginak» panela | Bihurketen, deskargen eta kalkuluen aurrerapena | [Atzeko planoko zereginak](tareas-en-segundo-plano.md) |
-| «Denda» panela | Hedapenen instalazioa | [Denda](tienda.md) |
+| «Denda» panela | Luzapenen instalazioa | [Denda](tienda.md) |
 
 StereoSat-ek panelen kokapena gordetzen du leihoa ixtean, eta abiaraztean leheneratzen du.
 
@@ -62,7 +62,7 @@ botoia, galdera-ikurraren ezkerrean. Urratsak
 - [Atzeko planoko zereginak](tareas-en-segundo-plano.md)
 - [Denda](tienda.md)
 - [Ezarpenak](configuracion/README.md)
-- [Hedapenak](extensiones/README.md)
+- [Luzapenak](extensiones/README.md)
 
 ## StereoSat-en fitxategiak
 
@@ -70,7 +70,7 @@ botoia, galdera-ikurraren ezkerrean. Urratsak
 |---|---|
 | `%APPDATA%\StereoSat\StereoSat.WinUI.configuracion.json` | Ezarpenen aukerak |
 | `%APPDATA%\StereoSat\StereoSat.WinUI.layout.xml` | Panelen kokapena |
-| `%LOCALAPPDATA%\StereoSat\` | Geoidearen sareta, instalatutako hedapenak eta haien datuak, eta erabiltzeko baimena |
+| `%LOCALAPPDATA%\StereoSat\` | Geoidearen sareta, instalatutako luzapenak eta haien datuak, eta erabiltzeko baimena |
 | `%TEMP%\StereoSat.WinUI.log` | Errore-erregistroa; bidali arazo baten berri ematen baduzu |
 
 Microsoft Storetik instalatutako bertsioan, Windowsek `%APPDATA%` eta `%LOCALAPPDATA%` aplikazioaren
