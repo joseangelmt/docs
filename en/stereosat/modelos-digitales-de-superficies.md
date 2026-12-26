@@ -1,6 +1,6 @@
 # Digital surface models
 <!-- id: stereosat.dsm -->
-<!-- origen: d2038d36dc9ede5481819e862b936672a72499d2 -->
+<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
 
 A digital surface model (DSM) is a grid that stores the height of the terrain and the objects on it
 (buildings, trees). StereoSat uses loaded DSMs to place the cursor at the correct height, and
@@ -59,5 +59,5 @@ The “The DSM could not be loaded” dialog explains the reason:
 
 ## Create a DSM
 
-The [DSM and dense point cloud](extensiones/mds-y-nube-densa.md) extension calculates a DSM from a stereo pair and loads it into the
-“Layers” panel.
+The [DSM and dense point cloud](extensiones/mds-y-nube-densa.md) extension calculates a DSM from a stereo pair. If
+“Load DSM when calculation finishes” is enabled, StereoSat loads it into the “Layers” panel.

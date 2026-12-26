@@ -58,5 +58,5 @@ El cuadro «No se pudo cargar el MDS» indica el motivo:
 
 ## Crear un MDS
 
-La extensión [MDS y nube densa](extensiones/mds-y-nube-densa.md) calcula el MDS de un par y lo carga en el
-panel «Capas».
+La extensión [MDS y nube densa](extensiones/mds-y-nube-densa.md) calcula el MDS de un par. Si está
+activada la opción «Cargar el MDS al finalizar el cálculo», StereoSat lo carga en el panel «Capas».

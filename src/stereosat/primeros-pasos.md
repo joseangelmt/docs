@@ -58,8 +58,8 @@ correcta cuando la marca se ve apoyada sobre el terreno en relieve.
 
 1. Pulsa el botón «Proyectar Z» del grupo «Ratón».
 2. Mueve la imagen. StereoSat coloca el cursor automáticamente sobre el terreno con la altura de un modelo
-   digital de superficies (MDS, una rejilla de alturas) o, si no hay ninguno, con la altura que calcula por
-   correlación de las dos imágenes, es decir, buscando en ambas los mismos detalles.
+   digital de superficies (MDS, una rejilla de alturas) o, si ningún MDS cargado da altura en ese punto, con la
+   altura que calcula por correlación de las dos imágenes, es decir, buscando en ambas los mismos detalles.
 3. Lee la altura en el texto de la esquina inferior izquierda de la imagen.
 
 ## Cambiar el zoom

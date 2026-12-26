@@ -1,6 +1,6 @@
 # Command box
 <!-- id: stereosat.command-box -->
-<!-- origen: 2fbb3b4cde4fe634df622392805bfbea9104dfb0 -->
+<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
 
 The command box lets you run any StereoSat command by typing its name, including commands that have no
 button. Press Enter to open it; this is its default shortcut.
@@ -21,7 +21,7 @@ cannot run now. Check that the image or stereo pair it needs is open.”
 StereoSat remembers up to 50 commands you have run.
 
 Enter and other shortcuts do not work while you are typing in a text box or while a dialog or menu
-is open.
+is open. The exception is the shortcut for the `help` command, explained in [Keyboard shortcuts](configuracion/atajos.md).
 
 ## Commands
 
