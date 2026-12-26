@@ -1,6 +1,6 @@
 # License and copyright
 <!-- id: licencia-y-copyright -->
-<!-- origen: ab955b9f4c012822b62b4003c32bb5909ed85428 -->
+<!-- origen: c3f7b72441eef354ed13a8ec2fd863f1e0398b6c -->
 
 Vexcel, UltraCam, ActiveX, Internet Explorer, Microsoft, Visual Basic, Visual Basic .NET, Visual C# .NET, Visual C++ .NET, Visual Studio, Visual Studio, Windows, Windows 95, Windows 98, Windows 2000, Windows Millennium Edition, Windows .NET server family, Windows NT, Windows XP, Windows Vista and Windows 7 are registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.
 
@@ -50,7 +50,7 @@ The full license text and notices for each library are in `THIRD-PARTY-NOTICES.t
 | [Expat](https://github.com/libexpat/libexpat) | 2.7.4 | `MIT` (MIT license) | Thai Open Source Software Center Ltd, Clark Cooper and the Expat maintainers | Reading XML in Python. |
 | [GLEW](https://github.com/nigels-com/glew) | 2.3.1 | `BSD-3-Clause AND MIT` (3-clause BSD and MIT) | Milan Ikits, Marcelo E. Magallon, Lev Povalahev, Brian Paul and The Khronos Group | Initializing OpenGL extensions. |
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License or `MIT` (MIT license), at the licensee's choice | G-Truc Creation | Matrix calculations in the OpenGL engine. |
-| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 | `MIT` (MIT license) | Microsoft Corporation | C++ helper types in all modules. |
+| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 and 4.2.2 | `MIT` (MIT license) | Microsoft Corporation | C++ helper types in all modules. |
 | [IFC++](https://github.com/ifcquery/ifcplusplus) | 4.1.1 | `MIT` (MIT license) | Fabian Gerold | IFC export. |
 | [JsonCpp](https://github.com/open-source-parsers/jsoncpp) | 1.9.6 | `MIT` (MIT license) | Baptiste Lepilleur and The JsonCpp Authors | Dependency of the OpenXR loader. |
 | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.7 | `MIT` (MIT license) | Kuba Podgórski | Reading ZIP files within assimp. |

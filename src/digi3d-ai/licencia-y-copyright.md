@@ -49,7 +49,7 @@ El texto completo de la licencia y de los avisos de cada biblioteca está en el 
 | [Expat](https://github.com/libexpat/libexpat) | 2.7.4 | `MIT` (licencia MIT) | Thai Open Source Software Center Ltd, Clark Cooper y los mantenedores de Expat | Lectura de XML en Python. |
 | [GLEW](https://github.com/nigels-com/glew) | 2.3.1 | `BSD-3-Clause AND MIT` (BSD de 3 cláusulas y MIT) | Milan Ikits, Marcelo E. Magallon, Lev Povalahev, Brian Paul y The Khronos Group | Inicialización de las extensiones de OpenGL. |
 | [GLM](https://github.com/g-truc/glm) | 1.0.3 | Happy Bunny License o `MIT` (licencia MIT), a elección del licenciatario | G-Truc Creation | Cálculo matricial en el motor OpenGL. |
-| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 | `MIT` (licencia MIT) | Microsoft Corporation | Tipos auxiliares de C++ en todos los módulos. |
+| [Guidelines Support Library (GSL)](https://github.com/microsoft/GSL) | 4.2.1 y 4.2.2 | `MIT` (licencia MIT) | Microsoft Corporation | Tipos auxiliares de C++ en todos los módulos. |
 | [IFC++](https://github.com/ifcquery/ifcplusplus) | 4.1.1 | `MIT` (licencia MIT) | Fabian Gerold | Exportación a formato IFC. |
 | [JsonCpp](https://github.com/open-source-parsers/jsoncpp) | 1.9.6 | `MIT` (licencia MIT) | Baptiste Lepilleur y los autores de JsonCpp | Dependencia del cargador de OpenXR. |
 | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.7 | `MIT` (licencia MIT) | Kuba Podgórski | Lectura de archivos ZIP dentro de assimp. |
