@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: b29215f37f72399216b54dcbf592cb31a0c95beb -->
+<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
 
 StereoSat è un visualizzatore gratuito di coppie stereoscopiche di immagini satellitari per Windows. Una coppia
 stereoscopica è composta da due immagini dello stesso terreno riprese da posizioni diverse. StereoSat legge i
@@ -16,7 +16,7 @@ un punto del terreno) delle due immagini, calcola la geometria della coppia e mo
 - Connessione a Internet per aprire immagini da un indirizzo web, scaricare la griglia del geoide, aprire
   mappe, installare estensioni e attivare licenze.
 
-L'interfaccia è disponibile in tedesco, catalano, spagnolo, basco, francese, galiziano, inglese, italiano e portoghese.
+L'interfaccia è disponibile in tedesco, catalano, spagnolo, basco, finlandese, francese, galiziano, inglese, italiano, portoghese e svedese.
 StereoSat usa la lingua di Windows e, se non è una delle nove, usa l'inglese.
 
 ## Parti della finestra

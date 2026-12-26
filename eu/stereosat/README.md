@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: b29215f37f72399216b54dcbf592cb31a0c95beb -->
+<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
 
 StereoSat Windowsen satelite-irudien bikote estereoskopikoak ikusteko doako programa da. Bikote
 estereoskopiko bat lur-eremu berari kokaleku desberdinetatik ateratako bi irudik osatzen dute. StereoSat-ek
@@ -16,7 +16,7 @@ puntu batekin lotzen duen eredu matematikoa), bikotearen geometria kalkulatzen d
 - Interneteko konexioa, web-helbide batetik irudiak irekitzeko, geoidearen sareta deskargatzeko, mapak
   irekitzeko, luzapenak instalatzeko eta lizentziak aktibatzeko.
 
-Interfazea alemanez, katalanez, gaztelaniaz, euskaraz, frantsesez, galegoz, ingelesez, italieraz eta portugesez dago.
+Interfazea alemanez, katalanez, gaztelaniaz, euskaraz, finlandieraz, frantsesez, galegoz, ingelesez, italieraz, portugesez eta suedieraz dago.
 StereoSat-ek Windowsen hizkuntza erabiltzen du, eta, hizkuntza hori bederatzi horietako bat ez bada, ingelesa erabiltzen du.
 
 ## Leihoaren atalak
