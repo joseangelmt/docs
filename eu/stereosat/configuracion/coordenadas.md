@@ -1,12 +1,12 @@
 # Koordenatuak
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 «Koordenatuak» atalak StereoSat-ek kurtsorearen zer koordenatu erakusten dituen aukeratzen du, irudiaren
 gainean, behean ezkerrean. Kurtsorea erdiko markak adierazten duen lurzoruko puntua da. Koordenatuak bikote
 bat irekita dagoenean soilik erakusten dira.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Kurtsorearen UTM koordenatuak eta altuera elipsoidala irudiaren gainean](../../images/stereosat-coordenadas.jpg)
 
 ## Koordenatu horizontalak
 

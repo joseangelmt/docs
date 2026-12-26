@@ -1,13 +1,13 @@
 # «Irudia» taldea
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 «Hasiera» fitxako «Irudia» taldeak irudiak nola ikusten diren aldatzen du. Ez ditu fitxategiak aldatzen.
 Bi botoiak zabalgarriak dira: sakatzean, kontrol-panel bat agertzen da.
 
 ## Irudiaren doikuntzak
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![«Irudiaren doikuntzak» hedagarria, distirarekin, kontrastearekin eta gammarekin](../../images/stereosat-ajustes-de-imagen.png)
 
 | Kontrola | Eragina |
 |---|---|
@@ -25,7 +25,7 @@ Doikuntzak bi irudiei aplikatzen zaizkie eta ez dira gordetzen: StereoSat doikun
 Banda bat irudi multiespektral baten kanaletako bakoitza da. «Bandak» aukerak pantailan gorri, berde eta
 urdin gisa zein banda erakusten diren hautatzen du.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![«Bandak» hedagarria, «Kolore faltsu infragorria» hautatuta](../../images/stereosat-bandas.png)
 
 | Aukera | Zer erakusten duen | Eskakizuna |
 |---|---|---|

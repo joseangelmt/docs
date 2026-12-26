@@ -1,13 +1,13 @@
 # “Image” group
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 The “Image” group on the “Home” tab changes how the images look. It does not modify the files. Both
 buttons open a panel of controls when clicked.
 
 ## Image adjustments
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![“Image adjustments” drop-down panel with brightness, contrast, and gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Control | Effect |
 |---|---|
@@ -25,7 +25,7 @@ The adjustments apply to both images and are not saved: StereoSat starts with no
 A band is one of the channels in a multispectral image. “Bands” selects which bands appear as
 red, green, and blue on the screen.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![“Bands” drop-down panel with “Infrared false color” selected](../../images/stereosat-bandas.png)
 
 | Option | Displays | Requirement |
 |---|---|---|

@@ -13,7 +13,7 @@ izquierda.
 
 ## Ir a coordenadas
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Cuadro «Ir a coordenadas» con los tres sistemas de coordenadas y un archivo de puntos abierto](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Pulsa «Ir a coordenadas».
 2. Elige una opción en «Sistema de coordenadas».

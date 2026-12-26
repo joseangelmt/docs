@@ -1,6 +1,6 @@
 # Primeiros passos
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Esta página explica os passos básicos: abrir um modelo de exemplo, vê-lo em estéreo, navegar nele e
 ler a altura do terreno. Um par estereoscópico, também chamado modelo, é um conjunto de duas imagens do mesmo
@@ -22,7 +22,7 @@ O modelo mostra San Fernando (Argentina) com imagens WorldView-3, cedidas pela D
 conjunto de dados IARPA MVS3DM. Cada imagem tem 8 bandas, incluindo duas de infravermelho próximo. O StereoSat
 transfere apenas as partes das imagens que apresenta.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Caixa «Abrir a partir de um URL» com a ligação do modelo de exemplo e as duas imagens selecionadas](../images/stereosat-primeros-pasos-url.png)
 
 Para abrir as suas próprias imagens, consulte [Abrir imagens](abrir-imagenes.md).
 

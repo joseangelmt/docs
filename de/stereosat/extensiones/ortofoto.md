@@ -1,6 +1,6 @@
 # Orthofoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 Die Erweiterung „Orthofoto berechnen“ erzeugt ein Orthofoto: ein Bild ohne perspektiv- und reliefbedingte
 Versetzungen, das sich über eine Karte legen lässt. Sie verwendet eines der beiden Bilder des Paares und
@@ -9,7 +9,9 @@ rationalen Polynomkoeffizienten (RPC) und eine [Lizenz](README.md).
 
 ## Berechnen
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Oberer Teil des Dialogfelds „Orthofoto berechnen“ mit dem Quellbild und der Pixelgröße](../../images/stereosat-ortofoto.png)
+
+![Unterer Teil des Dialogfelds „Orthofoto berechnen“ mit dem Gebiet, der Interpolation und den Ausgabeoptionen](../../images/stereosat-ortofoto-opciones.png)
 
 1. Öffnen Sie ein Bildpaar und laden Sie, falls Sie ein DOM verwenden möchten, dieses in den
    [Bereich „Ebenen“](../panel-capas.md).

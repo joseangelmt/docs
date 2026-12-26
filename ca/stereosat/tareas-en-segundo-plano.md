@@ -1,6 +1,6 @@
 # Tasques en segon pla
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 El panell «Tasques en segon pla», sota la imatge, mostra els treballs llargs que StereoSat executa
 mentre continues fent servir el programa:
@@ -11,7 +11,7 @@ mentre continues fent servir el programa:
   geoide);
 - els càlculs de les extensions: MDS (model digital de superfícies), núvol de punts i ortofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Panell «Tasques en segon pla» amb una tasca finalitzada, una amb error i una altra en curs](../images/stereosat-tareas.png)
 
 Sense tasques, el panell mostra «No hi ha tasques en segon pla». El panell demana atenció quan comença una
 tasca.

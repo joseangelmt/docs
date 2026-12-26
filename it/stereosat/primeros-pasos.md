@@ -1,6 +1,6 @@
 # Primi passi
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Questa pagina descrive le operazioni di base: aprire un modello di esempio, visualizzarlo in stereo, spostarti al suo interno e
 leggere la quota del terreno. Una coppia stereoscopica, detta anche modello, è costituita da due immagini dello stesso
@@ -22,7 +22,7 @@ Il modello mostra San Fernando (Argentina) con immagini WorldView-3, per gentile
 set di dati IARPA MVS3DM. Ogni immagine ha 8 bande, di cui due nel vicino infrarosso. StereoSat
 scarica solo le parti delle immagini che visualizza.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Finestra di dialogo «Apri da URL» con il collegamento al modello di esempio e le due immagini selezionate](../images/stereosat-primeros-pasos-url.png)
 
 Per aprire le tue immagini, consulta [Aprire immagini](abrir-imagenes.md).
 

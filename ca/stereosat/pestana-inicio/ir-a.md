@@ -1,6 +1,6 @@
 # Grup «Vés a»
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 El grup «Vés a» de la pestanya «Inici» porta el cursor, el punt del terreny de la marca central, a una
 posició. Els dos botons necessiten un parell obert i no tenen cap drecera per defecte. L'escala i el gir de la
@@ -14,7 +14,7 @@ esquerra.
 
 ## Vés a coordenades
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Quadre «Vés a coordenades» amb els tres sistemes de coordenades i un fitxer de punts obert](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Prem «Vés a coordenades».
 2. Tria una opció a «Sistema de coordenades».

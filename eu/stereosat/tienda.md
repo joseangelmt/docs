@@ -1,12 +1,12 @@
 # Denda
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 «Denda» panelak StereoSat-i funtzioak gehitzen dizkioten [luzapenak](extensiones/README.md) instalatzen ditu
 stereosat.xyz-etik. Lehenespenez, panela ezkutatuta dago leihoaren eskuineko ertzean. Ireki «Denda» fitxarekin edo
 [komando-koadroko](cuadro-de-comandos.md) `store` komandoarekin. Interneteko konexioa behar du.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![«Denda» panela, luzapenen zerrendarekin eta haietako baten fitxarekin](../images/stereosat-tienda.png)
 
 ## Zerrenda eta fitxa
 

@@ -1,13 +1,13 @@
 # Grupo «Imagem»
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 O grupo «Imagem» do separador «Início» altera a apresentação das imagens. Não modifica os ficheiros. Os seus dois
 botões abrem painéis de controlos ao serem premidos.
 
 ## Ajustes de imagem
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Painel pendente «Ajustes de imagem» com o brilho, o contraste e a gama](../../images/stereosat-ajustes-de-imagen.png)
 
 | Controlo | Efeito |
 |---|---|
@@ -25,7 +25,7 @@ Os ajustes aplicam-se às duas imagens e não são guardados: o StereoSat inicia
 Uma banda é cada um dos canais de uma imagem multiespectral. «Bandas» permite escolher as bandas apresentadas como
 vermelho, verde e azul no ecrã.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Painel pendente «Bandas» com «Falsa cor infravermelha» selecionada](../../images/stereosat-bandas.png)
 
 | Opção | Mostra | Requisito |
 |---|---|---|

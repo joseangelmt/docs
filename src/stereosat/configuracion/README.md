@@ -11,7 +11,7 @@ guardan; no hay que pulsar ningún botón para confirmarlos.
 También puedes ejecutar el comando «Configuración…» (`settings`) desde el [cuadro de
 comandos](../cuadro-de-comandos.md). La ventana se abre en la primera sección.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Ventana de configuración con el menú de secciones y la sección «Estereoscopía»](../../images/stereosat-configuracion.png)
 
 ## Secciones
 

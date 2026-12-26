@@ -1,12 +1,12 @@
 # Tastenkombinationen
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 Im Abschnitt „Tastenkombinationen“ weisen Sie Befehlen Tasten zu. Eine Tastenkombination kann aus einer
 Kombination wie Ctrl+K oder aus zwei aufeinanderfolgenden Kombinationen wie Ctrl+K und danach Ctrl+L bestehen.
 Die Standardkombinationen finden Sie in der Tabelle des [Befehlsfelds](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Abschnitt „Tastenkombinationen“ mit den Feldern zum Zuweisen einer Tastenkombination und der Befehlstabelle](../../images/stereosat-atajos.png)
 
 Die Tabelle zeigt „Befehl“, „Befehlsname“, „Tastenkombination“, „Standard“ und „Hinweis“. Der Hinweis gibt an,
 ob die Standardkombination wegen eines Konflikts mit einer anderen Tastenkombination nicht verwendet wird.

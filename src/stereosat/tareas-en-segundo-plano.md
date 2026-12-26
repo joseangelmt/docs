@@ -10,7 +10,7 @@ mientras sigues usando el programa:
   geoide);
 - los cálculos de las extensiones: MDS (modelo digital de superficies), nube de puntos y ortofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Panel «Tareas en segundo plano» con una tarea finalizada, una con error y otra en curso](../images/stereosat-tareas.png)
 
 Sin tareas, el panel muestra «No hay tareas en segundo plano». El panel pide atención cuando empieza una
 tarea.

@@ -1,6 +1,6 @@
 # Ezarpenak
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 «Ezarpenak» leihoak StereoSat-en aukerak biltzen ditu. Aldaketak berehala aplikatzen dira eta gorde egiten
 dira; ez da botoirik sakatu behar berresteko.
@@ -12,7 +12,7 @@ dira; ez da botoirik sakatu behar berresteko.
 «Ezarpenak…» (`settings`) komandoa ere exekuta dezakezu [komando-koadrotik](../cuadro-de-comandos.md).
 Leihoa lehenengo atalean irekitzen da.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Ezarpenen leihoa, atalen menuarekin eta «Estereoskopia» atalarekin](../../images/stereosat-configuracion.png)
 
 ## Atalak
 

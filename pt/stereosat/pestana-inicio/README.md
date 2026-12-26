@@ -1,12 +1,12 @@
 # Separador «Início»
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 O separador «Início» do ribbon (o friso na parte superior) contém os botões
 para ver as imagens e navegar nelas.
 As [extensões](../extensiones/README.md) instaladas adicionam os seus próprios separadores a seguir.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Separador «Início» do ribbon](../../images/stereosat-ribbon.png)
 
 | Grupo | Botões | Página |
 |---|---|---|

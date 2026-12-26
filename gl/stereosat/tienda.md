@@ -1,12 +1,12 @@
 # Tenda
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 O panel «Tenda» instala [extensións](extensiones/README.md), que engaden funcións a StereoSat, desde
 stereosat.xyz. De forma predeterminada, o panel está oculto no bordo dereito da xanela. Ábreo coa súa lapela «Tenda» ou co
 comando `store` do [cadro de comandos](cuadro-de-comandos.md). Necesita conexión a Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Panel «Tenda» coa lista de extensións e a ficha dunha delas](../images/stereosat-tienda.png)
 
 ## A lista e a ficha
 

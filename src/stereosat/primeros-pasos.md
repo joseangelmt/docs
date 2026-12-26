@@ -21,7 +21,7 @@ El modelo muestra San Fernando (Argentina) con imágenes WorldView-3, por cortes
 conjunto de datos IARPA MVS3DM. Cada imagen tiene 8 bandas, entre ellas dos de infrarrojo cercano. StereoSat
 descarga solo las partes de las imágenes que muestra.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Cuadro «Abrir desde una URL» con el enlace del modelo de ejemplo y las dos imágenes elegidas](../images/stereosat-primeros-pasos-url.png)
 
 Para abrir imágenes propias, consulta [Abrir imágenes](abrir-imagenes.md).
 

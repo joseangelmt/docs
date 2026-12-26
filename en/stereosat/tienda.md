@@ -1,12 +1,12 @@
 # Store
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 The “Store” panel installs [extensions](extensiones/README.md) from
 stereosat.xyz that add features to StereoSat. By default, the panel is hidden at the right edge of the window. Open it using its “Store” tab or
 the `store` command in the [command box](cuadro-de-comandos.md). It requires an Internet connection.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![“Store” panel with the list of extensions and the details page for one of them](../images/stereosat-tienda.png)
 
 ## The list and the details page
 

@@ -1,12 +1,12 @@
 # Coordenades
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 La secció «Coordenades» permet triar quines coordenades del cursor mostra StereoSat sobre la imatge, a baix a
 l'esquerra. El cursor és el punt del terreny de la marca central. Les coordenades només es mostren amb un
 parell obert.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Coordenades UTM i alçada el·lipsoïdal del cursor sobre la imatge](../../images/stereosat-coordenadas.jpg)
 
 ## Coordenades horitzontals
 

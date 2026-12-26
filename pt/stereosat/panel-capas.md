@@ -1,12 +1,12 @@
 # Painel «Camadas»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: 6420e2be6fab4f2921c22d4e797d67830bf6b64c -->
+<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
 
 O painel «Camadas» contém as imagens carregadas e os [modelos digitais de
 superfície](modelos-digitales-de-superficies.md) (MDS, grelhas de alturas). Nele escolhe a imagem que cada olho
 vê.
 
-<!-- captura: panel «Capas» con dos imágenes marcadas «I» y «D», una tercera imagen sin marcar y un MDS debajo -->
+![Painel «Camadas» com as imagens esquerda e direita marcadas, uma terceira imagem desmarcada e um MDS](../images/stereosat-capas.png)
 
 ## Botões
 

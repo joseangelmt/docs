@@ -6,7 +6,7 @@ relaciona cada píxel con un punto del terreno) de las dos imágenes del par par
 conocidos. Usa puntos de apoyo (de coordenadas conocidas) y puntos de paso (el mismo detalle medido en las dos
 imágenes, sin coordenadas conocidas del terreno). Necesita un par de imágenes locales con RPC y una [licencia](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Panel «Ajuste en bloque de RPC» con los puntos medidos y la tabla de residuos](../../images/stereosat-ajuste-rpc.png)
 
 ## Preparar el archivo de puntos
 

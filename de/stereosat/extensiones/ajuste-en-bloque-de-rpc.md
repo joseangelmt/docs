@@ -1,6 +1,6 @@
 # RPC-Blockausgleichung
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 Die Erweiterung „RPC-Blockausgleichung“ korrigiert die rationalen Polynomkoeffizienten (RPC, das Modell,
 das jedes Pixel mit einem Geländepunkt verknüpft) beider Bilder des Paares, damit sie mit bekannten Punkten
@@ -8,7 +8,7 @@ das jedes Pixel mit einem Geländepunkt verknüpft) beider Bilder des Paares, da
 beiden Bildern gemessene Detail ohne bekannte Geländekoordinaten). Sie benötigt ein Paar lokaler Bilder mit RPC und eine
 [Lizenz](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Bereich „RPC-Blockausgleichung“ mit den gemessenen Punkten und der Residuentabelle](../../images/stereosat-ajuste-rpc.png)
 
 ## Die Punktdatei vorbereiten
 

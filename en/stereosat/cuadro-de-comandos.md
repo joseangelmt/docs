@@ -1,11 +1,11 @@
 # Command box
 <!-- id: stereosat.command-box -->
-<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
+<!-- origen: 81a5c114baea6cc2f7e51b6a88c3b1e6c5eb7193 -->
 
 The command box lets you run any StereoSat command by typing its name, including commands that have no
 button. Press Enter to open it; this is its default shortcut.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Command box with the suggestions shown when typing “zoom”](../images/stereosat-cuadro-de-comandos.png)
 
 ## Run a command
 

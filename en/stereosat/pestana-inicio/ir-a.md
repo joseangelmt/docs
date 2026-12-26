@@ -1,6 +1,6 @@
 # “Go to” group
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 The “Go to” group on the “Home” tab moves the cursor, the ground point at the central mark, to a
 position. Both buttons require an open pair and have no default keyboard shortcut. The view's scale and
@@ -13,7 +13,7 @@ the left image's rational polynomial coefficients (RPC, the image's mathematical
 
 ## Go to coordinates
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![“Go to coordinates” dialog with the three coordinate systems and an open points file](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Click “Go to coordinates”.
 2. Choose an option under “Coordinate system”.

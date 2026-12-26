@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: b29215f37f72399216b54dcbf592cb31a0c95beb -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat é un visor gratuíto de parellas estereoscópicas de imaxes de satélite para Windows. Unha parella
 estereoscópica son dúas imaxes do mesmo terreo tomadas desde posicións distintas. StereoSat le os
 coeficientes polinómicos racionais (RPC, o modelo matemático que relaciona cada píxel dunha imaxe cun
 punto do terreo) das dúas imaxes, calcula a xeometría da parella e mostra unha imaxe para cada ollo.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![Xanela de StereoSat cunha parella aberta en anáglifo, o panel «Capas» á esquerda e as coordenadas sobre a imaxe](../images/stereosat-ventana.jpg)
 
 ## Requisitos
 
@@ -16,7 +16,7 @@ punto do terreo) das dúas imaxes, calcula a xeometría da parella e mostra unha
 - Conexión a Internet para abrir imaxes desde un enderezo web, descargar a malla do xeoide, abrir
   mapas, instalar extensións e activar licenzas.
 
-A interface está en alemán, catalán, español, éuscaro, francés, galego, inglés, italiano e portugués.
+A interface está en alemán, catalán, español, éuscaro, finés, francés, galego, inglés, italiano, portugués e sueco.
 StereoSat usa o idioma de Windows e, se ese idioma non é un dos nove, usa o inglés.
 
 ## Partes da xanela

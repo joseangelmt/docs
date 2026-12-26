@@ -9,7 +9,7 @@ una [licencia](README.md). Las alturas son elipsoidales, como las de los RPC.
 
 ## Calcular
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Cuadro «Calcular MDS» con el lado de celda, los ficheros de salida y la estimación del número de puntos](../../images/stereosat-mds.png)
 
 1. Abre un par.
 2. Pulsa «Calcular MDS» en la pestaña «MDS», grupo «Correlación densa».

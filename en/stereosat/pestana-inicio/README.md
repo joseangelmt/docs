@@ -1,12 +1,12 @@
 # “Home” tab
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 The “Home” tab on the ribbon at the top contains the buttons
 for viewing and navigating images.
 Installed [extensions](../extensiones/README.md) add their own tabs after it.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![“Home” tab on the ribbon](../../images/stereosat-ribbon.png)
 
 | Group | Buttons | Page |
 |---|---|---|

@@ -1,12 +1,12 @@
 # Keyboard shortcuts
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 The "Keyboard shortcuts" section assigns keys to commands. A shortcut can be a key combination, such as
 Ctrl+K, or two combinations in sequence, such as Ctrl+K followed by Ctrl+L. The default shortcuts are listed in the
 [command box](../cuadro-de-comandos.md) table.
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+!["Keyboard shortcuts" section with the fields for assigning a key combination and the table of commands](../../images/stereosat-atajos.png)
 
 The table shows "Command", "Command name", "Shortcut", "Default", and "Note". The note indicates whether the
 default shortcut is not applied because it conflicts with another shortcut. "Search by command, command name or keys"

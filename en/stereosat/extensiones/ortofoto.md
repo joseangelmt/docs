@@ -1,6 +1,6 @@
 # Orthophoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 The "Compute orthophoto" extension generates an orthophoto: an image with perspective and relief
 displacements removed, so it can be overlaid on a map. It uses one of the two images in the pair and heights from a
@@ -9,7 +9,9 @@ coefficients (RPC) and a [license](README.md).
 
 ## Compute
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Upper part of the "Compute orthophoto" dialog, with the source image and pixel size](../../images/stereosat-ortofoto.png)
+
+![Lower part of the "Compute orthophoto" dialog, with the area, interpolation, and output options](../../images/stereosat-ortofoto-opciones.png)
 
 1. Open a pair and, if you want to use a DSM, load it in the ["Layers" panel](../panel-capas.md).
 2. Click "Compute orthophoto" on the "Orthophoto" tab, in the "Orthorectification" group.

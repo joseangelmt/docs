@@ -1,6 +1,6 @@
 # MDS i núvol dens
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 L'extensió «Calcula MDS» calcula les alçades de la zona que cobreixen les dues imatges del parell. Busca en
 totes dues els mateixos detalls (correlació densa) i desa el resultat com a model digital de superfícies (MDS,
@@ -10,7 +10,7 @@ una [llicència](README.md). Les alçades són el·lipsoïdals, com les dels RPC
 
 ## Calcular
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Quadre «Calcula MDS» amb el costat de la cel·la, els fitxers de sortida i l'estimació del nombre de punts](../../images/stereosat-mds.png)
 
 1. Obre un parell.
 2. Prem «Calcula MDS» a la pestanya «MDS», grup «Correlació densa».

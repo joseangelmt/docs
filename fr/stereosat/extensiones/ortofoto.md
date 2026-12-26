@@ -1,6 +1,6 @@
 # Orthophoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 L'extension « Calculer l'orthophoto » génère une orthophoto : une image sans les décalages dus à la perspective et
 au relief, qui peut se superposer à une carte. Elle utilise l'une des deux images de la paire et les hauteurs d'un
@@ -9,7 +9,9 @@ rationnels (RPC) et une [licence](README.md).
 
 ## Calculer
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Partie supérieure de la boîte de dialogue « Calculer l'orthophoto », avec l'image source et la taille du pixel](../../images/stereosat-ortofoto.png)
+
+![Partie inférieure de la boîte de dialogue « Calculer l'orthophoto », avec la zone, l'interpolation et les options de sortie](../../images/stereosat-ortofoto-opciones.png)
 
 1. Ouvrez une paire et, si vous souhaitez utiliser un MNS, chargez-le dans le [panneau « Couches »](../panel-capas.md).
 2. Cliquez sur « Calculer l'orthophoto » dans l'onglet « Orthophoto », groupe « Orthorectification ».

@@ -1,13 +1,13 @@
 # Boutique
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 Le panneau « Boutique » installe depuis stereosat.xyz des [extensions](extensiones/README.md) qui ajoutent
 des fonctions à StereoSat. Par défaut, le panneau est masqué sur le bord droit de la fenêtre. Ouvrez-le avec
 son onglet « Boutique » ou avec la commande `store` de la [boîte de commandes](cuadro-de-comandos.md). Il
 nécessite une connexion à Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Panneau « Boutique » avec la liste des extensions et la fiche de l'une d'elles](../images/stereosat-tienda.png)
 
 ## La liste et la fiche
 

@@ -1,11 +1,11 @@
 # «Geruzak» panela
 <!-- id: stereosat.panel.layers -->
-<!-- origen: 6420e2be6fab4f2921c22d4e797d67830bf6b64c -->
+<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
 
 «Geruzak» panelak kargatutako irudiak eta [gainazalen eredu digitalak](modelos-digitales-de-superficies.md)
 (GED, altueren saretak) biltzen ditu. Bertan aukeratzen duzu begi bakoitzak zer irudi ikusten duen.
 
-<!-- captura: panel «Capas» con dos imágenes marcadas «I» y «D», una tercera imagen sin marcar y un MDS debajo -->
+![«Geruzak» panela, ezkerreko eta eskuineko irudiak markatuta, hirugarren irudi bat markatu gabe eta GED bat](../images/stereosat-capas.png)
 
 ## Botoiak
 

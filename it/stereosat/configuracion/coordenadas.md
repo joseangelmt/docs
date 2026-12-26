@@ -1,12 +1,12 @@
 # Coordinate
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 La sezione «Coordinate» permette di scegliere quali coordinate del cursore StereoSat mostra sull'immagine, in basso a
 sinistra. Il cursore è il punto del terreno indicato dalla marca centrale. Le coordinate vengono mostrate solo con una
 coppia aperta.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Coordinate UTM e quota ellissoidica del cursore sull'immagine](../../images/stereosat-coordenadas.jpg)
 
 ## Coordinate orizzontali
 

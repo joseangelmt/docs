@@ -1,12 +1,12 @@
 # Loja
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 O painel «Loja» instala [extensões](extensiones/README.md), que acrescentam funções ao StereoSat, a partir de
 stereosat.xyz. Por predefinição, o painel está oculto na margem direita da janela. Abra-o através do separador «Loja» ou com
 o comando `store` da [caixa de comandos](cuadro-de-comandos.md). Precisa de ligação à Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Painel «Loja» com a lista de extensões e a ficha de uma delas](../images/stereosat-tienda.png)
 
 ## A lista e a ficha
 

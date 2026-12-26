@@ -1,6 +1,6 @@
 # Getting started
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 This page walks you through the basics: opening a sample model, viewing it in stereo, navigating it, and
 reading the terrain height. A stereo pair, also called a model, consists of two images of the same
@@ -22,7 +22,7 @@ The model shows San Fernando (Argentina) in WorldView-3 images, courtesy of Digi
 IARPA MVS3DM dataset. Each image has 8 bands, including two near infrared bands. StereoSat
 downloads only the parts of the images it displays.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![“Open from URL” dialog with the sample model link and the two selected images](../images/stereosat-primeros-pasos-url.png)
 
 To open your own images, see [Opening images](abrir-imagenes.md).
 

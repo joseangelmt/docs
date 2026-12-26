@@ -1,12 +1,12 @@
 # Atallos de teclado
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 A sección «Atallos de teclado» asigna teclas aos comandos. Un atallo pode ser unha combinación, como
 Ctrl+K, ou dúas combinacións seguidas, como Ctrl+K e despois Ctrl+L. Os atallos predeterminados están na táboa
 do [cadro de comandos](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Sección «Atallos de teclado» cos campos para asignar unha combinación e a táboa de comandos](../../images/stereosat-atajos.png)
 
 A táboa mostra «Comando», «Nome do comando», «Atallo», «Predeterminado» e «Nota». A nota indica se o atallo
 predeterminado non se aplica porque entra en conflito con outro atallo. «Buscar por comando, nome do comando ou teclas»

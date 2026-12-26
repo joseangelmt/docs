@@ -1,6 +1,6 @@
 # Ortofoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 L'estensione «Calcola ortofoto» genera un'ortofoto: un'immagine senza gli spostamenti dovuti alla prospettiva e
 al rilievo, sovrapponibile a una mappa. Usa una delle due immagini della coppia e le quote di un
@@ -9,7 +9,9 @@ razionali (RPC) e una [licenza](README.md).
 
 ## Calcolare
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Parte superiore della finestra di dialogo «Calcola ortofoto», con l'immagine di origine e la dimensione del pixel](../../images/stereosat-ortofoto.png)
+
+![Parte inferiore della finestra di dialogo «Calcola ortofoto», con la zona, l'interpolazione e le opzioni di output](../../images/stereosat-ortofoto-opciones.png)
 
 1. Apri una coppia e, se vuoi usare un DSM, caricalo nel [pannello «Livelli»](../panel-capas.md).
 2. Premi «Calcola ortofoto» nella scheda «Ortofoto», gruppo «Ortorettifica».

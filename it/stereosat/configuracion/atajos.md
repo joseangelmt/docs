@@ -1,12 +1,12 @@
 # Scorciatoie da tastiera
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 La sezione «Scorciatoie da tastiera» assegna tasti ai comandi. Una scorciatoia può essere una combinazione, come
 Ctrl+K, oppure due combinazioni in sequenza, come Ctrl+K e poi Ctrl+L. Le scorciatoie predefinite sono nella tabella
 della [casella dei comandi](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Sezione «Scorciatoie da tastiera» con i campi per assegnare una combinazione e la tabella dei comandi](../../images/stereosat-atajos.png)
 
 La tabella mostra «Comando», «Nome del comando», «Scorciatoia», «Predefinita» e «Nota». La nota indica se la scorciatoia
 predefinita non si applica perché entra in conflitto con un'altra scorciatoia. «Cerca per comando, nome del comando o tasti»

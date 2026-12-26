@@ -1,6 +1,6 @@
 # Atzeko planoko zereginak
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Irudiaren azpiko «Atzeko planoko zereginak» panelak StereoSat-ek programa erabiltzen jarraitzen duzun
 bitartean exekutatzen dituen lan luzeak erakusten ditu:
@@ -11,7 +11,7 @@ bitartean exekutatzen dituen lan luzeak erakusten ditu:
   aldea);
 - luzapenen kalkuluak: GED (gainazalen eredu digitala), puntu-hodeia eta ortoargazkia.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![«Atzeko planoko zereginak» panela, amaitutako zeregin batekin, errorea duen batekin eta abian dagoen beste batekin](../images/stereosat-tareas.png)
 
 Zereginik ez badago, panelak «Ez dago atzeko planoko zereginik» erakusten du. Panelak arreta eskatzen du
 zeregin bat hasten denean.

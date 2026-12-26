@@ -1,6 +1,6 @@
 # Ortoargazkia
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 «Kalkulatu ortoargazkia» luzapenak ortoargazki bat sortzen du: perspektibak eta erliebeak eragindako
 desplazamendurik gabeko irudi bat, mapa baten gainean jar daitekeena. Bikoteko bi irudietako bat eta
@@ -9,7 +9,9 @@ polinomiko arrazionalak (RPC) dituen bikote bat eta [lizentzia](README.md) bat b
 
 ## Kalkulatu
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![«Kalkulatu ortoargazkia» koadroaren goiko aldea, jatorrizko irudiarekin eta pixelaren tamainarekin](../../images/stereosat-ortofoto.png)
+
+![«Kalkulatu ortoargazkia» koadroaren beheko aldea, eremuarekin, interpolazioarekin eta irteerako aukerekin](../../images/stereosat-ortofoto-opciones.png)
 
 1. Ireki bikote bat eta, GED bat erabili nahi baduzu, kargatu [«Geruzak» panelean](../panel-capas.md).
 2. Sakatu «Kalkulatu ortoargazkia», «Ortoargazkia» fitxako «Ortozuzenketa» taldean.

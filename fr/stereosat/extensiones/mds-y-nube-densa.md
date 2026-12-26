@@ -1,6 +1,6 @@
 # MNS et nuage dense
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 L'extension « Calculer le MNS » calcule les hauteurs de la zone couverte par les deux images de la paire. Elle recherche dans les
 deux images les mêmes détails (corrélation dense) et enregistre le résultat sous forme de modèle numérique de surface (MNS,
@@ -10,7 +10,7 @@ une [licence](README.md). Les hauteurs sont ellipsoïdales, comme celles des RPC
 
 ## Calculer
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Boîte de dialogue « Calculer le MNS » avec le côté de cellule, les fichiers de sortie et l'estimation du nombre de points](../../images/stereosat-mds.png)
 
 1. Ouvrez une paire.
 2. Cliquez sur « Calculer le MNS » dans l'onglet « MNS », groupe « Corrélation dense ».

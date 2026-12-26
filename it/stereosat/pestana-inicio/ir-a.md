@@ -1,6 +1,6 @@
 # Gruppo «Vai a»
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 Il gruppo «Vai a» della scheda «Home» porta il cursore, il punto del terreno indicato dalla marca centrale, in una
 posizione. Entrambi i pulsanti richiedono una coppia aperta e non hanno una scorciatoia predefinita. La scala e la rotazione della
@@ -14,7 +14,7 @@ sinistra.
 
 ## Vai alle coordinate
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Finestra di dialogo «Vai alle coordinate» con i tre sistemi di coordinate e un file di punti aperto](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Premi «Vai alle coordinate».
 2. Scegli un'opzione in «Sistema di coordinate».

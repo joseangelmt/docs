@@ -1,6 +1,6 @@
 # DSM e nuvola densa
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 L'estensione «Calcola DSM» calcola le quote della zona coperta dalle due immagini della coppia. Cerca nelle
 due immagini gli stessi dettagli (correlazione densa) e salva il risultato come modello digitale delle superfici (DSM,
@@ -10,7 +10,7 @@ una [licenza](README.md). Le quote sono ellissoidiche, come quelle degli RPC.
 
 ## Calcolare
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Finestra di dialogo «Calcola DSM» con il lato della cella, i file di output e la stima del numero di punti](../../images/stereosat-mds.png)
 
 1. Apri una coppia.
 2. Premi «Calcola DSM» nella scheda «DSM», gruppo «Correlazione densa».

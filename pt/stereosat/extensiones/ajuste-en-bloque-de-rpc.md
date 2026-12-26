@@ -1,13 +1,13 @@
 # Ajuste em bloco de RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 A extensão «Ajuste em bloco de RPC» corrige os coeficientes polinomiais racionais (RPC, o modelo que
 relaciona cada píxel com um ponto do terreno) das duas imagens do par para que coincidam com pontos
 conhecidos. Usa pontos de apoio (com coordenadas conhecidas) e pontos de ligação (o mesmo detalhe medido nas duas
 imagens, sem coordenadas conhecidas do terreno). Precisa de um par de imagens locais com RPC e de uma [licença](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Painel «Ajuste em bloco de RPC» com os pontos medidos e a tabela de resíduos](../../images/stereosat-ajuste-rpc.png)
 
 ## Preparar o ficheiro de pontos
 

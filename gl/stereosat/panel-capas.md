@@ -1,12 +1,12 @@
 # Panel «Capas»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: 6420e2be6fab4f2921c22d4e797d67830bf6b64c -->
+<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
 
 O panel «Capas» contén as imaxes cargadas e os [modelos dixitais de
 superficies](modelos-digitales-de-superficies.md) (MDS, grellas de alturas). Nel escolles que imaxe ve
 cada ollo.
 
-<!-- captura: panel «Capas» con dos imágenes marcadas «I» y «D», una tercera imagen sin marcar y un MDS debajo -->
+![Panel «Capas» coas imaxes esquerda e dereita marcadas, unha terceira imaxe sen marcar e un MDS](../images/stereosat-capas.png)
 
 ## Botóns
 

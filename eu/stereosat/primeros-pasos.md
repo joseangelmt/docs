@@ -1,6 +1,6 @@
 # Lehen urratsak
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Orri honek oinarrizko urratsak azaltzen ditu: adibideko eredu bat ireki, estereoan ikusi, bertan mugitu eta
 lurraren altuera irakurri. Bikote estereoskopikoa, eredu ere deitua, lur-eremu berari posizio
@@ -22,7 +22,7 @@ Ereduak San Fernando (Argentina) erakusten du WorldView-3 irudiekin. Irudiak IAR
 dira, DigitalGlobe-ren adeitasunez eskainiak. Irudi bakoitzak 8 banda ditu, horietako bi infragorri hurbilekoak.
 StereoSat-ek erakusten dituen irudien zatiak baino ez ditu deskargatzen.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![«Ireki URL batetik» koadroa, adibideko ereduaren estekarekin eta hautatutako bi irudiekin](../images/stereosat-primeros-pasos-url.png)
 
 Zure irudiak irekitzeko, ikusi [Irudiak irekitzea](abrir-imagenes.md).
 

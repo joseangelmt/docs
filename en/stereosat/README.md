@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: b29215f37f72399216b54dcbf592cb31a0c95beb -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat is a free viewer for stereo pairs of satellite images for Windows. A stereo pair consists of
 two images of the same terrain taken from different positions. StereoSat reads the rational polynomial
 coefficients (RPCs, the mathematical model that relates each pixel in an image to a point on the ground)
 from both images, calculates the pair's geometry, and displays one image for each eye.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![StereoSat window with a pair open in anaglyph, the “Layers” panel on the left, and coordinates over the image](../images/stereosat-ventana.jpg)
 
 ## Requirements
 
@@ -16,7 +16,7 @@ from both images, calculates the pair's geometry, and displays one image for eac
 - Internet connection to open images from a web address, download the geoid grid, open maps, install
   extensions, and activate licenses.
 
-The interface is available in German, Catalan, Spanish, Basque, French, Galician, English, Italian, and Portuguese.
+The interface is available in German, Catalan, Spanish, Basque, Finnish, French, Galician, English, Italian, Portuguese, and Swedish.
 StereoSat uses the Windows language and defaults to English if that language is not one of these nine.
 
 ## Parts of the window

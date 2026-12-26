@@ -1,13 +1,13 @@
 # Store
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 Über den Bereich „Store“ installieren Sie [Erweiterungen](extensiones/README.md) von stereosat.xyz, die
 StereoSat um Funktionen ergänzen. Standardmäßig ist der Bereich am rechten Fensterrand ausgeblendet. Öffnen
 Sie ihn über seine Registerkarte „Store“ oder mit dem Befehl `store` im
 [Befehlsfeld](cuadro-de-comandos.md). Eine Internetverbindung ist erforderlich.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Bereich „Store“ mit der Liste der Erweiterungen und der Detailansicht einer Erweiterung](../images/stereosat-tienda.png)
 
 ## Liste und Detailansicht
 

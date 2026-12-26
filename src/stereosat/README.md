@@ -6,7 +6,7 @@ estereoscópico son dos imágenes del mismo terreno tomadas desde posiciones dis
 coeficientes polinómicos racionales (RPC, el modelo matemático que relaciona cada píxel de una imagen con
 un punto del terreno) de las dos imágenes, calcula la geometría del par y muestra una imagen para cada ojo.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![Ventana de StereoSat con un par abierto en anáglifo, el panel «Capas» a la izquierda y las coordenadas sobre la imagen](../images/stereosat-ventana.jpg)
 
 ## Requisitos
 
@@ -15,7 +15,7 @@ un punto del terreno) de las dos imágenes, calcula la geometría del par y mues
 - Conexión a Internet para abrir imágenes desde una dirección web, descargar la malla del geoide, abrir
   mapas, instalar extensiones y activar licencias.
 
-La interfaz está en alemán, catalán, español, euskera, francés, gallego, inglés, italiano y portugués.
+La interfaz está en alemán, catalán, español, euskera, finés, francés, gallego, inglés, italiano, portugués y sueco.
 StereoSat usa el idioma de Windows y, si ese idioma no es uno de los nueve, usa el inglés.
 
 ## Partes de la ventana
