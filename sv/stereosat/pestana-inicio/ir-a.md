@@ -1,6 +1,6 @@
 # Gruppen ”Gå till”
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 Gruppen ”Gå till” på fliken ”Start” flyttar markören, terrängpunkten vid det centrala mätmärket, till en
 position. Båda knapparna kräver ett öppet stereopar och saknar kortkommando som standard. Vyns skala och
@@ -13,7 +13,7 @@ höjd i den vänstra bildens rationella polynomkoefficienter (RPC, bildens matem
 
 ## Gå till koordinater
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Dialogrutan ”Gå till koordinater” med de tre koordinatsystemen och en öppen punktfil](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Tryck på ”Gå till koordinater”.
 2. Välj ett alternativ under ”Koordinatsystem”.

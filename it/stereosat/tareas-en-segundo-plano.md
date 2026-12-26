@@ -1,6 +1,6 @@
 # Attività in background
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Il pannello «Attività in background», sotto l'immagine, mostra le operazioni lunghe che StereoSat esegue
 mentre continui a usare il programma:
@@ -11,7 +11,7 @@ mentre continui a usare il programma:
   geoide);
 - i calcoli delle estensioni: DSM (modello digitale delle superfici), nuvola di punti e ortofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Pannello «Attività in background» con un'attività terminata, una con errore e un'altra in corso](../images/stereosat-tareas.png)
 
 Se non ci sono attività, il pannello mostra «Nessuna attività in background». Il pannello richiama l'attenzione quando inizia
 un'attività.

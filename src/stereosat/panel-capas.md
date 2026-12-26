@@ -5,7 +5,7 @@ El panel «Capas» contiene las imágenes cargadas y los [modelos digitales de
 superficies](modelos-digitales-de-superficies.md) (MDS, rejillas de alturas). En él eliges qué imagen ve
 cada ojo.
 
-<!-- captura: panel «Capas» con dos imágenes marcadas «I» y «D», una tercera imagen sin marcar y un MDS debajo -->
+![Panel «Capas» con las imágenes izquierda y derecha marcadas, una tercera imagen sin marcar y un MDS](../images/stereosat-capas.png)
 
 ## Botones
 

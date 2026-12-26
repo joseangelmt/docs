@@ -1,6 +1,6 @@
 # Asetukset
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 ”Asetukset”-ikkuna kokoaa yhteen StereoSatin asetukset. Muutokset tulevat voimaan heti ja tallentuvat;
 niitä ei tarvitse vahvistaa painikkeella.
@@ -12,7 +12,7 @@ niitä ei tarvitse vahvistaa painikkeella.
 Ikkunan voi avata myös suorittamalla komennon ”Asetukset…” (`settings`)
 [komentoruudusta](../cuadro-de-comandos.md). Ikkuna avautuu ensimmäiseen osioon.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Asetusikkuna, jossa on osioiden valikko ja osio ”Stereoskopia”](../../images/stereosat-configuracion.png)
 
 ## Osiot
 

@@ -5,7 +5,7 @@ El panel «Tienda» instala [extensiones](extensiones/README.md), que añaden fu
 stereosat.xyz. De forma predeterminada, el panel está oculto en el borde derecho de la ventana. Ábrelo con su pestaña «Tienda» o con
 el comando `store` del [cuadro de comandos](cuadro-de-comandos.md). Necesita conexión a Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Panel «Tienda» con la lista de extensiones y la ficha de una de ellas](../images/stereosat-tienda.png)
 
 ## La lista y la ficha
 

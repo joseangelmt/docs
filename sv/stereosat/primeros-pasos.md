@@ -1,6 +1,6 @@
 # Kom igång
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Den här sidan går igenom grunderna: öppna en exempelmodell, visa den i stereo, förflytta dig i den och
 läsa av terrängens höjd. Ett stereopar, även kallat en modell, består av två bilder av samma
@@ -22,7 +22,7 @@ Modellen visar San Fernando (Argentina) med WorldView-3-bilder från datamängde
 IARPA MVS3DM, med tillstånd av DigitalGlobe. Varje bild har 8 band, varav två i det nära infraröda området. StereoSat
 hämtar bara de delar av bilderna som visas.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Dialogrutan ”Öppna från URL” med länken till exempelmodellen och de två valda bilderna](../images/stereosat-primeros-pasos-url.png)
 
 Läs [Öppna bilder](abrir-imagenes.md) om du vill öppna egna bilder.
 

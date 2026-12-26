@@ -1,12 +1,12 @@
 # Raccourcis clavier
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 La section « Raccourcis clavier » attribue des touches aux commandes. Un raccourci peut être une combinaison, comme
 Ctrl+K, ou deux combinaisons successives, comme Ctrl+K puis Ctrl+L. Les raccourcis par défaut figurent dans le tableau
 de la [boîte de commandes](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Section « Raccourcis clavier » avec les champs permettant d'attribuer une combinaison et le tableau des commandes](../../images/stereosat-atajos.png)
 
 Le tableau affiche « Commande », « Nom de la commande », « Raccourci », « Par défaut » et « Remarque ». La remarque indique si le raccourci
 par défaut ne s'applique pas parce qu'il entre en conflit avec un autre raccourci. « Rechercher par commande, nom ou touches »

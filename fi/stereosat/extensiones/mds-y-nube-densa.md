@@ -1,6 +1,6 @@
 # DSM ja tiheä pistepilvi
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 ”Laske DSM”-laajennus laskee stereokuvaparin molempien kuvien kattaman alueen korkeudet. Se etsii kuvista
 samat yksityiskohdat tiheällä kuvasovituksella ja tallentaa tuloksen digitaalisena pintamallina (DSM,
@@ -10,7 +10,7 @@ kertoimet (RPC), sekä [lisenssin](README.md). Korkeudet ovat ellipsoidisia, kut
 
 ## Laskeminen
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Valintaikkuna ”Laske DSM”, jossa on hilasolun sivun pituus, tulostiedostot ja pisteiden määrän arvio](../../images/stereosat-mds.png)
 
 1. Avaa stereokuvapari.
 2. Napsauta ”Laske DSM” välilehden ”DSM” ryhmässä ”Tiheä kuvasovitus”.

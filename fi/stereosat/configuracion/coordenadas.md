@@ -1,12 +1,12 @@
 # Koordinaatit
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 ”Koordinaatit”-osiossa valitaan, mitkä kohdistimen koordinaatit StereoSat näyttää kuvan päällä vasemmassa
 alakulmassa. Kohdistin on keskimerkin osoittama maastopiste. Koordinaatit näkyvät vain, kun stereokuvapari on
 avoinna.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Kohdistimen UTM-koordinaatit ja ellipsoidinen korkeus kuvan päällä](../../images/stereosat-coordenadas.jpg)
 
 ## Vaakakoordinaatit
 

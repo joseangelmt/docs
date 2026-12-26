@@ -1,11 +1,11 @@
 # Komando-koadroa
 <!-- id: stereosat.command-box -->
-<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
+<!-- origen: 81a5c114baea6cc2f7e51b6a88c3b1e6c5eb7193 -->
 
 Komando-koadroan StereoSat-en edozein komando exekuta dezakezu haren izena idatzita, baita botoirik ez
 dutenak ere. Sartu teklarekin irekitzen da; hori da lehenetsitako laster-tekla.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Komando-koadroa, «zoom» idaztean agertzen diren iradokizunekin](../images/stereosat-cuadro-de-comandos.png)
 
 ## Komando bat exekutatzea
 

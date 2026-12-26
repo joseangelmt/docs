@@ -1,11 +1,11 @@
 # Casella dei comandi
 <!-- id: stereosat.command-box -->
-<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
+<!-- origen: 81a5c114baea6cc2f7e51b6a88c3b1e6c5eb7193 -->
 
 La casella dei comandi permette di eseguire qualsiasi comando di StereoSat digitandone il nome, anche se
 non ha un pulsante. Si apre con il tasto Invio, la scorciatoia predefinita.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Casella dei comandi con i suggerimenti che compaiono digitando «zoom»](../images/stereosat-cuadro-de-comandos.png)
 
 ## Eseguire un comando
 

@@ -1,12 +1,12 @@
 # Pestanya «Inici»
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 La pestanya «Inici» del ribbon (la cinta d'opcions de la part superior) conté els botons
 per veure les imatges i moure-t'hi.
 Les [extensions](../extensiones/README.md) instal·lades afegeixen les seves pròpies pestanyes a continuació.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Pestanya «Inici» del ribbon](../../images/stereosat-ribbon.png)
 
 | Grup | Botons | Pàgina |
 |---|---|---|

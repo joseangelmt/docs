@@ -1,13 +1,13 @@
 # Kauppa
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 ”Kauppa”-paneelista asennetaan stereosat.xyz-sivuston [laajennuksia](extensiones/README.md), jotka lisäävät
 StereoSatiin toimintoja. Oletusarvoisesti paneeli on piilotettu ikkunan oikeaan reunaan. Avaa se
 ”Kauppa”-välilehdestä tai [komentoruudun](cuadro-de-comandos.md) komennolla `store`. Toiminto edellyttää
 Internet-yhteyttä.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Paneeli ”Kauppa”, jossa on laajennusten luettelo ja yhden laajennuksen tuotesivu](../images/stereosat-tienda.png)
 
 ## Luettelo ja tuotesivu
 

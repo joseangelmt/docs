@@ -1,12 +1,12 @@
 # Botiga
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 El panell «Botiga» instal·la [extensions](extensiones/README.md), que afegeixen funcions a StereoSat, des de
 stereosat.xyz. Per defecte, el panell està ocult a la vora dreta de la finestra. Obre'l amb la seva pestanya «Botiga» o amb
 l'ordre `store` del [quadre d'ordres](cuadro-de-comandos.md). Necessita connexió a Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Panell «Botiga» amb la llista d'extensions i la fitxa d'una d'elles](../images/stereosat-tienda.png)
 
 ## La llista i la fitxa
 

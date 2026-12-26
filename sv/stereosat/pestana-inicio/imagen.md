@@ -1,13 +1,13 @@
 # Gruppen ”Bild”
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 Gruppen ”Bild” på fliken ”Start” ändrar hur bilderna visas. Filerna ändras inte. Gruppens två
 knappar öppnar varsin panel med kontroller när du trycker på dem.
 
 ## Bildjusteringar
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Den utfällda panelen ”Bildjusteringar” med ljusstyrka, kontrast och gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Kontroll | Effekt |
 |---|---|
@@ -25,7 +25,7 @@ Justeringarna gäller båda bilderna och sparas inte: StereoSat startar utan jus
 Ett band är en av kanalerna i en multispektral bild. ”Band” väljer vilka band som visas som
 rött, grönt och blått på skärmen.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Den utfällda panelen ”Band” med ”IR-färgbild” valt](../../images/stereosat-bandas.png)
 
 | Alternativ | Visar | Krav |
 |---|---|---|

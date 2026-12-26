@@ -1,6 +1,6 @@
 # RPC bloke-doikuntza
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 «RPC bloke-doikuntza» luzapenak bikoteko bi irudien koefiziente polinomiko arrazionalak (RPC, pixel bakoitza
 lurzoruko puntu batekin erlazionatzen duen eredua) zuzentzen ditu, puntu ezagunekin bat etor daitezen.
@@ -8,7 +8,7 @@ Kontrol-puntuak (koordenatu ezagunak dituztenak) eta lotura-puntuak (bi irudieta
 lurzoruko koordenatu ezagunik gabe) erabiltzen ditu. RPCak dituen irudi lokalen bikote bat eta [lizentzia](README.md) bat
 behar ditu.
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![«RPC bloke-doikuntza» panela, neurtutako puntuekin eta hondarren taularekin](../../images/stereosat-ajuste-rpc.png)
 
 ## Puntu-fitxategia prestatu
 

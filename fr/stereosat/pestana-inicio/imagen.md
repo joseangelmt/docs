@@ -1,13 +1,13 @@
 # Groupe « Image »
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 Le groupe « Image » de l'onglet « Accueil » modifie l'affichage des images. Il ne modifie pas les fichiers.
 Ses deux boutons sont déroulants : un clic ouvre un panneau de réglages.
 
 ## Réglages de l'image
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Panneau déroulant « Réglages de l'image » avec la luminosité, le contraste et le gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Réglage | Effet |
 |---|---|
@@ -25,7 +25,7 @@ Les réglages s'appliquent aux deux images et ne sont pas enregistrés : StereoS
 Une bande est un canal d'une image multispectrale. « Bandes » permet de choisir les bandes affichées en
 rouge, vert et bleu à l'écran.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Panneau déroulant « Bandes » avec l'option « Fausses couleurs infrarouge » sélectionnée](../../images/stereosat-bandas.png)
 
 | Option | Affiche | Condition requise |
 |---|---|---|

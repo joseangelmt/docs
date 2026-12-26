@@ -1,13 +1,13 @@
 # Compensation en bloc des RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 L'extension « Compensation en bloc des RPC » corrige les coefficients polynomiaux rationnels (RPC, le modèle qui
 relie chaque pixel à un point du terrain) des deux images de la paire pour les faire coïncider avec des points
 connus. Elle utilise des points d'appui (de coordonnées connues) et des points de liaison (le même détail mesuré dans les deux
 images, sans coordonnées terrain connues). Elle nécessite une paire d'images locales avec des RPC et une [licence](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Panneau « Compensation en bloc des RPC » avec les points mesurés et le tableau des résidus](../../images/stereosat-ajuste-rpc.png)
 
 ## Préparer le fichier de points
 

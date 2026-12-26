@@ -6,7 +6,7 @@ botones son desplegables: al pulsarlos aparece un panel de controles.
 
 ## Ajustes de imagen
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Desplegable «Ajustes de imagen» con el brillo, el contraste y la gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Control | Efecto |
 |---|---|
@@ -24,7 +24,7 @@ Los ajustes se aplican a las dos imágenes y no se guardan: StereoSat arranca si
 Una banda es cada uno de los canales de una imagen multiespectral. «Bandas» elige qué bandas se ven como
 rojo, verde y azul en la pantalla.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Desplegable «Bandas» con «Falso color infrarrojo» elegido](../../images/stereosat-bandas.png)
 
 | Opción | Muestra | Requisito |
 |---|---|---|

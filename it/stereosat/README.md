@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat è un visualizzatore gratuito di coppie stereoscopiche di immagini satellitari per Windows. Una coppia
 stereoscopica è composta da due immagini dello stesso terreno riprese da posizioni diverse. StereoSat legge i
 coefficienti polinomiali razionali (RPC, il modello matematico che mette in relazione ogni pixel di un'immagine con
 un punto del terreno) delle due immagini, calcola la geometria della coppia e mostra un'immagine per ciascun occhio.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![Finestra di StereoSat con una coppia aperta in anaglifo, il pannello «Livelli» a sinistra e le coordinate sull'immagine](../images/stereosat-ventana.jpg)
 
 ## Requisiti
 

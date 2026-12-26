@@ -1,12 +1,12 @@
 # Coordenadas
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 A sección «Coordenadas» escolle que coordenadas do cursor mostra StereoSat sobre a imaxe, abaixo á
 esquerda. O cursor é o punto do terreo da marca central. As coordenadas móstranse só cunha
 parella aberta.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Coordenadas UTM e altura elipsoidal do cursor sobre a imaxe](../../images/stereosat-coordenadas.jpg)
 
 ## Coordenadas horizontais
 

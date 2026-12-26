@@ -1,6 +1,6 @@
 # Impostazioni
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 La finestra «Impostazioni» raccoglie le opzioni di StereoSat. Le modifiche vengono applicate subito e
 salvate; non occorre premere alcun pulsante per confermarle.
@@ -12,7 +12,7 @@ salvate; non occorre premere alcun pulsante per confermarle.
 Puoi anche eseguire il comando «Impostazioni…» (`settings`) dalla [casella dei
 comandi](../cuadro-de-comandos.md). La finestra si apre sulla prima sezione.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Finestra delle impostazioni con il menu delle sezioni e la sezione «Stereoscopia»](../../images/stereosat-configuracion.png)
 
 ## Sezioni
 

@@ -1,6 +1,6 @@
 # Configuración
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 A xanela «Configuración» reúne as opcións de StereoSat. Os cambios aplícanse no momento e
 gárdanse; non hai que premer ningún botón para confirmalos.
@@ -12,7 +12,7 @@ gárdanse; non hai que premer ningún botón para confirmalos.
 Tamén podes executar o comando «Configuración…» (`settings`) desde o [cadro de
 comandos](../cuadro-de-comandos.md). A xanela ábrese na primeira sección.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Xanela de configuración co menú de seccións e a sección «Estereoscopía»](../../images/stereosat-configuracion.png)
 
 ## Seccións
 

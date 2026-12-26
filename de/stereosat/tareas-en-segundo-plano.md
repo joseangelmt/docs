@@ -1,6 +1,6 @@
 # Hintergrundaufgaben
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Der Bereich „Hintergrundaufgaben“ unterhalb des Bildes zeigt länger dauernde Arbeiten an, die StereoSat
 ausführt, während Sie das Programm weiter benutzen:
@@ -11,7 +11,7 @@ ausführt, während Sie das Programm weiter benutzen:
   Geoid);
 - die Berechnungen der Erweiterungen: DOM (digitales Oberflächenmodell), Punktwolke und Orthofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Bereich „Hintergrundaufgaben“ mit einer abgeschlossenen, einer fehlgeschlagenen und einer laufenden Aufgabe](../images/stereosat-tareas.png)
 
 Wenn keine Aufgaben vorliegen, zeigt der Bereich „Keine Hintergrundaufgaben“ an. Der Bereich macht auf sich
 aufmerksam, wenn eine Aufgabe beginnt.

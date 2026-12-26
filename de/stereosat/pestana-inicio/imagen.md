@@ -1,13 +1,13 @@
 # Gruppe „Bild“
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 Die Gruppe „Bild“ auf der Registerkarte „Start“ ändert die Darstellung der Bilder. Die Dateien werden dabei
 nicht verändert. Beide Schaltflächen öffnen beim Anklicken einen Bereich mit Bedienelementen.
 
 ## Bildanpassungen
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Aufgeklappter Bereich „Bildanpassungen“ mit Helligkeit, Kontrast und Gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Bedienelement | Wirkung |
 |---|---|
@@ -25,7 +25,7 @@ Die Anpassungen gelten für beide Bilder und werden nicht gespeichert: StereoSat
 Ein Band ist einer der Kanäle eines multispektralen Bildes. Unter „Bänder“ wählen Sie, welche Bänder auf dem
 Bildschirm als Rot, Grün und Blau dargestellt werden.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Aufgeklappter Bereich „Bänder“ mit ausgewählter Option „Falschfarben-Infrarot“](../../images/stereosat-bandas.png)
 
 | Option | Darstellung | Voraussetzung |
 |---|---|---|

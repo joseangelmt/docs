@@ -1,12 +1,12 @@
 # Dreceres de teclat
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 La secció «Dreceres de teclat» assigna tecles a les ordres. Una drecera pot ser una combinació, com ara
 Ctrl+K, o dues combinacions seguides, com ara Ctrl+K i després Ctrl+L. Les dreceres per defecte són a la taula
 del [quadre d'ordres](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Secció «Dreceres de teclat» amb els camps per assignar una combinació i la taula d'ordres](../../images/stereosat-atajos.png)
 
 La taula mostra «Ordre», «Nom de l'ordre», «Drecera», «Per defecte» i «Nota». La nota indica si la drecera
 per defecte no s'aplica perquè entra en conflicte amb una altra drecera. «Cerca per ordre, nom de l'ordre o tecles»

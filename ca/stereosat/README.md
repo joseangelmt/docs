@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat és un visor gratuït de parells estereoscòpics d'imatges de satèl·lit per a Windows. Un parell
 estereoscòpic són dues imatges del mateix terreny preses des de posicions diferents. StereoSat llegeix els
 coeficients polinòmics racionals (RPC, el model matemàtic que relaciona cada píxel d'una imatge amb
 un punt del terreny) de les dues imatges, calcula la geometria del parell i mostra una imatge per a cada ull.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![Finestra de StereoSat amb un parell obert en anàglif, el tauler «Capes» a l'esquerra i les coordenades sobre la imatge](../images/stereosat-ventana.jpg)
 
 ## Requisits
 

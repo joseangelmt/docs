@@ -1,6 +1,6 @@
 # Blockutjämning av RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 Tillägget ”Blockutjämning av RPC” korrigerar de rationella polynomkoefficienterna (RPC, modellen som
 kopplar varje pixel till en terrängpunkt) för stereoparets två bilder så att de stämmer överens med
@@ -8,7 +8,7 @@ kända punkter. Det använder stödpunkter (med kända koordinater) och konnekti
 uppmätt i båda bilderna, utan kända terrängkoordinater). Det kräver ett stereopar med lokala bilder
 med RPC och en [licens](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Panelen ”Blockutjämning av RPC” med de uppmätta punkterna och tabellen över residualer](../../images/stereosat-ajuste-rpc.png)
 
 ## Förbereda punktfilen
 

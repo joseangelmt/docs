@@ -5,7 +5,7 @@ La sección «Coordenadas» elige qué coordenadas del cursor muestra StereoSat 
 izquierda. El cursor es el punto del terreno de la marca central. Las coordenadas se muestran solo con un
 par abierto.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Coordenadas UTM y altura elipsoidal del cursor sobre la imagen](../../images/stereosat-coordenadas.jpg)
 
 ## Coordenadas horizontales
 

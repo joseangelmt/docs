@@ -1,13 +1,13 @@
 # RPC-blokkitasoitus
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 ”RPC-blokkitasoitus”-laajennus korjaa stereokuvaparin molempien kuvien rationaalisten polynomien kertoimia
 (RPC, malli, joka yhdistää kunkin pikselin maastopisteeseen), jotta kuvat vastaavat tunnettuja pisteitä.
 Se käyttää tukipisteitä (joiden koordinaatit tunnetaan) ja liitospisteitä (sama yksityiskohta mitattuna
 molemmista kuvista ilman tunnettuja maastokoordinaatteja). Se tarvitsee paikallisen stereokuvaparin, jossa on RPC-tiedot, sekä [lisenssin](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+![Paneeli ”RPC-blokkitasoitus”, jossa on mitatut pisteet ja jäännösvirhetaulukko](../../images/stereosat-ajuste-rpc.png)
 
 ## Pistetiedoston valmisteleminen
 

@@ -1,6 +1,6 @@
 # Primers passos
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Aquesta pàgina explica el recorregut bàsic: obrir un model d'exemple, veure'l en estèreo, moure-t'hi i
 llegir l'alçada del terreny. Un parell estereoscòpic, també anomenat model, són dues imatges del mateix
@@ -22,7 +22,7 @@ El model mostra San Fernando (Argentina) amb imatges WorldView-3, per cortesia d
 conjunt de dades IARPA MVS3DM. Cada imatge té 8 bandes, entre les quals dues d'infraroig proper. StereoSat
 baixa només les parts de les imatges que mostra.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Quadre «Obre des d'un URL» amb l'enllaç del model d'exemple i les dues imatges triades](../images/stereosat-primeros-pasos-url.png)
 
 Per obrir imatges pròpies, consulta [Obrir imatges](abrir-imagenes.md).
 

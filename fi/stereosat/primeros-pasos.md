@@ -1,6 +1,6 @@
 # Aloittaminen
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Tällä sivulla käydään läpi perusasiat: esimerkkimallin avaaminen, katselu stereona, mallissa liikkuminen ja
 maaston korkeuden lukeminen. Stereokuvapari eli malli koostuu kahdesta samasta
@@ -22,7 +22,7 @@ Malli esittää San Fernandoa (Argentiina) WorldView-3-kuvilla, jotka DigitalGlo
 IARPA MVS3DM -aineistosta. Kummassakin kuvassa on 8 kanavaa, joista kaksi on lähi-infrapunakanavia. StereoSat
 lataa kuvista vain näytettävät osat.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Valintaikkuna ”Avaa URL-osoitteesta”, jossa on esimerkkimallin linkki ja kaksi valittua kuvaa](../images/stereosat-primeros-pasos-url.png)
 
 Omien kuvien avaamisesta kerrotaan sivulla [Kuvien avaaminen](abrir-imagenes.md).
 

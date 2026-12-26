@@ -1,13 +1,13 @@
 # Grupo «Imaxe»
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 O grupo «Imaxe» da lapela «Inicio» cambia como se ven as imaxes. Non modifica os ficheiros. Os seus dous
 botóns son despregables: ao premelos aparece un panel de controis.
 
 ## Axustes de imaxe
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Despregable «Axustes de imaxe» co brillo, o contraste e a gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Control | Efecto |
 |---|---|
@@ -25,7 +25,7 @@ Os axustes aplícanse ás dúas imaxes e non se gardan: StereoSat arranca sen ax
 Unha banda é cada unha das canles dunha imaxe multiespectral. «Bandas» escolle que bandas se ven como
 vermello, verde e azul na pantalla.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Despregable «Bandas» con «Falsa cor infravermella» escollida](../../images/stereosat-bandas.png)
 
 | Opción | Mostra | Requisito |
 |---|---|---|

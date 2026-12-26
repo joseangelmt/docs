@@ -1,12 +1,12 @@
 # Butik
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 Panelen ”Butik” installerar [tillägg](extensiones/README.md) från stereosat.xyz som ger StereoSat fler
 funktioner. Som standard är panelen dold vid fönstrets högra kant. Öppna den med fliken ”Butik” eller med
 kommandot `store` i [kommandorutan](cuadro-de-comandos.md). En internetanslutning krävs.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Panelen ”Butik” med listan över tillägg och informationen om ett av dem](../images/stereosat-tienda.png)
 
 ## Listan och informationen
 

@@ -1,13 +1,13 @@
 # RPC block adjustment
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
+<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
 
 The "RPC block adjustment" extension corrects the rational polynomial coefficients (RPC, the model that
 relates each pixel to a ground point) of both images in the pair to align them with known
 points. It uses control points (with known coordinates) and tie points (the same detail measured in both
 images, without known ground coordinates). It requires a pair of local images with RPC and a [license](README.md).
 
-<!-- captura: panel «Ajuste en bloque de RPC» con puntos medidos, la tabla de residuos y el resultado -->
+!["RPC block adjustment" panel with the measured points and the residuals table](../../images/stereosat-ajuste-rpc.png)
 
 ## Prepare the points file
 

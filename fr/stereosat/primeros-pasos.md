@@ -1,6 +1,6 @@
 # Premiers pas
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Cette page présente les opérations de base : ouvrir un modèle d'exemple, le voir en stéréo, vous y déplacer et
 lire la hauteur du terrain. Une paire stéréoscopique, également appelée modèle, se compose de deux images du même
@@ -22,7 +22,7 @@ Le modèle montre San Fernando (Argentine) avec des images WorldView-3, fournies
 jeu de données IARPA MVS3DM. Chaque image comporte 8 bandes, dont deux dans le proche infrarouge. StereoSat
 télécharge uniquement les parties des images qu'il affiche.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Boîte de dialogue « Ouvrir depuis une URL » avec le lien du modèle d'exemple et les deux images sélectionnées](../images/stereosat-primeros-pasos-url.png)
 
 Pour ouvrir vos propres images, consultez [Ouvrir des images](abrir-imagenes.md).
 

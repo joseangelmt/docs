@@ -1,6 +1,6 @@
 # Taustatehtävät
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Kuvan alapuolella oleva ”Taustatehtävät”-paneeli näyttää pitkäkestoiset työt, joita StereoSat suorittaa
 samalla, kun ohjelman käyttöä jatketaan:
@@ -10,7 +10,7 @@ samalla, kun ohjelman käyttöä jatketaan:
 - EGM2008-geoidihilan lataaminen (ellipsoidisten korkeuksien ja geoidista mitattujen korkeuksien erotus);
 - laajennusten laskennat: DSM (digitaalinen pintamalli), pistepilvi ja ortokuva.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Paneeli ”Taustatehtävät”, jossa on yksi valmistunut, yksi epäonnistunut ja yksi käynnissä oleva tehtävä](../images/stereosat-tareas.png)
 
 Kun tehtäviä ei ole, paneelissa näkyy ”Ei taustatehtäviä”. Paneeli kiinnittää huomion tehtävän alkaessa.
 

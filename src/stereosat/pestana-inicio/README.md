@@ -5,7 +5,7 @@ La pestaña «Inicio» del ribbon (la cinta de opciones de la parte superior) co
 para ver las imágenes y moverte por ellas.
 Las [extensiones](../extensiones/README.md) instaladas añaden sus propias pestañas a continuación.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Pestaña «Inicio» del ribbon](../../images/stereosat-ribbon.png)
 
 | Grupo | Botones | Página |
 |---|---|---|

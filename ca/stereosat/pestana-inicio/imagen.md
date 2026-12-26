@@ -1,13 +1,13 @@
 # Grup «Imatge»
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 El grup «Imatge» de la pestanya «Inici» canvia com es veuen les imatges. No modifica els fitxers. Els seus dos
 botons són desplegables: en prémer-los apareix un panell de controls.
 
 ## Ajustos d'imatge
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Desplegable «Ajustos d'imatge» amb la lluminositat, el contrast i la gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Control | Efecte |
 |---|---|
@@ -25,7 +25,7 @@ Els ajustos s'apliquen a les dues imatges i no es desen: StereoSat s'inicia sens
 Una banda és cadascun dels canals d'una imatge multiespectral. «Bandes» permet triar quines bandes es veuen com a
 vermell, verd i blau a la pantalla.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Desplegable «Bandes» amb «Fals color infraroig» triat](../../images/stereosat-bandas.png)
 
 | Opció | Mostra | Requisit |
 |---|---|---|

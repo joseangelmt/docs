@@ -1,6 +1,6 @@
 # Paramètres
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 La fenêtre « Paramètres » regroupe les options de StereoSat. Les modifications s'appliquent immédiatement
 et sont enregistrées ; aucun bouton de confirmation n'est nécessaire.
@@ -12,7 +12,7 @@ et sont enregistrées ; aucun bouton de confirmation n'est nécessaire.
 Vous pouvez aussi exécuter la commande « Paramètres… » (`settings`) depuis la [boîte de
 commandes](../cuadro-de-comandos.md). La fenêtre s'ouvre sur la première section.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Fenêtre des paramètres avec le menu des sections et la section « Stéréoscopie »](../../images/stereosat-configuracion.png)
 
 ## Sections
 

@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat är ett gratisprogram för Windows som visar stereopar av satellitbilder. Ett stereopar består av två
 bilder av samma terräng tagna från olika positioner. StereoSat läser de rationella polynomkoefficienterna
 (RPC, den matematiska modell som kopplar varje pixel i en bild till en punkt i terrängen) från de två
 bilderna, beräknar parets geometri och visar en bild för varje öga.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![StereoSat-fönstret med ett stereopar öppet som anaglyf, panelen ”Lager” till vänster och koordinaterna ovanpå bilden](../images/stereosat-ventana.jpg)
 
 ## Systemkrav
 

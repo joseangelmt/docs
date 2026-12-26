@@ -1,6 +1,6 @@
 # Ortofoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 Tillägget ”Beräkna ortofoto” skapar ett ortofoto: en bild utan förskjutningarna från perspektiv och
 terrängens höjdskillnader, som kan läggas ovanpå en karta. Det använder en av stereoparets två bilder
@@ -9,7 +9,9 @@ rationella polynomkoefficienter (RPC) och en [licens](README.md).
 
 ## Beräkna
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Övre delen av dialogrutan ”Beräkna ortofoto” med källbilden och pixelstorleken](../../images/stereosat-ortofoto.png)
+
+![Nedre delen av dialogrutan ”Beräkna ortofoto” med området, interpoleringen och utdataalternativen](../../images/stereosat-ortofoto-opciones.png)
 
 1. Öppna ett stereopar och läs in en digital ytmodell i [panelen ”Lager”](../panel-capas.md) om du vill använda en sådan.
 2. Klicka på ”Beräkna ortofoto” på fliken ”Ortofoto”, i gruppen ”Ortorektifiering”.

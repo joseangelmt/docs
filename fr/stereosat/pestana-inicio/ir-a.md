@@ -1,6 +1,6 @@
 # Groupe « Aller à »
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 Le groupe « Aller à » de l'onglet « Accueil » déplace le curseur, le point du terrain indiqué par le repère
 central, vers une position. Les deux boutons nécessitent une paire ouverte et n'ont pas de raccourci par
@@ -14,7 +14,7 @@ gauche.
 
 ## Aller aux coordonnées
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Boîte de dialogue « Aller aux coordonnées » avec les trois systèmes de coordonnées et un fichier de points ouvert](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Cliquez sur « Aller aux coordonnées ».
 2. Choisissez une option dans « Système de coordonnées ».

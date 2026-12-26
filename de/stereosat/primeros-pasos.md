@@ -1,6 +1,6 @@
 # Erste Schritte
 <!-- id: stereosat.getting-started -->
-<!-- origen: c6d18ab60d621716367c0e079b930a9826863f9b -->
+<!-- origen: 338b06fca94cdca45bfa88856b69be8661d3b573 -->
 
 Diese Seite erklärt die grundlegenden Schritte: ein Beispielmodell öffnen, es stereoskopisch betrachten,
 sich darin bewegen und die Geländehöhe ablesen. Ein Stereopaar, auch Modell genannt, besteht aus zwei Bildern
@@ -22,7 +22,7 @@ Das Modell zeigt San Fernando (Argentinien) mit WorldView-3-Bildern aus dem Date
 freundlicherweise bereitgestellt von DigitalGlobe. Jedes Bild hat 8 Bänder, darunter zwei im nahen Infrarot.
 StereoSat lädt nur die Bildteile herunter, die es anzeigt.
 
-<!-- captura: cuadro «Abrir desde una URL» con el enlace del ejemplo, las dos listas con las imágenes A y B y el crédito -->
+![Dialogfeld „Von URL öffnen“ mit dem Link zum Beispielmodell und den beiden ausgewählten Bildern](../images/stereosat-primeros-pasos-url.png)
 
 Wie Sie eigene Bilder öffnen, erfahren Sie unter [Bilder öffnen](abrir-imagenes.md).
 

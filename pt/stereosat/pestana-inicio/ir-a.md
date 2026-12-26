@@ -1,6 +1,6 @@
 # Grupo «Ir para»
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 O grupo «Ir para» do separador «Início» leva o cursor, o ponto do terreno da marca central, para uma
 posição. Os dois botões precisam de um par aberto e não têm atalhos predefinidos. A escala e a rotação da
@@ -14,7 +14,7 @@ esquerda.
 
 ## Ir para coordenadas
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Caixa «Ir para coordenadas» com os três sistemas de coordenadas e um ficheiro de pontos aberto](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Prima «Ir para coordenadas».
 2. Escolha uma opção em «Sistema de coordenadas».

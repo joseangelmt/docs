@@ -6,7 +6,7 @@ estereoscópico son dos imágenes del mismo terreno tomadas desde posiciones dis
 coeficientes polinómicos racionales (RPC, el modelo matemático que relaciona cada píxel de una imagen con
 un punto del terreno) de las dos imágenes, calcula la geometría del par y muestra una imagen para cada ojo.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![Ventana de StereoSat con un par abierto en anáglifo, el panel «Capas» a la izquierda y las coordenadas sobre la imagen](../images/stereosat-ventana.jpg)
 
 ## Requisitos
 

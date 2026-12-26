@@ -1,6 +1,6 @@
 # Configuració
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 La finestra «Configuració» reuneix les opcions de StereoSat. Els canvis s'apliquen al moment i es
 desen; no cal prémer cap botó per confirmar-los.
@@ -12,7 +12,7 @@ desen; no cal prémer cap botó per confirmar-los.
 També pots executar l'ordre «Configuració…» (`settings`) des del [quadre
 d'ordres](../cuadro-de-comandos.md). La finestra s'obre a la primera secció.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Finestra de configuració amb el menú de seccions i la secció «Estereoscòpia»](../../images/stereosat-configuracion.png)
 
 ## Seccions
 

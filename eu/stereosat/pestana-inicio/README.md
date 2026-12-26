@@ -1,12 +1,12 @@
 # «Hasiera» fitxa
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 Ribbon-eko (goialdeko aukera-zintako) «Hasiera» fitxak irudiak ikusteko eta haietan mugitzeko
 botoiak biltzen ditu.
 Instalatutako [luzapenek](../extensiones/README.md) beren fitxak gehitzen dituzte jarraian.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Ribbon-eko «Hasiera» fitxa](../../images/stereosat-ribbon.png)
 
 | Taldea | Botoiak | Orria |
 |---|---|---|

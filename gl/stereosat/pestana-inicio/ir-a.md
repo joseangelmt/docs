@@ -1,6 +1,6 @@
 # Grupo «Ir a»
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 O grupo «Ir a» da lapela «Inicio» leva o cursor, o punto do terreo da marca central, a unha
 posición. Os dous botóns necesitan unha parella aberta e non teñen atallo por defecto. A escala e o xiro da
@@ -14,7 +14,7 @@ esquerda.
 
 ## Ir a coordenadas
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Cadro «Ir a coordenadas» cos tres sistemas de coordenadas e un ficheiro de puntos aberto](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Preme «Ir a coordenadas».
 2. Escolle unha opción en «Sistema de coordenadas».

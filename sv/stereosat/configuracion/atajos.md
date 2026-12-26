@@ -1,12 +1,12 @@
 # Kortkommandon
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 I avsnittet ”Kortkommandon” tilldelar du tangenter till kommandon. Ett kortkommando kan vara en
 tangentkombination, som Ctrl+K, eller två kombinationer i följd, som Ctrl+K och sedan Ctrl+L.
 Standardkortkommandona finns i tabellen för [kommandorutan](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Avsnittet ”Kortkommandon” med fälten för att tilldela en tangentkombination och kommandotabellen](../../images/stereosat-atajos.png)
 
 Tabellen visar ”Kommando”, ”Kommandonamn”, ”Kortkommando”, ”Standard” och ”Anmärkning”. Anmärkningen anger
 om standardkortkommandot inte används eftersom samma tangentkombination används av ett annat kommando.

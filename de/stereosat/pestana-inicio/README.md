@@ -1,12 +1,12 @@
 # Registerkarte „Start“
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 Die Registerkarte „Start“ im Menüband am oberen Fensterrand enthält die Schaltflächen zum Betrachten der
 Bilder und zum Navigieren darin.
 Installierte [Erweiterungen](../extensiones/README.md) fügen dahinter ihre eigenen Registerkarten hinzu.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Registerkarte „Start“ im Menüband](../../images/stereosat-ribbon.png)
 
 | Gruppe | Schaltflächen | Seite |
 |---|---|---|

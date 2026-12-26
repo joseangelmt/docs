@@ -1,11 +1,11 @@
 # Befehlsfeld
 <!-- id: stereosat.command-box -->
-<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
+<!-- origen: 81a5c114baea6cc2f7e51b6a88c3b1e6c5eb7193 -->
 
 Im Befehlsfeld können Sie jeden Befehl von StereoSat ausführen, indem Sie seinen Namen eingeben, auch
 Befehle ohne Schaltfläche. Sie öffnen es mit der Eingabetaste, der standardmäßig zugewiesenen Tastenkombination.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Befehlsfeld mit den Vorschlägen, die bei der Eingabe von „zoom“ erscheinen](../images/stereosat-cuadro-de-comandos.png)
 
 ## Einen Befehl ausführen
 

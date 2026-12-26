@@ -1,6 +1,6 @@
 # Ryhmä ”Siirry”
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 ”Aloitus”-välilehden ”Siirry”-ryhmä siirtää kohdistimen eli keskimerkin osoittaman maastopisteen haluttuun
 sijaintiin. Molemmat painikkeet edellyttävät avointa stereokuvaparia, eikä kummallakaan ole oletuspikanäppäintä.
@@ -14,7 +14,7 @@ vertailukorkeuteen.
 
 ## Siirry koordinaatteihin
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![Valintaikkuna ”Siirry koordinaatteihin”, jossa on kolme koordinaattijärjestelmää ja avoin pistetiedosto](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Paina ”Siirry koordinaatteihin”.
 2. Valitse vaihtoehto kohdasta ”Koordinaattijärjestelmä”.

@@ -1,6 +1,6 @@
 # Ortokuva
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 ”Laske ortokuva”-laajennus luo ortokuvan: kuvan, josta perspektiivin ja maastonmuotojen aiheuttamat siirtymät
 on poistettu ja joka voidaan asettaa kartan päälle. Se käyttää stereokuvaparin jompaakumpaa kuvaa ja
@@ -9,7 +9,9 @@ rationaalisten polynomien kertoimet (RPC), sekä [lisenssin](README.md).
 
 ## Laskeminen
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Valintaikkunan ”Laske ortokuva” yläosa, jossa on lähdekuva ja pikselikoko](../../images/stereosat-ortofoto.png)
+
+![Valintaikkunan ”Laske ortokuva” alaosa, jossa on alue, interpolointi ja tulostiedostojen asetukset](../../images/stereosat-ortofoto-opciones.png)
 
 1. Avaa stereokuvapari ja, jos haluat käyttää DSM:ää, lataa se [”Tasot”-paneeliin](../panel-capas.md).
 2. Napsauta ”Laske ortokuva” välilehden ”Ortokuva” ryhmässä ”Orto-oikaisu”.

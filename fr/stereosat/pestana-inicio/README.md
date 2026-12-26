@@ -1,12 +1,12 @@
 # Onglet « Accueil »
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 L'onglet « Accueil » du ruban (la bande de commandes située en haut de la fenêtre) contient les boutons
 qui permettent d'afficher les images et de vous y déplacer.
 Les [extensions](../extensiones/README.md) installées ajoutent leurs propres onglets à la suite.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Onglet « Accueil » du ruban](../../images/stereosat-ribbon.png)
 
 | Groupe | Boutons | Page |
 |---|---|---|

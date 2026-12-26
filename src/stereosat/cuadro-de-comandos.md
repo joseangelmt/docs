@@ -4,7 +4,7 @@
 El cuadro de comandos ejecuta cualquier comando de StereoSat escribiendo su nombre, incluidos los que no
 tienen botón. Se abre con la tecla Intro, que es su atajo por defecto.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Cuadro de comandos con las sugerencias que aparecen al escribir «zoom»](../images/stereosat-cuadro-de-comandos.png)
 
 ## Ejecutar un comando
 

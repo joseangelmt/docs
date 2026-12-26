@@ -1,6 +1,6 @@
 # Configuração
 <!-- id: stereosat.config -->
-<!-- origen: ad65ca2148eb1f828a2f8849c123b4003ad1948d -->
+<!-- origen: cabf59ab4fde6b7d166c65ea5c829da176cd7736 -->
 
 A janela «Configuração» reúne as opções do StereoSat. As alterações são aplicadas de imediato e
 guardadas; não é necessário premir nenhum botão para as confirmar.
@@ -12,7 +12,7 @@ guardadas; não é necessário premir nenhum botão para as confirmar.
 Também pode executar o comando «Configuração…» (`settings`) a partir da [caixa de
 comandos](../cuadro-de-comandos.md). A janela abre na primeira secção.
 
-<!-- captura: ventana «Configuración» con el menú de secciones y la sección «Estereoscopía» -->
+![Janela de configuração com o menu de secções e a secção «Estereoscopia»](../../images/stereosat-configuracion.png)
 
 ## Secções
 

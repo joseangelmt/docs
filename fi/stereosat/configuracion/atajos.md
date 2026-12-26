@@ -1,12 +1,12 @@
 # Pikanäppäimet
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 ”Pikanäppäimet”-osiossa määritetään komentojen näppäimet. Pikanäppäin voi olla yksi näppäinyhdistelmä,
 kuten Ctrl+K, tai kaksi peräkkäistä yhdistelmää, kuten Ctrl+K ja sen jälkeen Ctrl+L. Oletuspikanäppäimet ovat
 [komentoruudun](../cuadro-de-comandos.md) taulukossa.
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Osio ”Pikanäppäimet”, jossa on kentät näppäinyhdistelmän määrittämiseen ja komentotaulukko](../../images/stereosat-atajos.png)
 
 Taulukossa näkyvät ”Komento”, ”Komennon nimi”, ”Pikanäppäin”, ”Oletus” ja ”Huomautus”. Huomautus kertoo, jos
 oletuspikanäppäin ei ole käytössä, koska se on ristiriidassa toisen pikanäppäimen kanssa.

@@ -1,6 +1,6 @@
 # GED eta hodei trinkoa
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 «Kalkulatu GED» luzapenak bikoteko bi irudiek hartzen duten eremuaren altuerak kalkulatzen ditu. Bi
 irudietan xehetasun berak bilatzen ditu (korrelazio trinkoa), eta emaitza gainazalen eredu digital gisa
@@ -10,7 +10,7 @@ bat eta [lizentzia](README.md) bat behar ditu. Altuerak elipsoidalak dira, RPCet
 
 ## Kalkulatu
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![«Kalkulatu GED» koadroa, gelaxkaren aldearekin, irteerako fitxategiekin eta puntu kopuruaren estimazioarekin](../../images/stereosat-mds.png)
 
 1. Ireki bikote bat.
 2. Sakatu «Kalkulatu GED», «GED» fitxako «Korrelazio trinkoa» taldean.

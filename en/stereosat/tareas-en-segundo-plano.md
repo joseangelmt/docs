@@ -1,6 +1,6 @@
 # Background tasks
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 The “Background tasks” panel, below the image, shows long-running jobs that StereoSat performs
 while you continue using the program:
@@ -11,7 +11,7 @@ while you continue using the program:
   geoid);
 - extension computations: DSM (digital surface model), point cloud, and orthophoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![“Background tasks” panel with a completed task, a failed task, and a running task](../images/stereosat-tareas.png)
 
 When there are no tasks, the panel shows “No background tasks”. The panel draws your attention when a
 task starts.

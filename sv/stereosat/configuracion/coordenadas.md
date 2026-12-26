@@ -1,12 +1,12 @@
 # Koordinater
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 Avsnittet ”Koordinater” styr vilka koordinater för markören som StereoSat visar längst ned till
 vänster ovanpå bilden. Markören är terrängpunkten vid det centrala mätmärket. Koordinaterna visas bara när ett
 stereopar är öppet.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Markörens UTM-koordinater och höjd över ellipsoiden ovanpå bilden](../../images/stereosat-coordenadas.jpg)
 
 ## Horisontella koordinater
 

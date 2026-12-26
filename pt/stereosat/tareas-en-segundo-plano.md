@@ -1,6 +1,6 @@
 # Tarefas em segundo plano
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 O painel «Tarefas em segundo plano», por baixo da imagem, mostra os trabalhos demorados que o StereoSat executa
 enquanto continua a usar o programa:
@@ -11,7 +11,7 @@ enquanto continua a usar o programa:
   geoide);
 - os cálculos das extensões: MDS (modelo digital de superfície), nuvem de pontos e ortofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Painel «Tarefas em segundo plano» com uma tarefa concluída, uma com erro e outra em curso](../images/stereosat-tareas.png)
 
 Sem tarefas, o painel mostra «Não há tarefas em segundo plano». O painel chama a atenção quando começa uma
 tarefa.

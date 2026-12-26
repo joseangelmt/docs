@@ -1,12 +1,12 @@
 # Pestana «Inicio»
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 A pestana «Inicio» do ribbon (a cinta de opcións da parte superior) contén os botóns
 para ver as imaxes e moverte por elas.
 As [extensións](../extensiones/README.md) instaladas engaden as súas propias pestanas a continuación.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Pestana «Inicio» do ribbon](../../images/stereosat-ribbon.png)
 
 | Grupo | Botóns | Páxina |
 |---|---|---|

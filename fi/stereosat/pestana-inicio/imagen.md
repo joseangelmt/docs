@@ -1,13 +1,13 @@
 # Ryhmä ”Kuva”
 <!-- id: stereosat.group.image -->
-<!-- origen: 4cb5c1c1fa6585196b3a243688afae9e25c62ba0 -->
+<!-- origen: 6eb8edbc80142877e184b1f6cd355cedf52a0fd4 -->
 
 ”Aloitus”-välilehden ”Kuva”-ryhmä muuttaa kuvien esitystapaa. Se ei muuta tiedostoja. Ryhmän molemmista
 painikkeista avautuu paneeli, jossa ovat toiminnon säätimet.
 
 ## Kuvan säädöt
 
-<!-- captura: panel «Ajustes de imagen» desplegado -->
+![Avattava paneeli ”Kuvan säädöt”, jossa on kirkkaus, kontrasti ja gamma](../../images/stereosat-ajustes-de-imagen.png)
 
 | Säädin | Vaikutus |
 |---|---|
@@ -25,7 +25,7 @@ Säädöt vaikuttavat molempiin kuviin, eikä niitä tallenneta: StereoSat käyn
 Kanava on monispektrisen kuvan yksittäinen spektrikanava. ”Kanavat” määrittää, mitkä kanavat
 näytetään näytöllä punaisena, vihreänä ja sinisenä.
 
-<!-- captura: panel «Bandas» desplegado con «Falso color infrarrojo» seleccionado -->
+![Avattava paneeli ”Kanavat”, jossa ”Vääräväri-infrapuna” on valittuna](../../images/stereosat-bandas.png)
 
 | Vaihtoehto | Näyttää | Vaatimus |
 |---|---|---|

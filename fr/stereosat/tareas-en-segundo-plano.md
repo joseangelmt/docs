@@ -1,6 +1,6 @@
 # Tâches en arrière-plan
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Le panneau « Tâches en arrière-plan », sous l'image, affiche les travaux longs que StereoSat exécute pendant
 que vous continuez à utiliser le programme :
@@ -11,7 +11,7 @@ que vous continuez à utiliser le programme :
   hauteurs au-dessus du géoïde) ;
 - les calculs des extensions : MNS (modèle numérique de surface), nuage de points et orthophoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Panneau « Tâches en arrière-plan » avec une tâche terminée, une en erreur et une autre en cours](../images/stereosat-tareas.png)
 
 Sans tâche, le panneau affiche « Aucune tâche en arrière-plan ». Le panneau attire votre attention
 lorsqu'une tâche démarre.

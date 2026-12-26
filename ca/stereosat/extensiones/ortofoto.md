@@ -1,6 +1,6 @@
 # Ortofoto
 <!-- id: stereosat.orthophoto.compute-orthophoto -->
-<!-- origen: a226d87f92770841a3b7924d05ee3783eb01f123 -->
+<!-- origen: 522d22ed0b56b38ea146678069b768273a4195c6 -->
 
 L'extensió «Calcula ortofoto» genera una ortofoto: una imatge sense els desplaçaments de la perspectiva i
 del relleu, que es pot superposar a un mapa. Fa servir una de les dues imatges del parell i les alçades d'un
@@ -9,7 +9,9 @@ racionals (RPC) i una [llicència](README.md).
 
 ## Calcular
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Part superior del quadre «Calcula ortofoto», amb la imatge d'origen i la mida del píxel](../../images/stereosat-ortofoto.png)
+
+![Part inferior del quadre «Calcula ortofoto», amb la zona, la interpolació i les opcions de sortida](../../images/stereosat-ortofoto-opciones.png)
 
 1. Obre un parell i, si vols fer servir un MDS, carrega'l al [panell «Capes»](../panel-capas.md).
 2. Prem «Calcula ortofoto» a la pestanya «Ortofoto», grup «Ortorectificació».

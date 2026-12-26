@@ -1,12 +1,12 @@
 # Fliken ”Start”
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 Fliken ”Start” i menyfliksområdet högst upp innehåller knappar
 för att visa bilderna och förflytta dig i dem.
 Installerade [tillägg](../extensiones/README.md) lägger till sina egna flikar efter den.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Fliken ”Start” i menyfliksområdet](../../images/stereosat-ribbon.png)
 
 | Grupp | Knappar | Sida |
 |---|---|---|

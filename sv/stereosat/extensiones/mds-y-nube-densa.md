@@ -1,6 +1,6 @@
 # DSM och tätt punktmoln
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 Tillägget ”Beräkna DSM” beräknar höjderna i det område som stereoparets två bilder täcker. Det söker
 efter samma detaljer i båda bilderna (tät bildmatchning) och sparar resultatet som en digital ytmodell
@@ -11,7 +11,7 @@ i RPC.
 
 ## Beräkna
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Dialogrutan ”Beräkna DSM” med cellstorleken, utdatafilerna och det uppskattade antalet punkter](../../images/stereosat-mds.png)
 
 1. Öppna ett stereopar.
 2. Klicka på ”Beräkna DSM” på fliken ”DSM”, i gruppen ”Tät bildmatchning”.

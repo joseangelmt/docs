@@ -1,12 +1,12 @@
 # Laster-teklak
 <!-- id: stereosat.config.atajos -->
-<!-- origen: 19dd4059f1dadc9d894164a86b558ef7b9779db2 -->
+<!-- origen: 8a6b63d0aeb45b503410dc0ae3f048ebb8b1d45a -->
 
 «Laster-teklak» atalak teklak esleitzen dizkie komandoei. Laster-tekla bat konbinazio bat izan daiteke,
 adibidez Ctrl+K, edo elkarren segidako bi konbinazio, adibidez Ctrl+K eta ondoren Ctrl+L. Laster-tekla
 lehenetsiak [komando-koadroko](../cuadro-de-comandos.md) taulan daude.
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![«Laster-teklak» atala, konbinazio bat esleitzeko eremuekin eta komandoen taularekin](../../images/stereosat-atajos.png)
 
 Taulak «Komandoa», «Komandoaren izena», «Laster-tekla», «Lehenetsia» eta «Oharra» erakusten ditu. Oharrak
 adierazten du laster-tekla lehenetsia aplikatzen ez den beste laster-tekla batekin gatazka duelako.

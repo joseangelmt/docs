@@ -1,12 +1,12 @@
 # Coordonnées
 <!-- id: stereosat.config.coordenadas -->
-<!-- origen: 0e31ae31a2c40f071595625b8477ac35adb6d686 -->
+<!-- origen: 2ed8ff3a50070a8287d4d76169dc485029eb4b7c -->
 
 La section « Coordonnées » permet de choisir les coordonnées du curseur que StereoSat affiche en bas à
 gauche de l'image. Le curseur est le point du terrain indiqué par le repère central. Les coordonnées ne
 s'affichent que lorsqu'une paire est ouverte.
 
-<!-- captura: texto de coordenadas «UTM» y altura elipsoidal con el sufijo del MDS sobre la imagen -->
+![Coordonnées UTM et hauteur ellipsoïdale du curseur sur l'image](../../images/stereosat-coordenadas.jpg)
 
 ## Coordonnées horizontales
 

@@ -1,12 +1,12 @@
 # Scheda «Home»
 <!-- id: stereosat.tab.home -->
-<!-- origen: 01294bd8daf8d171ecc9776179738fd732f1ece6 -->
+<!-- origen: 1532506a37030e5ef058f9c47eda367f2f8b7b1e -->
 
 La scheda «Home» del ribbon (la barra multifunzione nella parte superiore) contiene i pulsanti
 per visualizzare le immagini e spostarti al loro interno.
 Le [estensioni](../extensiones/README.md) installate aggiungono le proprie schede subito dopo.
 
-<!-- captura: pestaña «Inicio» del ribbon completa, con los grupos «Ratón», «Zoom», «Ir a», «Mapa», «Imagen» y «Visión estereoscópica» -->
+![Scheda «Home» del ribbon](../../images/stereosat-ribbon.png)
 
 | Gruppo | Pulsanti | Pagina |
 |---|---|---|

@@ -1,11 +1,11 @@
 # Cadro de comandos
 <!-- id: stereosat.command-box -->
-<!-- origen: 216ceb133b877f95f3801ef77bd4d506117a622c -->
+<!-- origen: 81a5c114baea6cc2f7e51b6a88c3b1e6c5eb7193 -->
 
 O cadro de comandos permite executar calquera comando de StereoSat escribindo o seu nome, incluídos os que non
 teñen botón. Ábrese coa tecla Intro, que é o seu atallo por defecto.
 
-<!-- captura: cuadro «Cuadro de comandos» con la lista de sugerencias al escribir `zoom` -->
+![Cadro de comandos coas suxestións que aparecen ao escribir «zoom»](../images/stereosat-cuadro-de-comandos.png)
 
 ## Executar un comando
 

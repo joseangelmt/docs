@@ -5,7 +5,7 @@ La sección «Atajos de teclado» asigna teclas a los comandos. Un atajo puede s
 Ctrl+K, o dos combinaciones seguidas, como Ctrl+K y después Ctrl+L. Los atajos por defecto están en la tabla
 del [cuadro de comandos](../cuadro-de-comandos.md).
 
-<!-- captura: sección «Atajos de teclado» con la casilla «Combinación», el campo «Comando», el botón «Asignar» y la tabla -->
+![Sección «Atajos de teclado» con los campos para asignar una combinación y la tabla de comandos](../../images/stereosat-atajos.png)
 
 La tabla muestra «Comando», «Nombre del comando», «Atajo», «Por defecto» y «Nota». La nota indica si el atajo
 por defecto no se aplica porque entra en conflicto con otro atajo. «Buscar por comando, nombre del comando o teclas»

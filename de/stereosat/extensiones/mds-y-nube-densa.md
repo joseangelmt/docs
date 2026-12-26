@@ -1,6 +1,6 @@
 # DOM und dichte Punktwolke
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 Die Erweiterung „DOM berechnen“ berechnet die Höhen des Gebiets, das beide Bilder des Paares abdecken.
 Sie sucht in beiden Bildern nach denselben Details (dichte Korrelation) und speichert das Ergebnis als
@@ -11,7 +11,7 @@ wie die der RPC.
 
 ## Berechnen
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+![Dialogfeld „DOM berechnen“ mit der Zellweite, den Ausgabedateien und der geschätzten Punktanzahl](../../images/stereosat-mds.png)
 
 1. Öffnen Sie ein Bildpaar.
 2. Klicken Sie auf der Registerkarte „DOM“ in der Gruppe „Dichte Korrelation“ auf „DOM berechnen“.

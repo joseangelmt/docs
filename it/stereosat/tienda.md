@@ -1,12 +1,12 @@
 # Negozio
 <!-- id: stereosat.panel.store -->
-<!-- origen: 138867cbc38447876cebd8ef42ef006c1b8338f8 -->
+<!-- origen: 3777dac5bb9f20df624ed72d44c6a1c2042d0131 -->
 
 Il pannello «Negozio» installa da stereosat.xyz le [estensioni](extensiones/README.md), che aggiungono funzioni a
 StereoSat. Per impostazione predefinita, il pannello è nascosto sul bordo destro della finestra. Aprilo dalla scheda «Negozio» o con
 il comando `store` della [casella dei comandi](cuadro-de-comandos.md). Richiede una connessione a Internet.
 
-<!-- captura: panel «Tienda» con la lista de extensiones y la ficha de «Calcular MDS» abierta en la pestaña «Detalles» -->
+![Pannello «Negozio» con l'elenco delle estensioni e la scheda di una di esse](../images/stereosat-tienda.png)
 
 ## L'elenco e la scheda
 

@@ -1,12 +1,12 @@
 # Pannello «Livelli»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: 6420e2be6fab4f2921c22d4e797d67830bf6b64c -->
+<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
 
 Il pannello «Livelli» contiene le immagini caricate e i [modelli digitali delle
 superfici](modelos-digitales-de-superficies.md) (DSM, griglie di quote). Qui scegli quale immagine vede
 ciascun occhio.
 
-<!-- captura: panel «Capas» con dos imágenes marcadas «I» y «D», una tercera imagen sin marcar y un MDS debajo -->
+![Pannello «Livelli» con le immagini sinistra e destra contrassegnate, una terza immagine senza contrassegno e un DSM](../images/stereosat-capas.png)
 
 ## Pulsanti
 

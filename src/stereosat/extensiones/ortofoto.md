@@ -8,7 +8,9 @@ racionales (RPC) y una [licencia](README.md).
 
 ## Calcular
 
-<!-- captura: cuadro «Calcular ortofoto» completo, con «MDS del panel Capas» y «Huella de la imagen» -->
+![Parte superior del cuadro «Calcular ortofoto», con la imagen de origen y el tamaño del píxel](../../images/stereosat-ortofoto.png)
+
+![Parte inferior del cuadro «Calcular ortofoto», con la zona, la interpolación y las opciones de salida](../../images/stereosat-ortofoto-opciones.png)
 
 1. Abre un par y, si quieres usar un MDS, cárgalo en el [panel «Capas»](../panel-capas.md).
 2. Pulsa «Calcular ortofoto» en la pestaña «Ortofoto», grupo «Ortorrectificación».

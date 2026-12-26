@@ -1,6 +1,6 @@
 # Bakgrundsaktiviteter
 <!-- id: stereosat.panel.background-tasks -->
-<!-- origen: 766cd5c7c909e4702b6ca2570de030eeffe28771 -->
+<!-- origen: 74d47b9eb450f49b06c77857d9204cb3db94093f -->
 
 Panelen ”Bakgrundsaktiviteter” under bilden visar de långvariga arbeten som StereoSat utför
 medan du fortsätter att använda programmet:
@@ -11,7 +11,7 @@ medan du fortsätter att använda programmet:
   geoiden);
 - tilläggens beräkningar: DSM (digital ytmodell), punktmoln och ortofoto.
 
-<!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
+![Panelen ”Bakgrundsaktiviteter” med en slutförd aktivitet, en misslyckad aktivitet och en pågående aktivitet](../images/stereosat-tareas.png)
 
 När det inte finns några aktiviteter visar panelen ”Inga bakgrundsaktiviteter”. Panelen påkallar din uppmärksamhet när en
 aktivitet startar.

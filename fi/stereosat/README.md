@@ -1,13 +1,13 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 420c871b6d5c32f8bae75bc6e00fc898509a79cf -->
+<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
 
 StereoSat on ilmainen Windows-ohjelma satelliittikuvien stereokuvaparien katseluun. Stereokuvapari
 koostuu kahdesta samasta maastoalueesta eri paikoista otetusta kuvasta. StereoSat lukee kummankin kuvan
 rationaalisten polynomien kertoimet (RPC, matemaattinen malli, joka yhdistää kuvan jokaisen pikselin
 maaston pisteeseen), laskee parin geometrian ja näyttää kummallekin silmälle oman kuvan.
 
-<!-- captura: ventana completa de StereoSat con un par abierto en «Anaglifo», el panel «Capas» a la izquierda, el ribbon arriba y las coordenadas sobre la imagen -->
+![StereoSatin ikkuna, jossa stereokuvapari on avoinna anaglyfinä, paneeli ”Tasot” on vasemmalla ja koordinaatit näkyvät kuvan päällä](../images/stereosat-ventana.jpg)
 
 ## Vaatimukset
 

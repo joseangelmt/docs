@@ -1,6 +1,6 @@
 # DSM and dense point cloud
 <!-- id: stereosat.dense-matching.compute-dsm -->
-<!-- origen: 51af4a281dcf32afab8af8d4289628c1d520096a -->
+<!-- origen: 1663fc90df11224244adbedba096d9b667bb8be7 -->
 
 The "Compute DSM" extension computes heights for the area covered by both images in the pair. It finds
 matching details in the two images (dense matching) and saves the result as a digital surface model (DSM,
@@ -10,7 +10,7 @@ a [license](README.md). Heights are ellipsoidal, as in the RPC.
 
 ## Compute
 
-<!-- captura: cuadro «Calcular MDS» con el lado de celda, las tres casillas y la estimación de puntos -->
+!["Compute DSM" dialog with the cell side length, output files, and estimated number of points](../../images/stereosat-mds.png)
 
 1. Open a pair.
 2. Click "Compute DSM" on the "DSM" tab, in the "Dense matching" group.

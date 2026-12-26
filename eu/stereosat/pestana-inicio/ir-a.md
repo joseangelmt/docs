@@ -1,6 +1,6 @@
 # «Joan» taldea
 <!-- id: stereosat.view.go-to-coordinates -->
-<!-- origen: a438ed6f1d52962c8282e919e4cb0bc69ded2c84 -->
+<!-- origen: 7b96d4f7f497e3d44fde1aea47d1f511e2f3fe41 -->
 
 «Hasiera» fitxako «Joan» taldeak posizio batera eramaten du kurtsorea, hau da, erdiko markak adierazten duen
 lurzoruko puntua. Bi botoiek bikote bat irekita egotea behar dute, eta ez dute laster-teklarik lehenespenez.
@@ -14,7 +14,7 @@ altueran.
 
 ## Joan koordenatuetara
 
-<!-- captura: cuadro «Ir a coordenadas» con los tres sistemas, el cuadro de texto con las coordenadas actuales y un archivo de puntos abierto -->
+![«Joan koordenatuetara» koadroa, hiru koordenatu-sistemekin eta puntu-fitxategi bat irekita](../../images/stereosat-ir-a-coordenadas.png)
 
 1. Sakatu «Joan koordenatuetara».
 2. Aukeratu aukera bat «Koordenatu-sistema» eremuan.
