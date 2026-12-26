@@ -3,8 +3,8 @@
 <!-- origen: 95cebaae8dd59b156606f3d17aec65c6724bef8e -->
 
 «Lizentziak» atalak ekipo hau zure stereosat.xyz kontuan erregistratzen du, eta lizentzia duten moduluak
-erakusten ditu. Ordainpeko [hedapenek](../extensiones/README.md) lizentzia bat behar dute ekipoan.
-Ordainpeko hedapenik gabeko StereoSat-ek ez du lizentziarik behar.
+erakusten ditu. Ordainpeko [luzapenek](../extensiones/README.md) lizentzia bat behar dute ekipoan.
+Ordainpeko luzapenik gabeko StereoSat-ek ez du lizentziarik behar.
 
 ## Ekipoa erregistratu
 
@@ -29,7 +29,7 @@ eta ekipoak stereosat.xyz-ekin konektatu behar du atalak erakusten duen data bai
 «Ekipo honetan lizentzia duten moduluak» zerrendak modulu bakoitzaren mota (erosketa, alokairua edo
 erakustaldia), noiz arte erabil daitekeen («data hau baino lehen erabil daiteke: …») eta zer argitalpen-data
 arteko bertsio berriak estaltzen dituen («data honetara arte argitaratutako bertsioak, egun hori barne: …»)
-adierazten du. Lizentzia bat aktibatu ondoren, berrabiarazi StereoSat hedapena kargatzeko.
+adierazten du. Lizentzia bat aktibatu ondoren, berrabiarazi StereoSat luzapena kargatzeko.
 
 ## Mezuak
 

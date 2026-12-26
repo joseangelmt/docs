@@ -64,7 +64,7 @@ zarenean edo elkarrizketa-koadro edo menu bat irekita dagoenean. `help` komandoa
 | `compute_orthophoto` | «Kalkulatu ortoargazkia» | | [Ortoargazkia](extensiones/ortofoto.md) |
 | `rpc_bundle_adjustment` | «RPC bloke-doikuntza» | | [RPC bloke-doikuntza](extensiones/ajuste-en-bloque-de-rpc.md) |
 
-Azken hirurak dagokien [hedapena](extensiones/README.md) instalatuta dagoenean soilik daude erabilgarri.
+Azken hirurak dagokien [luzapena](extensiones/README.md) instalatuta dagoenean soilik daude erabilgarri.
 Taulako laster-teklak lehenetsitakoak dira; [«Laster-teklak»](configuracion/atajos.md) atalean alda ditzakezu.
 Taulan, GED gainazalen eredu digitala da, RPC koefiziente polinomiko arrazionalak dira eta SBS alboz alboko
 antolamendua da.

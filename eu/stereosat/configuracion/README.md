@@ -25,7 +25,7 @@ Leihoa lehenengo atalean irekitzen da.
 | [«Saguak»](ratones.md) | Sagu bakoitzaren funtzioa eta harrapaketa-mezua |
 | [«Laster-teklak»](atajos.md) | Komando bakoitzaren laster-tekla |
 | [«Geoidea»](geoide.md) | EGM2008 geoidearen sareta deskargatzea (altuera elipsoidalen eta geoidearen gaineko altueren arteko aldea) |
-| [«Lizentziak»](licencias.md) | Ekipoaren erregistroa eta hedapenen lizentziak |
+| [«Lizentziak»](licencias.md) | Ekipoaren erregistroa eta luzapenen lizentziak |
 | [«Honi buruz»](acerca-de.md) | Bertsioa, laguntza eta hirugarrenen lizentziak |
 
 Ezarpenak `%APPDATA%\StereoSat\StereoSat.WinUI.configuracion.json` fitxategian gordetzen dira. Fitxategi

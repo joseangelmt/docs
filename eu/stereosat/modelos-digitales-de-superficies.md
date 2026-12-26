@@ -4,7 +4,7 @@
 
 Gainazalen eredu digitala (GED; ingelesez, DSM) lurraren eta haren gainean dagoenaren (eraikinak, zuhaitzak)
 altuera gordetzen duen sareta da. StereoSat-ek kargatutako GEDak erabiltzen ditu kurtsorea altuera egokian
-kokatzeko, eta hedapenek ortoargazkiak kalkulatzeko erabiltzen dituzte. StereoSat-ek ez ditu GEDak marrazten.
+kokatzeko, eta luzapenek ortoargazkiak kalkulatzeko erabiltzen dituzte. StereoSat-ek ez ditu GEDak marrazten.
 
 ## Fitxategiaren eskakizunak
 
@@ -61,5 +61,5 @@ Saretarik gabe, GEDaren errenkadak «· EGM2008 (sareta deskargatu gabe)» testu
 
 ## GED bat sortzea
 
-[GEDa eta puntu-hodei trinkoa](extensiones/mds-y-nube-densa.md) hedapenak bikote baten GEDa kalkulatzen du.
+[GEDa eta puntu-hodei trinkoa](extensiones/mds-y-nube-densa.md) luzapenak bikote baten GEDa kalkulatzen du.
 «Kargatu GEDa kalkulua amaitzean» aukera aktibatuta badago, StereoSat-ek «Geruzak» panelean kargatzen du.

@@ -2,7 +2,7 @@
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
 <!-- origen: b1dc6ec94384ffcdc6eaf1ec4b80d7c55b563883 -->
 
-«RPC bloke-doikuntza» hedapenak bikoteko bi irudien koefiziente polinomiko arrazionalak (RPC, pixel bakoitza
+«RPC bloke-doikuntza» luzapenak bikoteko bi irudien koefiziente polinomiko arrazionalak (RPC, pixel bakoitza
 lurzoruko puntu batekin erlazionatzen duen eredua) zuzentzen ditu, puntu ezagunekin bat etor daitezen.
 Kontrol-puntuak (koordenatu ezagunak dituztenak) eta lotura-puntuak (bi irudietan neurtutako xehetasun bera,
 lurzoruko koordenatu ezagunik gabe) erabiltzen ditu. RPCak dituen irudi lokalen bikote bat eta [lizentzia](README.md) bat

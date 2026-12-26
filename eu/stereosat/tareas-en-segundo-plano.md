@@ -9,7 +9,7 @@ bitartean exekutatzen dituen lan luzeak erakusten ditu:
   (Cloud Optimized GeoTIFF) bihurtzea;
 - EGM2008 geoidearen sareta deskargatzea (altuera elipsoidalen eta geoidearen gaineko altueren arteko
   aldea);
-- hedapenen kalkuluak: GED (gainazalen eredu digitala), puntu-hodeia eta ortoargazkia.
+- luzapenen kalkuluak: GED (gainazalen eredu digitala), puntu-hodeia eta ortoargazkia.
 
 <!-- captura: panel «Tareas en segundo plano» con una tarea en curso, una finalizada y una con error -->
 

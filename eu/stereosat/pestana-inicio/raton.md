@@ -19,7 +19,7 @@ Teklatuko lasterbidea zuriune-barra da.
 | Gurpila biratzea | Zooma aldatzen du; bikote batekin eta XYZ sagu batekin, kurtsorearen altuera |
 | Maius + gurpila, bikote batekin | Kurtsorearen altuera aldatzen du; XYZ sagu batekin, zooma |
 | Ctrl sakatuta edukitzea | Sagua aldi baterako askatzen du |
-| Ezkerreko botoia, hedapen bat puntu bat eskatzen ari den bitartean | Puntua kurtsorearen kokapenean neurtzen du |
+| Ezkerreko botoia, luzapen bat puntu bat eskatzen ari den bitartean | Puntua kurtsorearen kokapenean neurtzen du |
 
 Modua aktibatuta dagoen bitartean, StereoSat-ek mezu hau erakusten du irudiaren gainean: «Saguaren
 harrapaketa aktibatuta. Sakatu … edo Esc saguaren harrapaketa desaktibatzeko. Eduki Ctrl sakatuta sagua

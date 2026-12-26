@@ -26,7 +26,7 @@
     * [Geoidea](stereosat/configuracion/geoide.md)
     * [Lizentziak](stereosat/configuracion/licencias.md)
     * [Honi buruz](stereosat/configuracion/acerca-de.md)
-  * [Hedapenak](stereosat/extensiones/README.md)
+  * [Luzapenak](stereosat/extensiones/README.md)
     * [GEDa eta puntu-hodei trinkoa](stereosat/extensiones/mds-y-nube-densa.md)
     * [Ortoargazkia](stereosat/extensiones/ortofoto.md)
     * [RPCen bloke-doikuntza](stereosat/extensiones/ajuste-en-bloque-de-rpc.md)
