@@ -68,9 +68,11 @@ El botón dividido **Google Maps** abre [Google Maps](google-maps.md). El menú 
 
 ## Grupo Realidad virtual
 
-El botón dividido **Realidad virtual** inicia la realidad virtual en el dispositivo elegido en el menú: **Visor de realidad virtual (OpenXR)** o **Gafas estereoscópicas lado a lado**. OpenXR es la interfaz estándar de los visores de realidad virtual. Pulsa el botón otra vez para terminar la realidad virtual. El botón no necesita un documento abierto.
+El botón dividido **Realidad virtual** inicia la realidad virtual en el dispositivo elegido en el menú: **Visor de realidad virtual (OpenXR)**, **Gafas estereoscópicas lado a lado** o **Monitor estereoscópico (quad-buffer)**. OpenXR es la interfaz estándar de los visores de realidad virtual. Pulsa el botón otra vez para terminar la realidad virtual. El botón no necesita un documento abierto.
 
 Por ejemplo, puedes usar un visor Meta Quest conectado al ordenador con Link. Antes de pulsar **Realidad virtual**, inicia Link en el visor. Si Lot Of Points indica que Windows no tiene ningún runtime (entorno de ejecución) de OpenXR activo, abre Meta Horizon Link en el ordenador y establécelo como runtime de OpenXR activo en sus ajustes generales.
+
+Con **Monitor estereoscópico (quad-buffer)**, la ventana principal muestra la nube en relieve en un monitor estereoscópico. *Quad-buffer* significa cuatro búferes de imagen: por cada ojo, uno contiene la imagen que se muestra y otro, la imagen siguiente. Antes de pulsar **Realidad virtual**, conecta el monitor y activa **Modo de pantalla 3D** en la configuración de Windows, en **Sistema** > **Pantalla**. El punto de la nube situado en el centro de la ventana se ve en el plano de la pantalla: los puntos más cercanos a la cámara se ven delante de la pantalla y los más lejanos, detrás. La flecha del ratón se ve a la profundidad del punto señalado. Si Windows desactiva la visión estereoscópica o si falla la presentación de las imágenes, Lot Of Points desactiva la visualización estereoscópica y la ventana principal muestra una sola imagen.
 
 ## Comandos sin botón
 
@@ -80,4 +82,4 @@ Ejecuta estos comandos desde el cuadro de comandos (tecla `Intro`) o con un ataj
 * [Tentativo (snap)](tentativo.md)
 * [Ángulo de visión](angulo-de-vision.md)
 * **Deseleccionar punto**: quita la marca del punto señalado.
-* **Aumentar la distancia entre ojos de las gafas lado a lado** y **Reducir la distancia entre ojos de las gafas lado a lado**.
+* **Aumentar la distancia entre ojos de la vista estereoscópica** y **Reducir la distancia entre ojos de la vista estereoscópica**: multiplican y dividen, respectivamente, por 1,25 la distancia entre ojos del monitor estereoscópico, si es el dispositivo elegido, o la de las gafas lado a lado con cualquier otro dispositivo.

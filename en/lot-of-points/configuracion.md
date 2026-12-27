@@ -1,6 +1,6 @@
 # Settings
 <!-- id: lop.configuration -->
-<!-- origen: 644a0e118d2c12606d845ca77e934abd0603a7b0 -->
+<!-- origen: f7718e42ad177d6ed197b859e36ed267c0535e17 -->
 
 The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. In the **Settings** window, the help key, `F1` if you have not changed it in the **Keyboard shortcuts** section, opens this page, except in the sections that have their own help page.
 
@@ -95,6 +95,12 @@ The ranges in the table include both ends.
 | **Glasses monitor** | **Automatic** | Monitor on which the window with both eyes opens; applied when glasses mode starts. |
 | **Eye layout** | **Full SBS (full width)** | SBS means side by side. **Half SBS** compresses the image for each eye to half its width. |
 | **Eye separation (m)** | 0.063 | Distance between the cameras of the two eyes, from 0.001 to 100 metres, both inclusive. |
+
+## Stereoscopic monitor
+
+| Setting | Default | What it adjusts |
+|---|---|---|
+| **Eye separation (‰)** | 30 | Distance between the cameras of the two eyes, from 1 to 200 per thousand, both inclusive, of the distance between the camera and the cloud point at the centre of the window. A larger distance between the cameras gives more depth. |
 
 ## Digitizing
 

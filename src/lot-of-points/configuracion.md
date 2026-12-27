@@ -95,6 +95,12 @@ Los rangos de la tabla incluyen ambos extremos.
 | **Disposición de los ojos** | **Full SBS (ancho completo)** | SBS significa *side by side*, lado a lado. **Half SBS** comprime la imagen de cada ojo a la mitad de su ancho. |
 | **Distancia entre ojos (m)** | 0,063 | Distancia entre las cámaras de los dos ojos, de 0,001 a 100 metros, ambos incluidos. |
 
+## Monitor estereoscópico
+
+| Ajuste | Predeterminado | Qué ajusta |
+|---|---|---|
+| **Distancia entre ojos (‰)** | 30 | Distancia entre las cámaras de los dos ojos, de 1 a 200 por mil, ambos incluidos, de la distancia entre la cámara y el punto de la nube situado en el centro de la ventana. Una distancia mayor entre las cámaras da más relieve. |
+
 ## Digitalización
 
 | Ajuste | Predeterminado | Qué ajusta |

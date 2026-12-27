@@ -1,6 +1,6 @@
 # Visualization tab
 <!-- id: lop.tab.view -->
-<!-- origen: 0e1331cf6e1daaffe71d7805c7c69ce23e8db03a -->
+<!-- origen: f1c02f5df8435046dbf54d0bb82c9e176fb0c9e0 -->
 
 The **Visualization** tab moves the camera, controls how the viewer draws the points, the background and the spherical photos, opens web maps and starts virtual reality.
 
@@ -69,9 +69,11 @@ The **Google Maps** split button opens [Google Maps](google-maps.md). The menu o
 
 ## Virtual reality group
 
-The **Virtual reality** split button starts virtual reality on the device chosen in the menu: **Virtual reality headset (OpenXR)** or **Side-by-side stereoscopic glasses**. OpenXR is the standard interface of virtual reality headsets. Click the button again to stop virtual reality. The button does not need an open document.
+The **Virtual reality** split button starts virtual reality on the device chosen in the menu: **Virtual reality headset (OpenXR)**, **Side-by-side stereoscopic glasses** or **Stereoscopic monitor (quad-buffer)**. OpenXR is the standard interface of virtual reality headsets. Click the button again to stop virtual reality. The button does not need an open document.
 
 For example, you can use a Meta Quest headset connected to the computer with Link. Before you click **Virtual reality**, start Link on the headset. If Lot Of Points reports that Windows has no active OpenXR runtime (execution environment), open Meta Horizon Link on the computer and set it as the active OpenXR runtime in its general settings.
+
+With **Stereoscopic monitor (quad-buffer)**, the main window shows the cloud in 3D on a stereoscopic monitor. *Quad-buffer* means four image buffers: for each eye, one contains the image being displayed and another contains the next image. Before you click **Virtual reality**, connect the monitor and turn on **3D display mode** in Windows Settings, in **System** > **Display**. The cloud point at the centre of the window is seen in the plane of the screen: points closer to the camera are seen in front of the screen, and farther points behind it. The mouse arrow is seen at the depth of the point under it. If Windows turns off stereoscopic vision or if presenting the images fails, Lot Of Points disables stereoscopic rendering and the main window displays a single image.
 
 ## Commands without a button
 
@@ -81,4 +83,4 @@ Run these commands from the command box (`Enter` key) or with a keyboard shortcu
 * [Snap](tentativo.md)
 * [Field of view](angulo-de-vision.md)
 * **Deselect point**: removes the mark of the pointed point.
-* **Increase the eye separation of the side-by-side glasses** and **Decrease the eye separation of the side-by-side glasses**.
+* **Increase the eye separation of the stereoscopic view** and **Decrease the eye separation of the stereoscopic view**: multiply and divide by 1.25, respectively, the eye separation of the stereoscopic monitor, if it is the chosen device, or that of the side-by-side glasses with any other device.
