@@ -2972,6 +2972,7 @@
       * [Package `mdtopx.io.model`](mdtopx/programacion/python/mdtopx-io-model.md)
 * [Lot Of Points](lot-of-points/README.md)
   * [Introduction](lot-of-points/introduccion.md)
+  * [Getting started](lot-of-points/primeros-pasos.md)
   * [Visualization tab](lot-of-points/pestanas/visualizacion/README.md)
     * [Go to coordinates](lot-of-points/pestanas/visualizacion/ir-a-coordenadas.md)
     * [Orbit](lot-of-points/pestanas/visualizacion/orbitar.md)

@@ -3004,6 +3004,7 @@
       * [mdtopx.io.model](mdtopx/programacion/python/mdtopx-io-model.md)
 * [Lot Of Points](lot-of-points/README.md)
   * [Introducción](lot-of-points/introduccion.md)
+  * [Primeros pasos](lot-of-points/primeros-pasos.md)
   * [Pestaña Visualización](lot-of-points/pestanas/visualizacion/README.md)
     * [Ir a coordenadas](lot-of-points/pestanas/visualizacion/ir-a-coordenadas.md)
     * [Orbitar](lot-of-points/pestanas/visualizacion/orbitar.md)

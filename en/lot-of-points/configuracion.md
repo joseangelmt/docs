@@ -1,8 +1,8 @@
 # Settings
 <!-- id: lop.configuration -->
-<!-- origen: b8a8afff135b553e28f6019ac8aad7a75a9532ec -->
+<!-- origen: 644a0e118d2c12606d845ca77e934abd0603a7b0 -->
 
-The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. `F1` in the window opens this page, except in the sections that have their own help page.
+The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. In the **Settings** window, the help key, `F1` if you have not changed it in the **Keyboard shortcuts** section, opens this page, except in the sections that have their own help page.
 
 ## Mouse
 
@@ -32,6 +32,10 @@ The section assigns key combinations to commands:
 3. Click **Assign**. If the combination already belongs to another command, Lot Of Points asks for confirmation before replacing the assignment.
 
 The table shows the **Command**, **Identifier**, **Shortcut** and **Source** columns.
+
+The **Help** command (`lop.help.open-context-help`) has the `F1` key assigned by default. The other commands have no shortcut until you assign one. You can assign another combination to **Help**, remove `F1` from **Help** or assign `F1` to another command. To restore the default, assign `F1` to **Help**.
+
+In text boxes, in dialog boxes and in the **Settings** window, two-step shortcuts and combinations used to type or edit text, such as a single letter or `Ctrl+C`, do not open the help.
 
 ## Camera animations
 

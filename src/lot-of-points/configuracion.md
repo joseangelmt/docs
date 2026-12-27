@@ -1,7 +1,7 @@
 # Configuración
 <!-- id: lop.configuration -->
 
-La ventana **Configuración** reúne los ajustes de Lot Of Points. Abre la ventana con el botón **Configuración** de la barra de título y elige una sección en el menú de la izquierda. `F1` en la ventana abre esta página, salvo en las secciones que tienen una página de ayuda propia.
+La ventana **Configuración** reúne los ajustes de Lot Of Points. Abre la ventana con el botón **Configuración** de la barra de título y elige una sección en el menú de la izquierda. En la ventana **Configuración**, la tecla de la ayuda, `F1` si no la has cambiado en la sección **Atajos de teclado**, abre esta página, salvo en las secciones que tienen una página de ayuda propia.
 
 ## Ratón
 
@@ -31,6 +31,10 @@ La sección asigna combinaciones de teclas a los comandos:
 3. Pulsa **Asignar**. Si la combinación ya pertenece a otro comando, Lot Of Points pide confirmación antes de sustituir la asignación.
 
 La tabla muestra las columnas **Comando**, **Identificador**, **Atajo** y **Origen**.
+
+El comando **Ayuda** (`lop.help.open-context-help`) tiene asignada la tecla `F1` por defecto. Los demás comandos no tienen ningún atajo hasta que lo asignas. Puedes asignar otra combinación a **Ayuda**, quitar `F1` de **Ayuda** o asignar `F1` a otro comando. Para recuperar el valor por defecto, asigna `F1` a **Ayuda**.
+
+En los cuadros de texto, en los cuadros de diálogo y en la ventana **Configuración**, no abren la ayuda los atajos de dos pasos ni las combinaciones que sirven para escribir o editar texto, como una letra sola o `Ctrl+C`.
 
 ## Animaciones de cámara
 
