@@ -46,6 +46,7 @@ Los demás comportamientos son comunes:
 * `Espacio` también pone en pausa una selección a medio marcar. Si todavía no hay volumen, el visor muestra solo **Continuar** y **Cancelar**.
 * Después de **Borrar**, **Clasificar** o **Restaurar**, la herramienta continúa activa para otra selección. La barra de estado indica cuántos puntos del nivel de detalle y cuántas nubes ha cambiado la acción, o «La selección no contiene puntos.».
 * **Aislar** termina la herramienta. Las ediciones siguientes se limitan a la región aislada hasta que quitas el aislamiento en [la pestaña Vista aislada](../vista-aislada/README.md).
+* Arrastrar con el botón derecho desplaza la cámara, con la configuración predeterminada del ratón. La herramienta sigue activa.
 * `Esc` sin pausa termina la herramienta.
 * `Ctrl` y la rueda cambian el ángulo de visión de la cámara.
 

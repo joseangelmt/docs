@@ -17,5 +17,5 @@
 | Rueda | Cambia el radio en pasos del 15 %, entre 0,001 y 10.000 unidades de la nube, ambos incluidos. |
 | Botón izquierdo | Pone la selección en pausa. |
 | `Espacio` | Pone la selección en pausa o continúa. |
-| Doble clic con el botón derecho | Sin pausa, cierra la herramienta. |
+| Clic con el botón derecho | Sin pausa, cierra la herramienta. |
 | `Esc` | En pausa, descarta la selección; sin pausa, cierra la herramienta. |

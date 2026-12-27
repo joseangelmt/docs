@@ -22,6 +22,6 @@ Lot Of Points gira el lado largo y el ancho hasta la vertical o hasta el plano h
 | `Mayús` y rueda | En pausa, mueve la cara de la caja que señala el cursor. |
 | `Retroceso` | Sin pausa, quita el último punto marcado y anula los ajustes de las caras. |
 | `Espacio` | Pone la selección en pausa o continúa. |
-| Doble clic con el botón derecho | Sin ningún punto marcado, cierra la herramienta. Con puntos marcados, pone la selección en pausa para mover la vista. |
+| Clic con el botón derecho | Sin ningún punto marcado, cierra la herramienta. Con puntos marcados, pone la selección en pausa para que puedas mover la cámara. |
 | Arrastrar una flecha | En pausa, mueve la cara correspondiente. |
 | `Esc` | Durante el arrastre de una flecha, cancela el arrastre. En pausa, descarta la selección; sin pausa, cierra la herramienta. |

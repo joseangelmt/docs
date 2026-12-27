@@ -1,6 +1,6 @@
 # Plumbed box
 <!-- id: lop.edit.plumbed-box -->
-<!-- origen: 2270b1b90fe04fb8bfa87e0c07b4b3bd561862fe -->
+<!-- origen: 3f98351ee7c1e4fd4a1698a51e857bbc31a2b8d6 -->
 
 **Plumbed box** selects the points inside a box with vertical or horizontal sides. The button is in the **Selection tools** group of the [Selection tab](README.md).
 
@@ -23,6 +23,6 @@ Lot Of Points rotates the long side and the width to the vertical or to the hori
 | `Shift` and wheel | While paused, moves the face of the box pointed at by the cursor. |
 | `Backspace` | Without a pause, removes the last marked point and cancels the face adjustments. |
 | `Space` | Pauses or continues the selection. |
-| Double-click with the right button | With no point marked, closes the tool. With points marked, pauses the selection so you can move the view. |
+| Click with the right button | With no point marked, closes the tool. With points marked, pauses the selection so you can move the camera. |
 | Drag an arrow | While paused, moves the corresponding face. |
 | `Esc` | While dragging an arrow, cancels the drag. While paused, discards the selection; without a pause, closes the tool. |

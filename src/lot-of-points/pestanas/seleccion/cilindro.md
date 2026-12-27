@@ -18,5 +18,5 @@
 | `Mayús` y rueda | Cambia la profundidad en pasos del 15 %, entre 0,01 y 100.000 unidades de la nube, ambos incluidos. |
 | `Ctrl` y rueda | Cambia el ángulo de visión. |
 | `Espacio` | Pone la selección en pausa o continúa. |
-| Doble clic con el botón derecho | Sin pausa, cierra la herramienta. |
+| Clic con el botón derecho | Sin pausa, cierra la herramienta. |
 | `Esc` | En pausa, descarta la selección; sin pausa, cierra la herramienta. |

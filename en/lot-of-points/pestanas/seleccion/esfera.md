@@ -1,6 +1,6 @@
 # Sphere
 <!-- id: lop.edit.sphere -->
-<!-- origen: eaf7b430ae48ce749f6399077a52bdce25c304e4 -->
+<!-- origen: 43ccd361de20880541254c33f0946628e0903d4a -->
 
 **Sphere** selects the points inside a sphere. The button is in the **Selection tools** group of the [Selection tab](README.md).
 
@@ -18,5 +18,5 @@
 | Wheel | Changes the radius in 15 % steps, between 0.001 and 10,000 cloud units, both inclusive. |
 | Left button | Pauses the selection. |
 | `Space` | Pauses or continues the selection. |
-| Double-click with the right button | Without a pause, closes the tool. |
+| Click with the right button | Without a pause, closes the tool. |
 | `Esc` | While paused, discards the selection; without a pause, closes the tool. |

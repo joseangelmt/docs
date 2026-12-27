@@ -1,6 +1,6 @@
 # Box
 <!-- id: lop.edit.box -->
-<!-- origen: 99bfe9fc11c4ace491caaa28f7768ca4fdb27f45 -->
+<!-- origen: dad3e07295fccdba147d78cdf7202b8d3e251174 -->
 
 **Box** selects the points inside a box with any orientation. The button is in the **Selection tools** group of the [Selection tab](README.md).
 
@@ -23,6 +23,6 @@ The status bar states at each moment which point the tool asks for. The viewer s
 | `Shift` and wheel | While paused, moves the face of the box pointed at by the cursor. |
 | `Backspace` | Without a pause, removes the last marked point and cancels the face adjustments. |
 | `Space` | Pauses or continues the selection. |
-| Double-click with the right button | With no point marked, closes the tool. With points marked, pauses the selection so you can move the view. |
+| Click with the right button | With no point marked, closes the tool. With points marked, pauses the selection so you can move the camera. |
 | Drag an arrow | While paused, moves the corresponding face. |
 | `Esc` | While dragging an arrow, cancels the drag. While paused, discards the selection; without a pause, closes the tool. |
