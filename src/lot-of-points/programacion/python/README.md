@@ -32,7 +32,8 @@ print(lop.viewer.Domain.Max.Z)
 
 Al pulsar **Ejecutar**, el programa limpia **Salida**. Si el contenido del panel está oculto cuando recibe
 una escritura, su pestaña parpadea hasta que el usuario muestra el panel **Salida**. El panel recibe la salida de `print`,
-las escrituras en `sys.stdout` y `sys.stderr`, y los errores. Los errores del guion del editor muestran
+las escrituras en `sys.stdout` y `sys.stderr`, y los errores. La pestaña parpadea en rojo si el panel recibe
+un error o una escritura en `sys.stderr`. Los errores del guion del editor muestran
 su tipo y mensaje, sin la traza de llamadas.
 
 El intérprete se inicia cuando el programa necesita ejecutar Python. El guion del editor trabaja en un hilo

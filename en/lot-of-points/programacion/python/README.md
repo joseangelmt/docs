@@ -1,6 +1,6 @@
 # Python
 <!-- id: lot-of-points-python -->
-<!-- origen: e03902b701afbddf49a7b686f758da85a2f21dd4 -->
+<!-- origen: bfabd6509ccf3ab456b1abfaf9214cd92a483c35 -->
 
 The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host`.
 
@@ -27,7 +27,7 @@ print(lop.viewer.Domain.Max.Z)
 | **Run** | Runs the editor text. |
 | **Stop** | Requests interruption of the running script. |
 
-Clicking **Run** clears **Output**. If the panel contents are hidden when it receives a write, its tab flashes until the user shows **Output**. The panel receives `print` output, writes to `sys.stdout` and `sys.stderr`, and errors. Editor script errors show their type and message, without the call stack.
+Clicking **Run** clears **Output**. If the panel contents are hidden when it receives a write, its tab flashes until the user shows **Output**. The panel receives `print` output, writes to `sys.stdout` and `sys.stderr`, and errors. The tab flashes red if the panel receives an error or a write to `sys.stderr`. Editor script errors show their type and message, without the call stack.
 
 The interpreter starts when the program needs to run Python. The editor script works on a background thread; `lop.viewer` and `lop.run_command` marshal calls to the interface thread. One script can run in the panel, and **Run** is disabled during execution.
 

@@ -1,6 +1,6 @@
 # Tile-based algorithms
 <!-- id: lot-of-points-algoritmos -->
-<!-- origen: 41392bd798c018f29db049b4ef6c1f33821de337 -->
+<!-- origen: baa6768dd25ca640b3d8fa523486e8e7f7ea5e87 -->
 
 Extension commands can process clouds by tiles using `process_tiles`. The command chooses the clouds and options; Lot Of Points prepares the tiles, calls the `process_tile` function to process each tile, and records the classification and deletion changes committed by the calculation.
 
@@ -29,7 +29,7 @@ The [extension manager](../gestor-de-extensiones.md) lets you enable or disable 
 
 The command reads parameters when execution starts. Its button stays pressed while it is active. If the command declares requirements, the program disables its button when they are not met. **Information** requires an open cloud; both classification commands require a cloud with an edit log and original-file indices.
 
-During `process_tiles`, the program shows progress over the view with the message “*command*: *percentage*. Esc to cancel.” The viewer displays classes and deletions as tiles are processed. If the contents of **Output** are hidden when the command writes, its tab flashes until the user shows the panel. Each command determines its summary messages.
+During `process_tiles`, the program shows progress over the view with the message “*command*: *percentage*. Esc to cancel.” The viewer displays classes and deletions as tiles are processed. If the contents of **Output** are hidden when the command writes text to the panel, its tab flashes until the user shows the panel. If the command ends with an error, the tab flashes red. Each command determines its summary messages.
 
 ## Which clouds an algorithm processes
 

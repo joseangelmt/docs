@@ -39,8 +39,9 @@ registro de ediciones e índices del archivo original.
 
 Durante `process_tiles`, el programa muestra el progreso sobre la vista con el mensaje
 «*comando*: *porcentaje*. Esc para cancelar.». El visor muestra las clases y los borrados a medida que
-se procesan las teselas. Si el contenido de **Salida** está oculto cuando el comando escribe,
-su pestaña parpadea hasta que el usuario muestra el panel.
+se procesan las teselas. Si el contenido de **Salida** está oculto cuando el comando escribe texto en
+el panel, su pestaña parpadea hasta que el usuario muestra el panel. Si el comando termina con un error, la pestaña
+parpadea en rojo.
 Cada comando determina los mensajes de su resumen.
 
 ## Qué nubes procesa un algoritmo
