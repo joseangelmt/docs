@@ -49,6 +49,21 @@ o si la hora estimada del servidor es anterior en más de 5 minutos a la hora m�
 Si se corrige un error de más de 5 minutos que tenía el reloj de Windows al recibir la credencial, la autorización
 puede seguir requiriendo sincronizar la hora con el servidor del sistema de licenciamiento hasta la siguiente renovación de la credencial.
 
+## Crear un ticket de soporte técnico
+
+1. Abre **Configuración** > **Acerca de** y anota la versión de Lot Of Points.
+2. Pulsa el botón **Crear un ticket de soporte técnico** de la barra de título, a la izquierda del botón «?».
+   Lot Of Points abre en el navegador la página de lotofpoints.xyz para crear tickets.
+3. Inicia sesión con tu cuenta de lotofpoints.xyz, si la página te lo pide.
+4. Elige en la lista **Lot Of Points** o la extensión que tiene el problema. Digi21 responde los tickets de Lot Of Points;
+   el desarrollador de una extensión responde los tickets de esa extensión.
+5. Escribe el asunto, describe el problema e indica la versión de Lot Of Points. Puedes adjuntar capturas de pantalla y los archivos
+   con los que falla el programa.
+6. Crea el ticket con el botón del final del formulario.
+
+El cuadro de comandos también contiene **Crear un ticket de soporte técnico**. El menú del visor de realidad virtual no contiene
+**Crear un ticket de soporte técnico**. Si Windows no puede abrir el navegador, Lot Of Points muestra la dirección de la página.
+
 ## Acerca de
 
 **Acerca de**, en **Configuración**, muestra la versión del conjunto de datos EPSG

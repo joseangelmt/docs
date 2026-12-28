@@ -1,6 +1,6 @@
 # Lot Of Points
 <!-- id: lot-of-points -->
-<!-- origen: 1cda914abb0a1078790f560be6e44695f7c089d1 -->
+<!-- origen: 4f4a535a2dbbbc123b1b7f4e72a0ecdf61a2f3c0 -->
 
 ![Lot Of Points icon](../images/lot-of-points-icono.png){width=128}
 
@@ -23,6 +23,17 @@ The page shows the authorization status, key provider and each module's license 
 The program saves the authorization credential in `%LOCALAPPDATA%\lop\argos\token.jwt` and uses `reloj.json` to store the signed time record. The credential expires at the end of the license revalidation period, 30 days by default. Its expiration date determines how long the program can be used offline. The program requests renewal when less than a third of the credential's validity period remains. If the credential has expired or time must be synchronized with the licensing server, the program retries renewal every 5 minutes.
 
 Authorization requires time synchronization with the licensing server if there is no valid time record or if the estimated server time is more than 5 minutes earlier than the stored minimum time. If a Windows clock error of more than 5 minutes present when the credential was received is corrected, authorization may continue to require time synchronization with the licensing server until the next credential renewal.
+
+## Create a support ticket
+
+1. Open **Settings** > **About** and note the Lot Of Points version.
+2. Click the **Create support ticket** button on the title bar, to the left of the “?” button. Lot Of Points opens the lotofpoints.xyz page for creating tickets in the browser.
+3. Sign in with your lotofpoints.xyz account if the page prompts you to.
+4. In the list, choose **Lot Of Points** or the extension that has the problem. Digi21 answers Lot Of Points tickets; the developer of an extension answers the tickets for that extension.
+5. Enter the subject, describe the problem and include the Lot Of Points version. You can attach screenshots and the files with which the program fails.
+6. Create the ticket with the button at the end of the form.
+
+The command box also contains **Create support ticket**. The virtual reality headset menu does not contain **Create support ticket**. If Windows cannot open the browser, Lot Of Points shows the page address.
 
 ## About
 
