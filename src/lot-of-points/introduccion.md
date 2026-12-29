@@ -331,6 +331,20 @@ una rejilla que no está instalada, lop la descarga.
 Una exportación de un archivo LAS o LAZ local a LAS o LAZ conserva el formato de punto, los bytes extra y los registros de
 longitud variable (VLR, *variable length records*) del original.
 
+Al exportar a E57 un archivo E57 local, el archivo de salida contiene también las imágenes del original (panorámicas
+esféricas y caras de cubo), sin volver a comprimirlas. lop transforma la posición y la orientación de cada imagen igual
+que los puntos, también si la exportación cambia el sistema de referencia.
+
+La exportación no escribe las imágenes en estos casos:
+
+- El formato de salida es LAS o LAZ.
+- El original no es un archivo E57.
+- lop exporta la nube desde su nivel de detalle, como ocurre con las nubes remotas.
+- El cambio de sistema de referencia no conserva los ángulos: el destino es geográfico (coordenadas en grados), el origen o
+  el destino es geocéntrico, o el destino usa una unidad en X e Y y otra en Z.
+
+Si la nube tiene imágenes esféricas y la exportación no las escribe, el panel **Salida** muestra un aviso con el motivo.
+
 Al reproyectar a LAS o LAZ, lop elige automáticamente la escala de cada eje. Si el sistema de destino usa la misma unidad
 que el de origen, parte de la escala del original; si usa otra unidad (grados o pies), parte de la mayor potencia de diez
 que no supera la escala del original convertida a esa unidad: 1e-9 grados para una escala de 0,001 m. En los dos casos,

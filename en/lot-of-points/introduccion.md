@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: 6f14cd2c9da47f42fbfec98c36b5ca7269072bed -->
+<!-- origen: 0e251dc8ee949618e1cbe3a5948e31acfa42a0e2 -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -185,6 +185,17 @@ The **Change…** selector accepts projected, geographic and foot-based systems,
 If the target reference system is not equivalent to the source system, lop reprojects every written coordinate, including those of added points, and the file declares the target system. For example, a cloud in ETRS89 / UTM zone 29N (EPSG:25829) can be exported to ETRS89 / UTM zone 30N (EPSG:25830). If there are several transformation operations (for example, from ED50 to ETRS89), lop shows the list with the most accurate first and those of unknown accuracy last. If the chosen operation needs a grid file that is not installed, lop downloads it.
 
 Exporting a local LAS or LAZ file to LAS or LAZ keeps the original's point format, extra bytes and variable length records (VLR).
+
+When you export a local E57 file to E57, the output file also contains the original's images (spherical panoramas and cube faces), without recompressing them. lop transforms the position and orientation of each image in the same way as the points, also if the export changes the reference system.
+
+The export does not write the images in these cases:
+
+- The output format is LAS or LAZ.
+- The original is not an E57 file.
+- lop exports the cloud from its level of detail, as it does with remote clouds.
+- The change of reference system does not preserve angles: the target is geographic (coordinates in degrees), the source or the target is geocentric, or the target uses one unit in X and Y and another in Z.
+
+If the cloud has spherical images and the export does not write them, the **Output** panel shows a warning with the reason.
 
 When reprojecting to LAS or LAZ, lop automatically chooses the scale of each axis. If the target system uses the same unit as the source system, lop starts from the original's scale; if it uses another unit (degrees or feet), lop starts from the largest power of ten that does not exceed the original's scale converted to that unit: 1e-9 degrees for a scale of 0.001 m. In both cases, lop multiplies the scale by 10 until all points fit in the 32-bit integers of the LAS format.
 
