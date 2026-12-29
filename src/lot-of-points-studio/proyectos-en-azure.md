@@ -55,7 +55,8 @@ que Studio elimine la caché local.
 
 Al publicar una nube por primera vez, su nombre y la dirección de sus archivos se forman a partir del nombre del
 original sin su extensión. Volver a publicar en esa misma dirección sustituye los datos de la nube y conserva el
-nombre visible asignado a la nube en Studio. Si una nube nueva tiene una dirección distinta y su nombre visible
+nombre visible asignado a la nube en Studio, su [propietario](#indicar-el-propietario-de-una-nube) y la dirección
+de la página web del propietario. Si una nube nueva tiene una dirección distinta y su nombre visible
 ya está ocupado, Studio añade « (2)», « (3)» y los números siguientes hasta obtener un nombre libre.
 La coincidencia de nombres no sustituye una nube cuya dirección sea distinta.
 Para publicar dos nubes distintas en un mismo proyecto, utiliza nombres de archivo distintos, aunque procedan
@@ -91,6 +92,30 @@ El catálogo guarda el nombre visible del proyecto en el campo `name`.
 Si un catálogo carece de ese campo, Studio muestra el nombre del archivo del catálogo.
 Lot Of Points utiliza también el nombre visible del proyecto al incorporar sus nubes al panel **Capas**.
 Un catálogo ya abierto conserva el nombre hasta que el usuario cierra ese catálogo y lo abre otra vez.
+
+## Indicar el propietario de una nube
+
+Lot Of Points muestra el propietario de una nube publicada junto a la nube y en la información de la capa. Si
+indicas la dirección de la página web del propietario, Lot Of Points muestra además un enlace a esa página. Lot Of Points
+muestra el propietario y el enlace a partir de la versión 1.0.35; las versiones anteriores no los muestran.
+
+El botón de propietario aparece, como los demás botones de la fila de una nube, solo si has configurado la URL con
+SAS de escritura.
+
+1. Selecciona en **Proyectos** el proyecto que contiene la nube.
+2. Pulsa en la fila de la nube el botón **Propietario de la nube**, que tiene el icono de una persona y está entre
+   el lápiz y el botón que permite exportar la nube.
+3. Escribe el nombre en **Propietario**, con un máximo de 100 caracteres y sin saltos de línea.
+4. Opcionalmente, escribe la dirección en **Página web del propietario (opcional)**. La dirección tiene que empezar
+   por `https://` y admite hasta 2.048 caracteres. No puedes guardar la dirección de la página sin
+   escribir el propietario.
+5. Pulsa **Guardar**. Para cerrar el cuadro sin guardar los cambios, pulsa **Cancelar**.
+
+Para quitar el propietario, vacía las dos casillas y pulsa **Guardar**.
+
+La fila de la nube muestra `Propietario: <nombre>` debajo del resumen. Studio guarda el nombre del
+propietario en el campo `owner` de la entrada de la nube en el catálogo, y la dirección de la página web en el campo
+`ownerUrl`, por lo que no hace falta volver a publicar los archivos.
 
 ## Qué ocurre con la caché local
 

@@ -1,6 +1,6 @@
 # Projects in Azure
 <!-- id: lot-of-points-studio-proyectos-en-azure -->
-<!-- origen: 0d3bf9002ae174cdd497c662bd9bdd1cee047b51 -->
+<!-- origen: d682c2cd41baeca7280ac38ae41dd97cee8bf7f2 -->
 
 A project groups clouds to publish together in Azure. Studio maintains a content catalog; Lot Of Points uses it to open project clouds and read them as needed.
 
@@ -32,7 +32,7 @@ Studio prepares the level of detail or reuses a cache, then enters **Uploading t
 
 Studio publishes `<nombre>.prj` before the index when it exists in the cache. If absent, Studio deletes the previously published `.prj` for that cloud. Publication finishes before local-cache deletion.
 
-On first publication, the cloud name and file URLs derive from the original filename without extension. Republishing to that URL replaces cloud data and preserves the display name assigned in Studio. For a new cloud with a different URL and an occupied display name, Studio adds “ (2)”, “ (3)” and subsequent numbers until a name is free. Matching names do not replace a cloud with a different URL. To publish two different clouds in one project, use different filenames even from different folders; filename determines publication URL.
+On first publication, the cloud name and file URLs derive from the original filename without extension. Republishing to that URL replaces cloud data and preserves the display name assigned in Studio, the cloud's [owner](#set-the-owner-of-a-cloud) and the address of the owner's web page. For a new cloud with a different URL and an occupied display name, Studio adds “ (2)”, “ (3)” and subsequent numbers until a name is free. Matching names do not replace a cloud with a different URL. To publish two different clouds in one project, use different filenames even from different folders; filename determines publication URL.
 
 Once published, access the cloud through the [project link](compartir-proyectos.md). No manual file copy to the viewer's computer is needed.
 
@@ -51,6 +51,22 @@ The picker preselects the first saved system among selected clouds in list order
 Click **Rename project** to change the selected project's name, enter the new name and confirm with **Rename**. Use a cloud row's pencil to change its name. Names must be nonempty and not match another project in the container or another cloud in the same project. Duplicate checks are case-insensitive.
 
 Only the displayed name changes. Catalog and cloud URLs retain their values, so shared links remain valid without republication. The catalog stores the project display name in `name`. If absent, Studio shows the catalog filename. Lot Of Points also uses the display name when adding project clouds to **Layers**. An open catalog retains its name until closed and reopened.
+
+## Set the owner of a cloud
+
+Lot Of Points shows the owner of a published cloud next to the cloud and in the layer information. If you enter the address of the owner's web page, Lot Of Points also shows a link to that page. Lot Of Points 1.0.35 and later versions show the owner and the link; earlier versions do not show them.
+
+Like the other buttons in a cloud row, the owner button appears only if you have configured the write-SAS URL.
+
+1. In **Projects**, select the project that contains the cloud.
+2. In the cloud row, click the **Cloud owner** button, which has a person icon and is between the pencil and the button that allows the cloud to be exported.
+3. Enter the name in **Owner**, with up to 100 characters and no line breaks.
+4. Optionally, enter the address in **Owner's web page (optional)**. The address must start with `https://` and can have up to 2,048 characters. You cannot save the page address without entering the owner.
+5. Click **Save**. To close the dialog box without saving changes, click **Cancel**.
+
+To remove the owner, clear both boxes and click **Save**.
+
+The cloud row shows `Owner: <name>` below the summary. Studio stores the owner's name in the `owner` field of the cloud's catalog entry and the web page address in the `ownerUrl` field, so you do not need to republish the files.
 
 ## Local cache behavior
 
