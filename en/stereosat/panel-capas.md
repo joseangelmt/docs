@@ -1,8 +1,8 @@
 # “Layers” panel
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-The “Layers” panel contains loaded images and [digital surface
+The “Layers” panel contains loaded images, [vector layers](capas-de-vectores.md), and [digital surface
 models](modelos-digitales-de-superficies.md) (DSMs, grids of heights). Use it to choose which image
 each eye sees.
 
@@ -12,7 +12,7 @@ each eye sees.
 
 | Button | Action |
 |---|---|
-| “Add images…” | Opens files from your computer (see [Opening images](abrir-imagenes.md)) |
+| “Add files…” | Opens images, DSMs, and vector files from your computer (see [Opening images](abrir-imagenes.md) and [Vector layers](capas-de-vectores.md)) |
 | “Add from URL…” (cloud icon) | Opens images from an Azure Blob Storage container |
 
 ## Image row
@@ -75,5 +75,5 @@ on screen using the [“Bands”](pestana-inicio/imagen.md) button.
 
 ## DSM row
 
-DSMs appear below the images, in the order they were loaded. Each row shows the name, size in
+DSMs appear below the images and the vector layers, in the order they were loaded. Each row shows the name, size in
 cells, cell side length in meters, and the “×” (“Remove DSM”) button. StereoSat does not render DSMs.

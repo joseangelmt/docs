@@ -31,7 +31,7 @@ Ese fichero lo escribe el [ajuste en bloque de RPC](extensiones/ajuste-en-bloque
 
 ## Abrir ficheros de tu equipo
 
-1. Pulsa «Añadir imágenes…» en el panel «Capas».
+1. Pulsa «Añadir ficheros…» en el panel «Capas».
 2. Selecciona uno o varios ficheros.
 3. Pulsa «Abrir» en el selector de ficheros.
 
@@ -46,12 +46,13 @@ Si ya se ve una imagen o un par, StereoSat no cambia lo que estás viendo: añad
 lista del panel «Capas». Para verlas, usa los botones de su fila (ver [Panel «Capas»](panel-capas.md)).
 
 El comando «Abrir imagen…» del [cuadro de comandos](cuadro-de-comandos.md) abre el mismo selector de ficheros
-que «Añadir imágenes…».
+que «Añadir ficheros…».
 El comando «Abrir par estereoscópico…» pide dos ficheros, uno detrás de otro: primero la imagen izquierda y
 después la derecha.
 
 Un fichero TIFF local con una sola banda de coma flotante de 32 bits se carga como
-[modelo digital de superficies](modelos-digitales-de-superficies.md), no como imagen.
+[modelo digital de superficies](modelos-digitales-de-superficies.md), no como imagen. Un GeoPackage (.gpkg) se carga como
+[capas de vectores](capas-de-vectores.md).
 
 ## Convertir un TIFF en tiras
 

@@ -1,6 +1,6 @@
 # Geoid
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 The "Geoid" section downloads the EGM2008 geoid grid. The geoid is the reference surface for
 orthometric heights (those used on maps), and EGM2008 is the Earth Gravitational Model 2008 from the
@@ -11,6 +11,7 @@ The grid is required to:
 
 - display the cursor's EGM2008 height (see ["Coordinates"](coordenadas.md));
 - use a [digital surface model](../modelos-digitales-de-superficies.md) (DSM) with EGM2008 heights;
+- draw [vector layers](../capas-de-vectores.md) with EGM2008 heights;
 - enter EGM2008 heights in "Go to coordinates" and in the points file for RPC
   (rational polynomial coefficients) block adjustment.
 

@@ -17,7 +17,7 @@ correcta y las extensiones los usan para calcular ortofotos. StereoSat no dibuja
 
 ## Cargar un MDS
 
-1. Pulsa «Añadir imágenes…» en el [panel «Capas»](panel-capas.md).
+1. Pulsa «Añadir ficheros…» en el [panel «Capas»](panel-capas.md).
 2. Selecciona el fichero del MDS. Puedes seleccionar a la vez imágenes y MDS.
 
 El MDS aparece debajo de las imágenes. Para quitarlo, pulsa el botón «×» de su fila.

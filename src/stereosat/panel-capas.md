@@ -1,9 +1,9 @@
 # Panel «Capas»
 <!-- id: stereosat.panel.layers -->
 
-El panel «Capas» contiene las imágenes cargadas y los [modelos digitales de
-superficies](modelos-digitales-de-superficies.md) (MDS, rejillas de alturas). En él eliges qué imagen ve
-cada ojo.
+El panel «Capas» contiene las imágenes cargadas, las [capas de vectores](capas-de-vectores.md) y los
+[modelos digitales de superficies](modelos-digitales-de-superficies.md) (MDS, rejillas de alturas). En este
+panel eliges qué imagen ve cada ojo.
 
 ![Panel «Capas» con las imágenes izquierda y derecha marcadas, una tercera imagen sin marcar y un MDS](../images/stereosat-capas.png)
 
@@ -11,7 +11,7 @@ cada ojo.
 
 | Botón | Acción |
 |---|---|
-| «Añadir imágenes…» | Abre ficheros de tu equipo (ver [Abrir imágenes](abrir-imagenes.md)) |
+| «Añadir ficheros…» | Abre imágenes, MDS y ficheros de vectores de tu equipo (ver [Abrir imágenes](abrir-imagenes.md) y [Capas de vectores](capas-de-vectores.md)) |
 | «Añadir desde una URL…» (icono de nube) | Abre imágenes de un contenedor de Azure Blob Storage |
 
 ## Fila de una imagen
@@ -74,5 +74,5 @@ pantalla se eligen en el botón [«Bandas»](pestana-inicio/imagen.md).
 
 ## Fila de un MDS
 
-Los MDS aparecen debajo de las imágenes, en el orden de carga. Cada fila muestra el nombre, el tamaño en
+Los MDS aparecen debajo de las imágenes y de las capas de vectores, en el orden de carga. Cada fila muestra el nombre, el tamaño en
 celdas, el lado de la celda en metros y el botón «×» («Quitar el MDS»). StereoSat no dibuja los MDS.

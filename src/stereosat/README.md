@@ -24,7 +24,7 @@ StereoSat usa el idioma de Windows y, si ese idioma no es uno de los nueve, usa 
 |---|---|---|
 | Ribbon (cinta de opciones) | La pestaña «Inicio» y las pestañas de las extensiones instaladas | [Pestaña «Inicio»](pestana-inicio/README.md) |
 | Barra de título | El botón «Crear un ticket de soporte técnico», el botón «Ver el tutorial», con un signo de interrogación, y el botón «Configuración», con un engranaje | [Configuración](configuracion/README.md) |
-| Panel «Capas» | Las imágenes y los modelos digitales de superficies cargados | [Panel «Capas»](panel-capas.md) |
+| Panel «Capas» | Las imágenes, las capas de vectores y los modelos digitales de superficies cargados | [Panel «Capas»](panel-capas.md) |
 | Zona de la imagen, en el centro | La imagen o el par, y las coordenadas del cursor | [Primeros pasos](primeros-pasos.md) |
 | Panel «Tareas en segundo plano» | El progreso de las conversiones, las descargas y los cálculos | [Tareas en segundo plano](tareas-en-segundo-plano.md) |
 | Panel «Tienda» | La instalación de extensiones | [Tienda](tienda.md) |
@@ -56,6 +56,7 @@ de la barra de título, a la izquierda del signo de interrogación. Los pasos es
 - [Abrir imágenes](abrir-imagenes.md)
 - [Panel «Capas»](panel-capas.md)
 - [Modelos digitales de superficies](modelos-digitales-de-superficies.md)
+- [Capas de vectores](capas-de-vectores.md)
 - [Pestaña «Inicio»](pestana-inicio/README.md)
 - [Cuadro de comandos](cuadro-de-comandos.md)
 - [Tareas en segundo plano](tareas-en-segundo-plano.md)

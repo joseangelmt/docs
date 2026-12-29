@@ -1,0 +1,166 @@
+# Vector layers
+<!-- id: stereosat.panel.layers.vectors -->
+<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+
+StereoSat draws the geometries of a GeoPackage (`.gpkg` file) over the stereo pair. StereoSat does not
+modify the file. Each geometry table of the file is a layer of the [“Layers” panel](panel-capas.md).
+
+## Load a GeoPackage
+
+1. Click “Add files…” in the “Layers” panel.
+2. Select the `.gpkg` file. You can select images, digital surface models, and GeoPackages at the same time.
+3. Click “Open” in the file picker.
+
+StereoSat loads all the layers of the file, without asking which ones. The first 20 are shown and the others
+remain hidden; to see them, select their checkbox or click “All” (see
+[Search layers and show or hide them all at once](#search-layers-and-show-or-hide-them-all-at-once)). A file
+that already has layers in the panel is not loaded again. Without an open pair, the layers are loaded and are
+not drawn.
+
+StereoSat draws points, lines, and polygon outlines, without the fill of the polygons. StereoSat omits
+curves, curved surfaces, triangles, and triangulated irregular networks.
+
+Each layer needs a coordinate reference system (CRS) that StereoSat supports. StereoSat does not load layers
+without a supported CRS and shows the “The vectors could not be loaded” dialog with the reason.
+
+## Where the height of each point comes from
+
+To draw a point in stereo, StereoSat needs its height. The height comes from the file (Z coordinate) or from
+the terrain.
+
+| The file | Height that StereoSat uses |
+|---|---|
+| Has Z and declares ellipsoidal heights (measured above the ellipsoid) | The Z of the file |
+| Has Z and declares EGM2008 heights (referenced to the geoid of the Earth Gravitational Model 2008) | The Z of the file |
+| Has Z and does not declare its vertical system | The one you choose in the “What heights does this file have?” dialog: the Z of the file or the terrain height |
+| Has no Z, or does not declare its vertical system and all its Z values are 0 | The terrain height |
+| Declares a vertical system that is neither ellipsoidal nor EGM2008 | The terrain height; the row shows “vertical system of the file not supported” |
+
+### File with Z and without a vertical system
+
+StereoSat shows the “What heights does this file have?” dialog once per file. Choose an answer and click
+“OK”. If you click “Cancel”, StereoSat does not load any layer of the file.
+
+| Answer | When to choose it |
+|---|---|
+| “Ellipsoidal heights” (selected when the dialog opens) | The Z values are measured above the ellipsoid, like the heights of the rational polynomial coefficients (RPC) of the images, or those of a GNSS (satellite navigation) receiver without a geoid correction |
+| “Heights above sea level (EGM2008)” | The Z values are heights above sea level, like those of maps |
+| “Do not use the heights of the file: use those of the terrain” | You do not know the system of the Z values, or the Z values are not reliable |
+
+### Change the heights of a layer
+
+1. Right-click the layer row.
+2. Select “Heights”.
+3. Choose “From the file: ellipsoidal”, “From the file: EGM2008”, or “From the terrain”. The first two
+   options do not appear for a layer without Z, or for a layer without a vertical system whose Z values are
+   all 0.
+
+EGM2008 heights need the geoid grid (933 MB). If the grid is not downloaded, StereoSat shows the “EGM2008
+geoid grid not downloaded” dialog, which offers to download it. You can also download the grid in the
+[“Geoid”](configuracion/geoide.md) section of Settings.
+
+### Terrain heights
+
+When a layer uses terrain heights, StereoSat calculates the height of each point as follows:
+
+1. StereoSat takes the height of the first loaded
+   [digital surface model](modelos-digitales-de-superficies.md) (DSM, a grid of heights) that has a height at
+   that point.
+2. Where no DSM has a height, StereoSat calculates the height by image matching, that is, by finding the same
+   terrain detail in both images.
+
+Image matching can take several minutes. The layer appears in parts and the row shows the progress: “computing heights… N %”.
+StereoSat computes the layers one at a time; the waiting layers show “waiting to compute heights…”. To use the
+heights of a DSM without waiting for image matching, load a DSM of the area: StereoSat uses its heights. Where
+StereoSat obtains no height, the line is interrupted.
+
+When image matching starts, StereoSat shows the “Computing the heights of the vectors” message at most once
+per loaded file:
+
+> StereoSat is computing, from the two images, the heights of “file name” that no loaded DSM provides. The vectors appear gradually. If you load a DSM of the area, StereoSat uses its heights instead.
+
+Close the message with “×”.
+
+## Search layers and show or hide them all at once
+
+Above the list of layers there is a search box and two buttons:
+
+| Item | Action |
+|---|---|
+| “Search layers” | Keeps in the list only the layers whose name contains the text you type, ignoring case and accents. Searching does not show or hide any layer in the image |
+| “All” | Shows all the layers that are in the list |
+| “None” | Hides all the layers that are in the list |
+
+“All” and “None” do not change the layers that the search has left out of the list. For example, to see only
+the contour lines:
+
+1. Clear the text in “Search layers” and click “None”.
+2. In “Search layers”, type part of the name of the contour layers, such as `contour`.
+3. Click “All”.
+
+To see the complete list again, clear the text in the box.
+
+## Layer row
+
+The layers appear below the images and above the DSMs, in the order they were loaded. The first layer of the
+list is drawn on top of the others.
+
+| Item | Action |
+|---|---|
+| Checkbox (“Show or hide the layer”) | Shows or hides the layer; the layer remains loaded |
+| Color square (“Layer color”) | Opens the color picker |
+| Name | Name of the GeoPackage table. Hover over the name to see the file path, the CRS, the number of features, and the number of vertices without height. If StereoSat chose among several datum (geodetic reference system) transformations, the chosen one is also shown |
+| Status | Number of features, CRS, type of heights, and progress of the computation or reason why the layer is not drawn |
+| “×” (“Remove layer”) | Removes the layer; does not delete the file |
+| Context menu: “Zoom to layer” | Fits the view to the layer; enabled when the layer is computed and has some part inside the pair |
+| Context menu: “Color…” | Opens the color picker |
+| Context menu: “Heights” | Chooses where the heights used to draw the layer come from |
+| Context menu: “Remove all layers of this file” | Removes the layers of the same GeoPackage |
+| Double-click on the row | Runs “Zoom to layer” |
+
+StereoSat does not save the visibility, the color, or the chosen heights when you close it.
+
+## Color and thickness
+
+StereoSat takes the color, the line thickness, and the point size from the default style that the GeoPackage
+stores for the layer (`layer_styles` table, in SLD, Styled Layer Descriptor, format). If the file does not
+specify a color, StereoSat assigns one of five colors. If the file does not specify the thickness or the size
+in pixels, StereoSat uses lines of 2 pixels and points of 7 pixels. The line thickness ranges from 1 to 10
+pixels and the point size from 3 to 32 pixels, both limits included.
+
+To change the color, click the color square of the row and choose another one. You cannot change the
+thickness in StereoSat.
+
+With the “Anaglyph” layout, StereoSat draws the red and green components of the color for the left eye and
+the green and blue components for the right eye. Pure red is drawn only for the left eye, and pure blue only
+for the right eye. White is drawn for both eyes.
+
+## If the layer is not visible
+
+Make sure the layer checkbox is selected and read the status of its row. If the layer is not in the list,
+clear the text in “Search layers”.
+
+| Row status | Cause | Solution |
+|---|---|---|
+| “needs a stereo pair” | No pair is open | Open a pair (see [“Layers” panel](panel-capas.md)) |
+| “waiting…”, “reading…”, “computing… N %”, or “computing heights… N %” | StereoSat has not finished reading or computing the layer | Wait |
+| “outside the pair” | The layer has no geometries in the area of the images | Open a pair of the area of the layer, or check the CRS of the file |
+| “no heights: load a DSM” | The layer needs terrain heights and StereoSat cannot obtain them | Load a DSM of the area |
+| “heights not compatible with the pair” | StereoSat cannot convert the heights to the vertical system of the pair | Choose “From the terrain” in “Heights” |
+| “grid not downloaded” | The layer uses EGM2008 heights and the geoid grid is missing | Download the grid in [“Geoid”](configuracion/geoide.md) |
+| “could not be calculated” | The computation of the layer failed | Hover over the row to read the detail |
+| “not drawn: vector limit reached” | The visible layers exceed the maximum number of segments that StereoSat draws | Hide or remove other layers |
+
+The row can also show “partially drawn: vector limit reached”, “partially drawn: not enough graphics memory”,
+“N features omitted” (geometries that StereoSat cannot read or does not support), and “N vertices without
+height”.
+
+Problems with the file do not appear in the row, but in the “The vectors could not be loaded” dialog:
+
+| Reason in the dialog | Solution |
+|---|---|
+| “is locked by another program” | Close that program or wait for it to finish, and add the file again |
+| “it does not define its coordinate reference system” | Assign a CRS to the layer with the program that created the file |
+| “its coordinate reference system is not supported” | Convert the layer to a CRS that StereoSat supports |
+| “is not a GeoPackage”, “can't be opened as a GeoPackage”, or “can't be read” | Check that the file is a GeoPackage and that you have permission to read it |
+| “has no vector layers” | Choose a file with geometry tables |

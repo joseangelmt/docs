@@ -1,6 +1,6 @@
 # Opening images
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat opens images from your computer and from an Azure Blob Storage container (file storage in
 Microsoft's cloud). Each image you open appears in the [“Layers” panel](panel-capas.md).
@@ -32,7 +32,7 @@ This file is written by [RPC block adjustment](extensiones/ajuste-en-bloque-de-r
 
 ## Open files from your computer
 
-1. Click “Add images…” in the “Layers” panel.
+1. Click “Add files…” in the “Layers” panel.
 2. Select one or more files.
 3. Click “Open” in the file picker.
 
@@ -46,12 +46,13 @@ If no image is currently displayed in the center of the window:
 If an image or stereo pair is already displayed, StereoSat keeps the current view and adds the new images to the
 list in the “Layers” panel. To view them, use the buttons in their rows (see [“Layers” panel](panel-capas.md)).
 
-The “Open image…” command in the [command box](cuadro-de-comandos.md) opens the same file picker as “Add images…”.
+The “Open image…” command in the [command box](cuadro-de-comandos.md) opens the same file picker as “Add files…”.
 The “Open stereo pair…” command asks for two files, one after the other: first the left image and
 then the right image.
 
 A local TIFF file with a single 32-bit floating-point band is loaded as a
-[digital surface model](modelos-digitales-de-superficies.md), rather than an image.
+[digital surface model](modelos-digitales-de-superficies.md), rather than an image. A GeoPackage (`.gpkg`) is loaded as
+[vector layers](capas-de-vectores.md).
 
 ## Convert a striped TIFF
 

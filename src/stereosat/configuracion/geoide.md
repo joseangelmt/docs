@@ -10,6 +10,7 @@ La malla es necesaria para:
 
 - mostrar la altura EGM2008 del cursor (ver [«Coordenadas»](coordenadas.md));
 - usar un [modelo digital de superficies](../modelos-digitales-de-superficies.md) (MDS) con alturas EGM2008;
+- dibujar las [capas de vectores](../capas-de-vectores.md) con alturas EGM2008;
 - escribir alturas EGM2008 en «Ir a coordenadas» y en el archivo de puntos del ajuste en bloque de RPC
   (coeficientes polinómicos racionales).
 

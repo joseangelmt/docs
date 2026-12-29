@@ -3068,6 +3068,7 @@
   * [Abrir imágenes](stereosat/abrir-imagenes.md)
   * [Panel «Capas»](stereosat/panel-capas.md)
   * [Modelos digitales de superficies](stereosat/modelos-digitales-de-superficies.md)
+  * [Capas de vectores](stereosat/capas-de-vectores.md)
   * [Pestaña «Inicio»](stereosat/pestana-inicio/README.md)
     * [Ratón](stereosat/pestana-inicio/raton.md)
     * [Zoom](stereosat/pestana-inicio/zoom.md)

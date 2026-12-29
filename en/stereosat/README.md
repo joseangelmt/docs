@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat is a free viewer for stereo pairs of satellite images for Windows. A stereo pair consists of
 two images of the same terrain taken from different positions. StereoSat reads the rational polynomial
@@ -25,7 +25,7 @@ StereoSat uses the Windows language and defaults to English if that language is 
 |---|---|---|
 | Ribbon | The “Home” tab and tabs for installed extensions | [“Home” tab](pestana-inicio/README.md) |
 | Title bar | The “Create support ticket” button, the “Show the tutorial” button with a question mark, and the “Settings” button with a gear icon | [Settings](configuracion/README.md) |
-| “Layers” panel | Loaded images and digital surface models | [“Layers” panel](panel-capas.md) |
+| “Layers” panel | Loaded images, vector layers, and digital surface models | [“Layers” panel](panel-capas.md) |
 | Image area, in the center | The image or stereo pair, and the cursor coordinates | [Getting started](primeros-pasos.md) |
 | “Background tasks” panel | Progress of conversions, downloads, and calculations | [Background tasks](tareas-en-segundo-plano.md) |
 | “Store” panel | Extension installation | [Store](tienda.md) |
@@ -57,6 +57,7 @@ on the title bar, to the left of the question mark. See the steps in
 - [Opening images](abrir-imagenes.md)
 - [“Layers” panel](panel-capas.md)
 - [Digital surface models](modelos-digitales-de-superficies.md)
+- [Vector layers](capas-de-vectores.md)
 - [“Home” tab](pestana-inicio/README.md)
 - [Command box](cuadro-de-comandos.md)
 - [Background tasks](tareas-en-segundo-plano.md)

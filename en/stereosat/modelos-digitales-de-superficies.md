@@ -1,6 +1,6 @@
 # Digital surface models
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 A digital surface model (DSM) is a grid that stores the height of the terrain and the objects on it
 (buildings, trees). StereoSat uses loaded DSMs to place the cursor at the correct height, and
@@ -18,7 +18,7 @@ extensions use them to calculate orthophotos. StereoSat does not render DSMs.
 
 ## Load a DSM
 
-1. Click “Add images…” in the [“Layers” panel](panel-capas.md).
+1. Click “Add files…” in the [“Layers” panel](panel-capas.md).
 2. Select the DSM file. You can select images and DSMs at the same time.
 
 The DSM appears below the images. To remove it, click the “×” button in its row.

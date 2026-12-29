@@ -3036,6 +3036,7 @@
   * [Opening images](stereosat/abrir-imagenes.md)
   * [“Layers” panel](stereosat/panel-capas.md)
   * [Digital surface models](stereosat/modelos-digitales-de-superficies.md)
+  * [Vector layers](stereosat/capas-de-vectores.md)
   * [“Home” tab](stereosat/pestana-inicio/README.md)
     * [“Mouse” group](stereosat/pestana-inicio/raton.md)
     * [“Zoom” group](stereosat/pestana-inicio/zoom.md)
