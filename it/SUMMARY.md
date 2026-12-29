@@ -1,10 +1,11 @@
 # Table of contents
-<!-- origen: 138db1610702df31ac7f7be42f8af3612061db2f -->
+<!-- origen: e5d1f4fe67898ec29ab746d3a96728a13b464b25 -->
 
 * [StereoSat](stereosat/README.md)
   * [Primi passi](stereosat/primeros-pasos.md)
   * [Aprire immagini](stereosat/abrir-imagenes.md)
   * [Pannello «Livelli»](stereosat/panel-capas.md)
+  * [Livelli vettoriali](stereosat/capas-de-vectores.md)
   * [Modelli digitali delle superfici](stereosat/modelos-digitales-de-superficies.md)
   * [Scheda «Home»](stereosat/pestana-inicio/README.md)
     * [Gruppo «Mouse»](stereosat/pestana-inicio/raton.md)

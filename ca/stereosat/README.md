@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat és un visor gratuït de parells estereoscòpics d'imatges de satèl·lit per a Windows. Un parell
 estereoscòpic són dues imatges del mateix terreny preses des de posicions diferents. StereoSat llegeix els
@@ -25,7 +25,7 @@ StereoSat fa servir l'idioma de Windows i, si aquest idioma no és un dels nou, 
 |---|---|---|
 | Ribbon (cinta d'opcions) | La pestanya «Inici» i les pestanyes de les extensions instal·lades | [Pestanya «Inici»](pestana-inicio/README.md) |
 | Barra de títol | El botó «Crea un ticket de suport», el botó «Mostra el tutorial», amb un signe d'interrogació, i el botó «Configuració», amb un engranatge | [Configuració](configuracion/README.md) |
-| Tauler «Capes» | Les imatges i els models digitals de superfícies carregats | [Tauler «Capes»](panel-capas.md) |
+| Tauler «Capes» | Les imatges, les capes de vectors i els models digitals de superfícies carregats | [Tauler «Capes»](panel-capas.md) |
 | Zona de la imatge, al centre | La imatge o el parell, i les coordenades del cursor | [Primers passos](primeros-pasos.md) |
 | Tauler «Tasques en segon pla» | El progrés de les conversions, les baixades i els càlculs | [Tasques en segon pla](tareas-en-segundo-plano.md) |
 | Tauler «Botiga» | La instal·lació d'extensions | [Botiga](tienda.md) |
@@ -57,6 +57,7 @@ de la barra de títol, a l'esquerra del signe d'interrogació. Els passos són a
 - [Obre imatges](abrir-imagenes.md)
 - [Tauler «Capes»](panel-capas.md)
 - [Models digitals de superfícies](modelos-digitales-de-superficies.md)
+- [Capes de vectors](capas-de-vectores.md)
 - [Pestanya «Inici»](pestana-inicio/README.md)
 - [Quadre d'ordres](cuadro-de-comandos.md)
 - [Tasques en segon pla](tareas-en-segundo-plano.md)

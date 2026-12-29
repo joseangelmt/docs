@@ -1,6 +1,6 @@
 # Digitala ytmodeller
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 En digital ytmodell (DSM, från engelskans digital surface model) är ett rutnät med höjden för terrängen och
 det som finns på den (byggnader, träd). StereoSat använder inlästa digitala ytmodeller för att placera markören på rätt
@@ -18,7 +18,7 @@ höjd, och tilläggen använder dem för att beräkna ortofoton. StereoSat ritar
 
 ## Läs in en DSM
 
-1. Klicka på ”Lägg till bilder…” i [panelen ”Lager”](panel-capas.md).
+1. Klicka på ”Lägg till filer…” i [panelen ”Lager”](panel-capas.md).
 2. Välj filen med den digitala ytmodellen. Du kan välja bilder och digitala ytmodeller samtidigt.
 
 Den digitala ytmodellen visas under bilderna. Klicka på knappen ”×” på dess rad för att ta bort den.

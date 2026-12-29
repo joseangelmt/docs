@@ -1,10 +1,10 @@
 # Pannello «Livelli»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-Il pannello «Livelli» contiene le immagini caricate e i [modelli digitali delle
-superfici](modelos-digitales-de-superficies.md) (DSM, griglie di quote). Qui scegli quale immagine vede
-ciascun occhio.
+Il pannello «Livelli» contiene le immagini caricate, i [livelli vettoriali](capas-de-vectores.md) e i
+[modelli digitali delle superfici](modelos-digitales-de-superficies.md) (DSM, griglie di quote). In questo
+pannello scegli quale immagine vede ciascun occhio.
 
 ![Pannello «Livelli» con le immagini sinistra e destra contrassegnate, una terza immagine senza contrassegno e un DSM](../images/stereosat-capas.png)
 
@@ -12,7 +12,7 @@ ciascun occhio.
 
 | Pulsante | Azione |
 |---|---|
-| «Aggiungi immagini…» | Apre file dal tuo computer (vedi [Aprire immagini](abrir-imagenes.md)) |
+| «Aggiungi file…» | Apre immagini, DSM e file vettoriali dal tuo computer (vedi [Aprire immagini](abrir-imagenes.md) e [Livelli vettoriali](capas-de-vectores.md)) |
 | «Aggiungi da URL…» (icona di una nuvola) | Apre immagini da un contenitore di Azure Blob Storage |
 
 ## Riga di un'immagine
@@ -75,5 +75,5 @@ si scelgono con il pulsante [«Bande»](pestana-inicio/imagen.md).
 
 ## Riga di un DSM
 
-I DSM compaiono sotto le immagini, nell'ordine di caricamento. Ogni riga mostra il nome, le dimensioni in
+I DSM compaiono sotto le immagini e i livelli vettoriali, nell'ordine di caricamento. Ogni riga mostra il nome, le dimensioni in
 celle, il lato della cella in metri e il pulsante «×» («Rimuovi DSM»). StereoSat non visualizza i DSM.

@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat è un visualizzatore gratuito di coppie stereoscopiche di immagini satellitari per Windows. Una coppia
 stereoscopica è composta da due immagini dello stesso terreno riprese da posizioni diverse. StereoSat legge i
@@ -25,7 +25,7 @@ StereoSat usa la lingua di Windows e, se non è una delle nove, usa l'inglese.
 |---|---|---|
 | Ribbon (barra multifunzione) | La scheda «Home» e le schede delle estensioni installate | [Scheda «Home»](pestana-inicio/README.md) |
 | Barra del titolo | Il pulsante «Crea un ticket di supporto», il pulsante «Mostra il tutorial», con un punto interrogativo, e il pulsante «Impostazioni», con un ingranaggio | [Impostazioni](configuracion/README.md) |
-| Pannello «Livelli» | Le immagini e i modelli digitali delle superfici caricati | [Pannello «Livelli»](panel-capas.md) |
+| Pannello «Livelli» | Le immagini, i livelli vettoriali e i modelli digitali delle superfici caricati | [Pannello «Livelli»](panel-capas.md) |
 | Area dell'immagine, al centro | L'immagine o la coppia e le coordinate del cursore | [Primi passi](primeros-pasos.md) |
 | Pannello «Attività in background» | L'avanzamento delle conversioni, dei download e dei calcoli | [Attività in background](tareas-en-segundo-plano.md) |
 | Pannello «Negozio» | L'installazione delle estensioni | [Negozio](tienda.md) |
@@ -57,6 +57,7 @@ sulla barra del titolo, a sinistra del punto interrogativo. La procedura è desc
 - [Aprire immagini](abrir-imagenes.md)
 - [Pannello «Livelli»](panel-capas.md)
 - [Modelli digitali delle superfici](modelos-digitales-de-superficies.md)
+- [Livelli vettoriali](capas-de-vectores.md)
 - [Scheda «Home»](pestana-inicio/README.md)
 - [Casella dei comandi](cuadro-de-comandos.md)
 - [Attività in background](tareas-en-segundo-plano.md)

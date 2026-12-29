@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat ist ein kostenloses Programm für Windows zum Betrachten stereoskopischer Satellitenbildpaare. Ein
 Stereopaar besteht aus zwei Bildern desselben Geländes, die von unterschiedlichen Positionen aus aufgenommen wurden.
@@ -25,7 +25,7 @@ StereoSat verwendet die Sprache von Windows. Ist diese keine der neun Sprachen, 
 |---|---|---|
 | Menüband | Die Registerkarte „Start“ und die Registerkarten der installierten Erweiterungen | [Registerkarte „Start“](pestana-inicio/README.md) |
 | Titelleiste | Die Schaltfläche „Support-Ticket erstellen“, die Schaltfläche „Tutorial anzeigen“ mit einem Fragezeichen und die Schaltfläche „Einstellungen“ mit einem Zahnrad | [Einstellungen](configuracion/README.md) |
-| Bereich „Ebenen“ | Die geladenen Bilder und digitalen Oberflächenmodelle | [Bereich „Ebenen“](panel-capas.md) |
+| Bereich „Ebenen“ | Die geladenen Bilder, Vektorebenen und digitalen Oberflächenmodelle | [Bereich „Ebenen“](panel-capas.md) |
 | Bildbereich in der Mitte | Das Bild oder Stereopaar und die Koordinaten des Cursors | [Erste Schritte](primeros-pasos.md) |
 | Bereich „Hintergrundaufgaben“ | Der Fortschritt von Konvertierungen, Downloads und Berechnungen | [Hintergrundaufgaben](tareas-en-segundo-plano.md) |
 | Bereich „Store“ | Die Installation von Erweiterungen | [Store](tienda.md) |
@@ -57,6 +57,7 @@ auf die Schaltfläche „Support-Ticket erstellen“. Die Schritte finden Sie un
 - [Bilder öffnen](abrir-imagenes.md)
 - [Bereich „Ebenen“](panel-capas.md)
 - [Digitale Oberflächenmodelle](modelos-digitales-de-superficies.md)
+- [Vektorebenen](capas-de-vectores.md)
 - [Registerkarte „Start“](pestana-inicio/README.md)
 - [Befehlsfeld](cuadro-de-comandos.md)
 - [Hintergrundaufgaben](tareas-en-segundo-plano.md)

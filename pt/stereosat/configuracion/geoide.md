@@ -1,6 +1,6 @@
 # Geoide
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 A secção «Geoide» permite transferir a grelha do geoide EGM2008. O geoide é a superfície de referência das
 alturas ortométricas (as usadas nos mapas), e EGM2008 é o modelo gravitacional terrestre de 2008 da
@@ -11,6 +11,7 @@ A grelha é necessária para:
 
 - mostrar a altura EGM2008 do cursor (ver [«Coordenadas»](coordenadas.md));
 - usar um [modelo digital de superfície](../modelos-digitales-de-superficies.md) (MDS) com alturas EGM2008;
+- desenhar as [camadas de vetores](../capas-de-vectores.md) com alturas EGM2008;
 - introduzir alturas EGM2008 em «Ir para coordenadas» e no ficheiro de pontos do ajuste em bloco de RPC
   (coeficientes polinomiais racionais).
 

@@ -1,6 +1,6 @@
 # Géoïde
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 La section « Géoïde » permet de télécharger la grille du géoïde EGM2008. Le géoïde est la surface de référence des
 altitudes orthométriques (celles qu'utilisent les cartes), et EGM2008 est le modèle gravitationnel terrestre de 2008 de la
@@ -11,6 +11,7 @@ La grille est nécessaire pour :
 
 - afficher l'altitude EGM2008 du curseur (voir [« Coordonnées »](coordenadas.md)) ;
 - utiliser un [modèle numérique de surface](../modelos-digitales-de-superficies.md) (MNS) avec des altitudes EGM2008 ;
+- dessiner les [couches vectorielles](../capas-de-vectores.md) avec des altitudes EGM2008 ;
 - saisir des altitudes EGM2008 dans « Aller aux coordonnées » et dans le fichier de points de la compensation en bloc des RPC
   (coefficients polynomiaux rationnels).
 

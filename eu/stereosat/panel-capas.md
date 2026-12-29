@@ -1,9 +1,10 @@
 # «Geruzak» panela
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-«Geruzak» panelak kargatutako irudiak eta [gainazalen eredu digitalak](modelos-digitales-de-superficies.md)
-(GED, altueren saretak) biltzen ditu. Bertan aukeratzen duzu begi bakoitzak zer irudi ikusten duen.
+«Geruzak» panelak kargatutako irudiak, [geruza bektorialak](capas-de-vectores.md) eta
+[gainazalen eredu digitalak](modelos-digitales-de-superficies.md) (GED, altueren saretak) biltzen ditu. Panel honetan
+aukeratzen duzu begi bakoitzak zer irudi ikusten duen.
 
 ![«Geruzak» panela, ezkerreko eta eskuineko irudiak markatuta, hirugarren irudi bat markatu gabe eta GED bat](../images/stereosat-capas.png)
 
@@ -11,7 +12,7 @@
 
 | Botoia | Ekintza |
 |---|---|
-| «Gehitu irudiak…» | Zure ekipoko fitxategiak irekitzen ditu (ikusi [Irudiak irekitzea](abrir-imagenes.md)) |
+| «Gehitu fitxategiak…» | Zure ekipoko irudiak, GEDak eta bektore-fitxategiak irekitzen ditu (ikusi [Irudiak irekitzea](abrir-imagenes.md) eta [Geruza bektorialak](capas-de-vectores.md)) |
 | «Gehitu URL batetik…» (hodeiaren ikonoa) | Azure Blob Storage-ko kontainer bateko irudiak irekitzen ditu |
 
 ## Irudi baten errenkada
@@ -78,5 +79,5 @@ Pantailan ikusten diren bandak [«Bandak»](pestana-inicio/imagen.md) botoian au
 
 ## GED baten errenkada
 
-GEDak irudien azpian agertzen dira, kargatu diren ordenan. Errenkada bakoitzak izena, tamaina gelaxkatan,
+GEDak irudien eta geruza bektorialen azpian agertzen dira, kargatu diren ordenan. Errenkada bakoitzak izena, tamaina gelaxkatan,
 gelaxkaren aldea metrotan eta «×» («Kendu GEDa») botoia erakusten ditu. StereoSat-ek ez ditu GEDak marrazten.

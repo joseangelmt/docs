@@ -1,6 +1,6 @@
 # Models digitals de superfícies
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Un model digital de superfícies (MDS; en anglès, DSM) és una graella que desa l'alçada del terreny i del
 que hi ha al damunt (edificis, arbres). StereoSat fa servir els MDS carregats per col·locar el cursor a l'alçada
@@ -18,7 +18,7 @@ correcta i les extensions els fan servir per calcular ortofotos. StereoSat no di
 
 ## Carregar un MDS
 
-1. Prem «Afegeix imatges…» al [tauler «Capes»](panel-capas.md).
+1. Prem «Afegeix fitxers…» al [tauler «Capes»](panel-capas.md).
 2. Selecciona el fitxer de l'MDS. Pots seleccionar alhora imatges i MDS.
 
 L'MDS apareix sota les imatges. Per treure'l, prem el botó «×» de la seva fila.

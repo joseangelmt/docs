@@ -1,9 +1,9 @@
 # Bereich „Ebenen“
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-Der Bereich „Ebenen“ enthält die geladenen Bilder und [digitalen
-Oberflächenmodelle](modelos-digitales-de-superficies.md) (DOM, Höhenraster). Hier wählen Sie aus, welches Bild
+Der Bereich „Ebenen“ enthält die geladenen Bilder, die [Vektorebenen](capas-de-vectores.md) und die
+[digitalen Oberflächenmodelle](modelos-digitales-de-superficies.md) (DOM, Höhenraster). Hier wählen Sie aus, welches Bild
 jedes Auge sieht.
 
 ![Bereich „Ebenen“ mit markiertem linkem und rechtem Bild, einem dritten, nicht markierten Bild und einem DOM](../images/stereosat-capas.png)
@@ -12,7 +12,7 @@ jedes Auge sieht.
 
 | Schaltfläche | Aktion |
 |---|---|
-| „Bilder hinzufügen…“ | Öffnet Dateien von Ihrem Computer (siehe [Bilder öffnen](abrir-imagenes.md)) |
+| „Dateien hinzufügen…“ | Öffnet Bilder, DOM und Vektordateien von Ihrem Computer (siehe [Bilder öffnen](abrir-imagenes.md) und [Vektorebenen](capas-de-vectores.md)) |
 | „Von URL hinzufügen…“ (Wolkensymbol) | Öffnet Bilder aus einem Container in Azure Blob Storage |
 
 ## Zeile eines Bildes
@@ -79,6 +79,6 @@ Funktion heißt „Band“, gefolgt von seiner Nummer. StereoSat merkt sich die 
 
 ## Zeile eines DOM
 
-Die DOM erscheinen unterhalb der Bilder in der Reihenfolge, in der sie geladen wurden. Jede Zeile zeigt
+Die DOM erscheinen unterhalb der Bilder und der Vektorebenen in der Reihenfolge, in der sie geladen wurden. Jede Zeile zeigt
 den Namen, die Größe in Rasterzellen, die Kantenlänge einer Zelle in Metern und die Schaltfläche „×“
 („DOM entfernen“). StereoSat stellt die DOM nicht grafisch dar.

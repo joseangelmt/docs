@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat é un visor gratuíto de parellas estereoscópicas de imaxes de satélite para Windows. Unha parella
 estereoscópica son dúas imaxes do mesmo terreo tomadas desde posicións distintas. StereoSat le os
@@ -25,7 +25,7 @@ StereoSat usa o idioma de Windows e, se ese idioma non é un dos nove, usa o ing
 |---|---|---|
 | Ribbon (cinta de opcións) | A lapela «Inicio» e as lapelas das extensións instaladas | [Lapela «Inicio»](pestana-inicio/README.md) |
 | Barra de título | O botón «Crear un ticket de soporte», o botón «Ver o titorial», cun signo de interrogación, e o botón «Configuración», cunha engrenaxe | [Configuración](configuracion/README.md) |
-| Panel «Capas» | As imaxes e os modelos dixitais de superficies cargados | [Panel «Capas»](panel-capas.md) |
+| Panel «Capas» | As imaxes, as capas de vectores e os modelos dixitais de superficies cargados | [Panel «Capas»](panel-capas.md) |
 | Zona da imaxe, no centro | A imaxe ou a parella, e as coordenadas do cursor | [Primeiros pasos](primeros-pasos.md) |
 | Panel «Tarefas en segundo plano» | O progreso das conversións, das descargas e dos cálculos | [Tarefas en segundo plano](tareas-en-segundo-plano.md) |
 | Panel «Tenda» | A instalación de extensións | [Tenda](tienda.md) |
@@ -57,6 +57,7 @@ da barra de título, á esquerda do signo de interrogación. Os pasos están en
 - [Abrir imaxes](abrir-imagenes.md)
 - [Panel «Capas»](panel-capas.md)
 - [Modelos dixitais de superficies](modelos-digitales-de-superficies.md)
+- [Capas de vectores](capas-de-vectores.md)
 - [Lapela «Inicio»](pestana-inicio/README.md)
 - [Cadro de comandos](cuadro-de-comandos.md)
 - [Tarefas en segundo plano](tareas-en-segundo-plano.md)

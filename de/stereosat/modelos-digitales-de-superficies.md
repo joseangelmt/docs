@@ -1,6 +1,6 @@
 # Digitale Oberflächenmodelle
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Ein digitales Oberflächenmodell (DOM; englisch DSM) ist ein Raster, das die Höhe des Geländes und der
 darauf befindlichen Objekte (Gebäude, Bäume) speichert. StereoSat verwendet die geladenen DOM, um den Cursor
@@ -19,7 +19,7 @@ stellt die DOM nicht grafisch dar.
 
 ## Ein DOM laden
 
-1. Klicken Sie im [Bereich „Ebenen“](panel-capas.md) auf „Bilder hinzufügen…“.
+1. Klicken Sie im [Bereich „Ebenen“](panel-capas.md) auf „Dateien hinzufügen…“.
 2. Wählen Sie die DOM-Datei aus. Sie können Bilder und DOM gleichzeitig auswählen.
 
 Das DOM erscheint unterhalb der Bilder. Um es zu entfernen, klicken Sie in seiner Zeile auf die Schaltfläche „×“.

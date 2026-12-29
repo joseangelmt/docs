@@ -1,6 +1,6 @@
 # Öppna bilder
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat öppnar bilder från din dator och från en container i Azure Blob Storage (fillagring i
 Microsofts moln). Varje öppnad bild visas i [panelen ”Lager”](panel-capas.md).
@@ -32,7 +32,7 @@ Filen skapas av [blockutjämningen av RPC](extensiones/ajuste-en-bloque-de-rpc.m
 
 ## Öppna filer från din dator
 
-1. Klicka på ”Lägg till bilder…” i panelen ”Lager”.
+1. Klicka på ”Lägg till filer…” i panelen ”Lager”.
 2. Välj en eller flera filer.
 3. Klicka på ”Öppna” i filväljaren.
 
@@ -47,12 +47,13 @@ Om en bild eller ett stereopar redan visas behåller StereoSat den aktuella vyn 
 listan i panelen ”Lager”. Använd knapparna på respektive rad för att visa dem (se [Panelen ”Lager”](panel-capas.md)).
 
 Kommandot ”Öppna bild…” i [kommandorutan](cuadro-de-comandos.md) öppnar samma filväljare
-som ”Lägg till bilder…”.
+som ”Lägg till filer…”.
 Kommandot ”Öppna stereopar…” ber dig välja två filer efter varandra: först den vänstra bilden och
 sedan den högra.
 
 En lokal TIFF-fil med ett enda 32-bitars flyttalsband läses in som en
-[digital ytmodell](modelos-digitales-de-superficies.md), inte som en bild.
+[digital ytmodell](modelos-digitales-de-superficies.md), inte som en bild. Ett GeoPackage (.gpkg) läses in som
+[vektorlager](capas-de-vectores.md).
 
 ## Konvertera en remsindelad TIFF
 

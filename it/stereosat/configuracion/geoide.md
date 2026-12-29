@@ -1,6 +1,6 @@
 # Geoide
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 La sezione «Geoide» scarica la griglia del geoide EGM2008. Il geoide è la superficie di riferimento delle
 quote ortometriche (quelle usate nelle mappe), ed EGM2008 è il modello gravitazionale terrestre del 2008 della
@@ -11,6 +11,7 @@ La griglia è necessaria per:
 
 - mostrare la quota EGM2008 del cursore (vedi [«Coordinate»](coordenadas.md));
 - usare un [modello digitale delle superfici](../modelos-digitales-de-superficies.md) (DSM) con quote EGM2008;
+- disegnare i [livelli vettoriali](../capas-de-vectores.md) con quote EGM2008;
 - inserire quote EGM2008 in «Vai alle coordinate» e nel file di punti della compensazione a blocchi RPC
   (coefficienti polinomiali razionali).
 

@@ -1,10 +1,10 @@
 # Tauler «Capes»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-El tauler «Capes» conté les imatges carregades i els [models digitals de
-superfícies](modelos-digitales-de-superficies.md) (MDS, graelles d'alçades). Hi tries quina imatge veu
-cada ull.
+El tauler «Capes» conté les imatges carregades, les [capes de vectors](capas-de-vectores.md) i els
+[models digitals de superfícies](modelos-digitales-de-superficies.md) (MDS, graelles d'alçades). En aquest
+tauler tries quina imatge veu cada ull.
 
 ![Tauler «Capes» amb les imatges esquerra i dreta marcades, una tercera imatge sense marcar i un MDS](../images/stereosat-capas.png)
 
@@ -12,7 +12,7 @@ cada ull.
 
 | Botó | Acció |
 |---|---|
-| «Afegeix imatges…» | Obre fitxers del teu equip (vegeu [Obrir imatges](abrir-imagenes.md)) |
+| «Afegeix fitxers…» | Obre imatges, MDS i fitxers de vectors del teu equip (vegeu [Obrir imatges](abrir-imagenes.md) i [Capes de vectors](capas-de-vectores.md)) |
 | «Afegeix des d'un URL…» (icona de núvol) | Obre imatges d'un contenidor d'Azure Blob Storage |
 
 ## Fila d'una imatge
@@ -75,5 +75,5 @@ pantalla es trien al botó [«Bandes»](pestana-inicio/imagen.md).
 
 ## Fila d'un MDS
 
-Els MDS apareixen sota les imatges, en l'ordre de càrrega. Cada fila mostra el nom, la mida en
+Els MDS apareixen sota les imatges i les capes de vectors, en l'ordre de càrrega. Cada fila mostra el nom, la mida en
 cel·les, el costat de la cel·la en metres i el botó «×» («Treu l'MDS»). StereoSat no dibuixa els MDS.

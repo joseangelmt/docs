@@ -1,6 +1,6 @@
 # Geoidea
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 «Geoidea» atalak EGM2008 geoidearen sareta deskargatzen du. Geoidea altuera ortometrikoen (mapek erabiltzen
 dituztenen) erreferentzia-gainazala da, eta EGM2008 National Geospatial-Intelligence Agency (NGA)
@@ -11,6 +11,7 @@ Sareta beharrezkoa da honetarako:
 
 - kurtsorearen EGM2008 altuera erakusteko (ikusi [«Koordenatuak»](coordenadas.md));
 - EGM2008 altuerak dituen [gainazalen eredu digital](../modelos-digitales-de-superficies.md) (GED) bat erabiltzeko;
+- EGM2008 altuerak dituzten [geruza bektorialak](../capas-de-vectores.md) marrazteko;
 - EGM2008 altuerak idazteko «Joan koordenatuetara» aukeran eta RPC (koefiziente polinomiko arrazionalak)
   bloke-doikuntzaren puntu-fitxategian.
 

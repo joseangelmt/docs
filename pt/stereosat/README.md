@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 O StereoSat é um visualizador gratuito de pares estereoscópicos de imagens de satélite para Windows. Um par
 estereoscópico é um conjunto de duas imagens do mesmo terreno captadas a partir de posições diferentes. O StereoSat lê os
@@ -25,7 +25,7 @@ O StereoSat usa o idioma do Windows e, se esse idioma não for um dos nove, usa 
 |---|---|---|
 | Friso (faixa de opções) | O separador «Início» e os separadores das extensões instaladas | [Separador «Início»](pestana-inicio/README.md) |
 | Barra de título | O botão «Criar um ticket de suporte», o botão «Ver o tutorial», com um ponto de interrogação, e o botão «Configuração», com uma roda dentada | [Configuração](configuracion/README.md) |
-| Painel «Camadas» | As imagens e os modelos digitais de superfície carregados | [Painel «Camadas»](panel-capas.md) |
+| Painel «Camadas» | As imagens, as camadas de vetores e os modelos digitais de superfície carregados | [Painel «Camadas»](panel-capas.md) |
 | Área da imagem, ao centro | A imagem ou o par e as coordenadas do cursor | [Primeiros passos](primeros-pasos.md) |
 | Painel «Tarefas em segundo plano» | O progresso das conversões, das transferências e dos cálculos | [Tarefas em segundo plano](tareas-en-segundo-plano.md) |
 | Painel «Loja» | A instalação de extensões | [Loja](tienda.md) |
@@ -57,6 +57,7 @@ da barra de título, à esquerda do ponto de interrogação. Os passos estão em
 - [Abrir imagens](abrir-imagenes.md)
 - [Painel «Camadas»](panel-capas.md)
 - [Modelos digitais de superfície](modelos-digitales-de-superficies.md)
+- [Camadas de vetores](capas-de-vectores.md)
 - [Separador «Início»](pestana-inicio/README.md)
 - [Caixa de comandos](cuadro-de-comandos.md)
 - [Tarefas em segundo plano](tareas-en-segundo-plano.md)

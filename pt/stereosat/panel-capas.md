@@ -1,10 +1,10 @@
 # Painel «Camadas»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-O painel «Camadas» contém as imagens carregadas e os [modelos digitais de
-superfície](modelos-digitales-de-superficies.md) (MDS, grelhas de alturas). Nele escolhe a imagem que cada olho
-vê.
+O painel «Camadas» contém as imagens carregadas, as [camadas de vetores](capas-de-vectores.md) e os
+[modelos digitais de superfície](modelos-digitales-de-superficies.md) (MDS, grelhas de alturas). Neste
+painel escolhe a imagem que cada olho vê.
 
 ![Painel «Camadas» com as imagens esquerda e direita marcadas, uma terceira imagem desmarcada e um MDS](../images/stereosat-capas.png)
 
@@ -12,7 +12,7 @@ vê.
 
 | Botão | Ação |
 |---|---|
-| «Adicionar imagens…» | Abre ficheiros do seu computador (ver [Abrir imagens](abrir-imagenes.md)) |
+| «Adicionar ficheiros…» | Abre imagens, MDS e ficheiros de vetores do seu computador (ver [Abrir imagens](abrir-imagenes.md) e [Camadas de vetores](capas-de-vectores.md)) |
 | «Adicionar a partir de um URL…» (ícone de nuvem) | Abre imagens de um contentor do Azure Blob Storage |
 
 ## Linha de uma imagem
@@ -75,5 +75,5 @@ ecrã são escolhidas no botão [«Bandas»](pestana-inicio/imagen.md).
 
 ## Linha de um MDS
 
-Os MDS aparecem por baixo das imagens, pela ordem de carregamento. Cada linha mostra o nome, o tamanho em
+Os MDS aparecem por baixo das imagens e das camadas de vetores, pela ordem de carregamento. Cada linha mostra o nome, o tamanho em
 células, o lado da célula em metros e o botão «×» («Remover o MDS»). O StereoSat não apresenta uma representação dos MDS.

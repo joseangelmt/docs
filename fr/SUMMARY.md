@@ -1,10 +1,11 @@
 # Table of contents
-<!-- origen: 138db1610702df31ac7f7be42f8af3612061db2f -->
+<!-- origen: e5d1f4fe67898ec29ab746d3a96728a13b464b25 -->
 
 * [StereoSat](stereosat/README.md)
   * [Premiers pas](stereosat/primeros-pasos.md)
   * [Ouvrir des images](stereosat/abrir-imagenes.md)
   * [Panneau « Couches »](stereosat/panel-capas.md)
+  * [Couches vectorielles](stereosat/capas-de-vectores.md)
   * [Modèles numériques de surface](stereosat/modelos-digitales-de-superficies.md)
   * [Onglet « Accueil »](stereosat/pestana-inicio/README.md)
     * [Groupe « Souris »](stereosat/pestana-inicio/raton.md)

@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat est un logiciel gratuit de visualisation de paires stéréoscopiques d'images satellite pour Windows. Une paire
 stéréoscopique se compose de deux images du même terrain prises depuis des positions différentes. StereoSat lit les
@@ -25,7 +25,7 @@ StereoSat utilise la langue de Windows et, si elle ne fait pas partie de ces neu
 |---|---|---|
 | Ruban | L'onglet « Accueil » et les onglets des extensions installées | [Onglet « Accueil »](pestana-inicio/README.md) |
 | Barre de titre | Le bouton « Créer un ticket de support », le bouton « Afficher le didacticiel », avec un point d'interrogation, et le bouton « Paramètres », avec une roue dentée | [Paramètres](configuracion/README.md) |
-| Panneau « Couches » | Les images et les modèles numériques de surface chargés | [Panneau « Couches »](panel-capas.md) |
+| Panneau « Couches » | Les images, les couches vectorielles et les modèles numériques de surface chargés | [Panneau « Couches »](panel-capas.md) |
 | Zone de l'image, au centre | L'image ou la paire, et les coordonnées du curseur | [Premiers pas](primeros-pasos.md) |
 | Panneau « Tâches en arrière-plan » | La progression des conversions, des téléchargements et des calculs | [Tâches en arrière-plan](tareas-en-segundo-plano.md) |
 | Panneau « Boutique » | L'installation d'extensions | [Boutique](tienda.md) |
@@ -57,6 +57,7 @@ dans la barre de titre, à gauche du point d'interrogation. La marche à suivre 
 - [Ouvrir des images](abrir-imagenes.md)
 - [Panneau « Couches »](panel-capas.md)
 - [Modèles numériques de surface](modelos-digitales-de-superficies.md)
+- [Couches vectorielles](capas-de-vectores.md)
 - [Onglet « Accueil »](pestana-inicio/README.md)
 - [Boîte de commandes](cuadro-de-comandos.md)
 - [Tâches en arrière-plan](tareas-en-segundo-plano.md)

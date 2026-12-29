@@ -1,6 +1,6 @@
 # Irudiak irekitzea
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat-ek zure ekipoko irudiak eta Azure Blob Storage-ko kontainer batekoak irekitzen ditu (Microsoft-en
 hodeiko fitxategi-biltegi bat). Irekitako irudi bakoitza [«Geruzak» panelean](panel-capas.md) agertzen da.
@@ -32,7 +32,7 @@ die RPCei. Fitxategi hori [RPCen bloke-doikuntzak](extensiones/ajuste-en-bloque-
 
 ## Zure ekipoko fitxategiak irekitzea
 
-1. Sakatu «Gehitu irudiak…» «Geruzak» panelean.
+1. Sakatu «Gehitu fitxategiak…» «Geruzak» panelean.
 2. Hautatu fitxategi bat edo gehiago.
 3. Sakatu «Ireki» fitxategi-hautatzailean.
 
@@ -47,12 +47,13 @@ Dagoeneko irudi bat edo bikote bat ikusten bada, StereoSat-ek ez du aldatzen iku
 «Geruzak» paneleko zerrendara gehitzen ditu. Haiek ikusteko, erabili dagokien errenkadako botoiak
 (ikusi [«Geruzak» panela](panel-capas.md)).
 
-[Komando-koadroko](cuadro-de-comandos.md) «Ireki irudia…» komandoak «Gehitu irudiak…» botoiaren
+[Komando-koadroko](cuadro-de-comandos.md) «Ireki irudia…» komandoak «Gehitu fitxategiak…» botoiaren
 fitxategi-hautatzaile bera irekitzen du. «Ireki bikote estereoskopikoa…» komandoak bi fitxategi eskatzen ditu, bata bestearen ondoren:
 lehenik ezkerreko irudia eta ondoren eskuinekoa.
 
 Koma higikorreko 32 biteko banda bakarra duen TIFF fitxategi lokal bat
-[gainazalen eredu digital](modelos-digitales-de-superficies.md) gisa kargatzen da, ez irudi gisa.
+[gainazalen eredu digital](modelos-digitales-de-superficies.md) gisa kargatzen da, ez irudi gisa. GeoPackage (.gpkg) bat
+[geruza bektorial](capas-de-vectores.md) gisa kargatzen da.
 
 ## Zerrendatan antolatutako TIFF bat bihurtzea
 

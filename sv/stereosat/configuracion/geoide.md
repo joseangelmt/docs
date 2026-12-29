@@ -1,6 +1,6 @@
 # Geoid
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 I avsnittet ”Geoid” hämtar du geoidmodellen i rutnät för EGM2008. Geoiden är referensytan för
 ortometriska höjder (de som används på kartor), och EGM2008 är jordens gravitationsmodell från 2008 från
@@ -11,6 +11,7 @@ Rutnätet behövs för att:
 
 - visa markörens EGM2008-höjd (se [”Koordinater”](coordenadas.md));
 - använda en [digital ytmodell](../modelos-digitales-de-superficies.md) (DSM) med EGM2008-höjder;
+- rita [vektorlager](../capas-de-vectores.md) med EGM2008-höjder;
 - ange EGM2008-höjder i ”Gå till koordinater” och i punktfilen för blockutjämning av RPC
   (rationella polynomkoefficienter).
 

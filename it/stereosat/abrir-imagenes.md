@@ -1,6 +1,6 @@
 # Aprire immagini
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat apre immagini dal tuo computer e da un contenitore di Azure Blob Storage (un archivio di file nel
 cloud di Microsoft). Ogni immagine aperta compare nel [pannello «Livelli»](panel-capas.md).
@@ -32,7 +32,7 @@ Questo file viene scritto dalla [compensazione in blocco degli RPC](extensiones/
 
 ## Aprire file dal tuo computer
 
-1. Premi «Aggiungi immagini…» nel pannello «Livelli».
+1. Premi «Aggiungi file…» nel pannello «Livelli».
 2. Seleziona uno o più file.
 3. Premi «Apri» nella finestra di selezione dei file.
 
@@ -47,12 +47,13 @@ Se è già visualizzata un'immagine o una coppia, StereoSat mantiene la vista co
 all'elenco del pannello «Livelli». Per visualizzarle, usa i pulsanti della rispettiva riga (vedi [Pannello «Livelli»](panel-capas.md)).
 
 Il comando «Apri immagine…» della [casella dei comandi](cuadro-de-comandos.md) apre la stessa finestra di selezione dei file
-di «Aggiungi immagini…».
+di «Aggiungi file…».
 Il comando «Apri coppia stereoscopica…» chiede due file, uno dopo l'altro: prima l'immagine sinistra e
 poi quella destra.
 
 Un file TIFF locale con una sola banda in virgola mobile a 32 bit viene caricato come
-[modello digitale delle superfici](modelos-digitales-de-superficies.md), non come immagine.
+[modello digitale delle superfici](modelos-digitales-de-superficies.md), non come immagine. Un GeoPackage (.gpkg) viene caricato come
+[livelli vettoriali](capas-de-vectores.md).
 
 ## Convertire un TIFF a strisce
 

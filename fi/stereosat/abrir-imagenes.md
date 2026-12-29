@@ -1,6 +1,6 @@
 # Kuvien avaaminen
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat avaa kuvia tietokoneelta ja Azure Blob Storage -säilöstä (Microsoftin pilvessä olevasta
 tiedostovarastosta). Jokainen avattu kuva näkyy [paneelissa ”Tasot”](panel-capas.md).
@@ -32,7 +32,7 @@ Tämän tiedoston luo [RPC-blokkitasoitus](extensiones/ajuste-en-bloque-de-rpc.m
 
 ## Tietokoneella olevien tiedostojen avaaminen
 
-1. Paina paneelissa ”Tasot” painiketta ”Lisää kuvia…”.
+1. Paina paneelissa ”Tasot” painiketta ”Lisää tiedostoja…”.
 2. Valitse yksi tai useita tiedostoja.
 3. Paina tiedostonvalitsimessa ”Avaa”.
 
@@ -47,12 +47,13 @@ Jos näkyvissä on jo kuva tai kuvapari, StereoSat säilyttää nykyisen näkym�
 paneelin ”Tasot” luetteloon. Saat ne näkyviin niiden rivien painikkeilla (katso [Paneeli ”Tasot”](panel-capas.md)).
 
 [Komentoruudun](cuadro-de-comandos.md) komento ”Avaa kuva…” avaa saman tiedostonvalitsimen
-kuin ”Lisää kuvia…”.
+kuin ”Lisää tiedostoja…”.
 Komento ”Avaa stereokuvapari…” pyytää valitsemaan kaksi tiedostoa peräkkäin: ensin vasemman kuvan ja
 sitten oikean.
 
 Paikallinen TIFF-tiedosto, jossa on yksi 32-bittinen liukulukukanava, ladataan
-[digitaalisena pintamallina](modelos-digitales-de-superficies.md), ei kuvana.
+[digitaalisena pintamallina](modelos-digitales-de-superficies.md), ei kuvana. GeoPackage (.gpkg) ladataan
+[vektoritasoina](capas-de-vectores.md).
 
 ## Kaistaleittain tallennetun TIFF-tiedoston muuntaminen
 
@@ -98,7 +99,7 @@ omat luettelonsa. StereoSat ei tallenna SAS-allekirjoitusta lokiin eikä asetuks
 | Ilmoitus | Toimi näin |
 |---|---|
 | ”Linkin jaetun käytön allekirjoitus vanheni … Pyydä uusi linkki.” | Pyydä säilön omistajalta uusi linkki |
-| ”Jaetun käytön allekirjoituksen on sallittava lukeminen ja sisällön luettelointi (sp=rl).” | Pyydä linkki, joka sallii lukemisen ja sisällön luetteloinnin |
+| ”Jaetun käytön allekirjoituksen on sallittava lukeminen ja sisällön luetteloinnin (sp=rl).” | Pyydä linkki, joka sallii lukemisen ja sisällön luetteloinnin |
 | ”Säilössä ei ole .tif- tai .tiff-kuvia.” | Tarkista linkin osoittama kansio |
 | ”Kuvaa ei ole tiilitetty” | Jos kuva on verkossa, muunna se COG-muotoon ja lähetä se säilöön |
 | ”RPC-kertoimia ei löytynyt” | Kopioi RPC-tiedosto kuvan viereen tai valitse se, kun StereoSat pyytää |

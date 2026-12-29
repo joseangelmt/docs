@@ -1,6 +1,6 @@
 # Modelos digitais de superfície
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Um modelo digital de superfície (MDS; em inglês, DSM) é uma grelha que guarda a altura do terreno e do
 que existe sobre ele (edifícios, árvores). O StereoSat usa os MDS carregados para colocar o cursor à altura
@@ -18,7 +18,7 @@ correta e as extensões usam-nos para calcular ortofotos. O StereoSat não apres
 
 ## Carregar um MDS
 
-1. Prima «Adicionar imagens…» no [painel «Camadas»](panel-capas.md).
+1. Prima «Adicionar ficheiros…» no [painel «Camadas»](panel-capas.md).
 2. Selecione o ficheiro do MDS. Pode selecionar imagens e MDS ao mesmo tempo.
 
 O MDS aparece por baixo das imagens. Para o remover, prima o botão «×» da respetiva linha.

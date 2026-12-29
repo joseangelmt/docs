@@ -1,6 +1,6 @@
 # Abrir imagens
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 O StereoSat abre imagens do seu computador e de um contentor do Azure Blob Storage (um repositório de ficheiros na
 nuvem da Microsoft). Cada imagem aberta aparece no [painel «Camadas»](panel-capas.md).
@@ -32,7 +32,7 @@ Esse ficheiro é criado pelo [ajustamento em bloco de RPC](extensiones/ajuste-en
 
 ## Abrir ficheiros do seu computador
 
-1. Prima «Adicionar imagens…» no painel «Camadas».
+1. Prima «Adicionar ficheiros…» no painel «Camadas».
 2. Selecione um ou vários ficheiros.
 3. Prima «Abrir» no seletor de ficheiros.
 
@@ -47,12 +47,13 @@ Se já houver uma imagem ou um par visível, o StereoSat mantém o que está a v
 lista do painel «Camadas». Para as ver, use os botões da respetiva linha (ver [Painel «Camadas»](panel-capas.md)).
 
 O comando «Abrir imagem…» da [caixa de comandos](cuadro-de-comandos.md) abre o mesmo seletor de ficheiros
-que «Adicionar imagens…».
+que «Adicionar ficheiros…».
 O comando «Abrir par estereoscópico…» pede dois ficheiros, um a seguir ao outro: primeiro a imagem esquerda e
 depois a direita.
 
 Um ficheiro TIFF local com uma única banda de vírgula flutuante de 32 bits é carregado como
-[modelo digital de superfície](modelos-digitales-de-superficies.md), em vez de uma imagem.
+[modelo digital de superfície](modelos-digitales-de-superficies.md), em vez de uma imagem. Um GeoPackage (.gpkg) é carregado como
+[camadas de vetores](capas-de-vectores.md).
 
 ## Converter um TIFF em faixas
 

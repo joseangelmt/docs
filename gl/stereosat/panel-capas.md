@@ -1,10 +1,10 @@
 # Panel «Capas»
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-O panel «Capas» contén as imaxes cargadas e os [modelos dixitais de
-superficies](modelos-digitales-de-superficies.md) (MDS, grellas de alturas). Nel escolles que imaxe ve
-cada ollo.
+O panel «Capas» contén as imaxes cargadas, as [capas de vectores](capas-de-vectores.md) e os
+[modelos dixitais de superficies](modelos-digitales-de-superficies.md) (MDS, grellas de alturas). Neste
+panel escolles que imaxe ve cada ollo.
 
 ![Panel «Capas» coas imaxes esquerda e dereita marcadas, unha terceira imaxe sen marcar e un MDS](../images/stereosat-capas.png)
 
@@ -12,7 +12,7 @@ cada ollo.
 
 | Botón | Acción |
 |---|---|
-| «Engadir imaxes…» | Abre ficheiros do teu equipo (ver [Abrir imaxes](abrir-imagenes.md)) |
+| «Engadir ficheiros…» | Abre imaxes, MDS e ficheiros de vectores do teu equipo (ver [Abrir imaxes](abrir-imagenes.md) e [Capas de vectores](capas-de-vectores.md)) |
 | «Engadir desde un URL…» (icona de nube) | Abre imaxes dun contedor de Azure Blob Storage |
 
 ## Fila dunha imaxe
@@ -75,5 +75,5 @@ pantalla escóllense no botón [«Bandas»](pestana-inicio/imagen.md).
 
 ## Fila dun MDS
 
-Os MDS aparecen debaixo das imaxes, na orde de carga. Cada fila mostra o nome, o tamaño en
+Os MDS aparecen debaixo das imaxes e das capas de vectores, na orde de carga. Cada fila mostra o nome, o tamaño en
 celas, o lado da cela en metros e o botón «×» («Quitar o MDS»). StereoSat non debuxa os MDS.

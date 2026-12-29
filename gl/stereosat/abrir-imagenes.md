@@ -1,6 +1,6 @@
 # Abrir imaxes
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat abre imaxes do teu equipo e dun contedor de Azure Blob Storage (un almacén de ficheiros na
 nube de Microsoft). Cada imaxe aberta aparece no [panel «Capas»](panel-capas.md).
@@ -32,7 +32,7 @@ Ese ficheiro escríbeo o [axuste en bloque de RPC](extensiones/ajuste-en-bloque-
 
 ## Abrir ficheiros do teu equipo
 
-1. Preme «Engadir imaxes…» no panel «Capas».
+1. Preme «Engadir ficheiros…» no panel «Capas».
 2. Selecciona un ou varios ficheiros.
 3. Preme «Abrir» no selector de ficheiros.
 
@@ -47,12 +47,13 @@ Se xa se ve unha imaxe ou unha parella, StereoSat non cambia o que estás vendo:
 lista do panel «Capas». Para velas, usa os botóns da súa fila (ver [Panel «Capas»](panel-capas.md)).
 
 O comando «Abrir imaxe…» do [cadro de comandos](cuadro-de-comandos.md) abre o mesmo selector de ficheiros
-ca «Engadir imaxes…».
+ca «Engadir ficheiros…».
 O comando «Abrir parella estereoscópica…» pide dous ficheiros, un detrás doutro: primeiro a imaxe esquerda e
 despois a dereita.
 
 Un ficheiro TIFF local cunha soa banda de coma flotante de 32 bits cárgase como
-[modelo dixital de superficies](modelos-digitales-de-superficies.md), non como imaxe.
+[modelo dixital de superficies](modelos-digitales-de-superficies.md), non como imaxe. Un GeoPackage (.gpkg) cárgase como
+[capas de vectores](capas-de-vectores.md).
 
 ## Converter un TIFF en tiras
 

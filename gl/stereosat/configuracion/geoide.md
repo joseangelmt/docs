@@ -1,6 +1,6 @@
 # Xeoide
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 A sección «Xeoide» descarga a malla do xeoide EGM2008. O xeoide é a superficie de referencia das
 alturas ortométricas (as que usan os mapas), e EGM2008 é o modelo gravitatorio terrestre de 2008 da
@@ -11,6 +11,7 @@ A malla é necesaria para:
 
 - mostrar a altura EGM2008 do cursor (ver [«Coordenadas»](coordenadas.md));
 - usar un [modelo dixital de superficies](../modelos-digitales-de-superficies.md) (MDS) con alturas EGM2008;
+- debuxar as [capas de vectores](../capas-de-vectores.md) con alturas EGM2008;
 - escribir alturas EGM2008 en «Ir a coordenadas» e no ficheiro de puntos do axuste en bloque de RPC
   (coeficientes polinómicos racionais).
 

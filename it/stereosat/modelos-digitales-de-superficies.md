@@ -1,6 +1,6 @@
 # Modelli digitali delle superfici
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Un modello digitale delle superfici (DSM, dall'inglese) è una griglia che memorizza la quota del terreno e di
 ciò che vi si trova sopra (edifici, alberi). StereoSat usa i DSM caricati per posizionare il cursore alla quota
@@ -18,7 +18,7 @@ corretta e le estensioni li usano per calcolare ortofoto. StereoSat non visualiz
 
 ## Caricare un DSM
 
-1. Premi «Aggiungi immagini…» nel [pannello «Livelli»](panel-capas.md).
+1. Premi «Aggiungi file…» nel [pannello «Livelli»](panel-capas.md).
 2. Seleziona il file del DSM. Puoi selezionare contemporaneamente immagini e DSM.
 
 Il DSM compare sotto le immagini. Per rimuoverlo, premi il pulsante «×» della sua riga.

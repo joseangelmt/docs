@@ -1,9 +1,9 @@
 # Paneeli ”Tasot”
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-Paneeli ”Tasot” sisältää ladatut kuvat ja [digitaaliset
-pintamallit](modelos-digitales-de-superficies.md) (DSM, korkeushilat). Siinä valitaan, minkä kuvan
+Paneeli ”Tasot” sisältää ladatut kuvat, [vektoritasot](capas-de-vectores.md) ja
+[digitaaliset pintamallit](modelos-digitales-de-superficies.md) (DSM, korkeushilat). Tässä paneelissa valitaan, minkä kuvan
 kumpikin silmä näkee.
 
 ![Paneeli ”Tasot”, jossa vasen ja oikea kuva on merkitty, kolmas kuva on merkitsemättä ja mukana on DSM](../images/stereosat-capas.png)
@@ -12,7 +12,7 @@ kumpikin silmä näkee.
 
 | Painike | Toiminto |
 |---|---|
-| ”Lisää kuvia…” | Avaa tiedostoja tietokoneelta (katso [Kuvien avaaminen](abrir-imagenes.md)) |
+| ”Lisää tiedostoja…” | Avaa kuvia, DSM:iä ja vektoritiedostoja tietokoneelta (katso [Kuvien avaaminen](abrir-imagenes.md) ja [Vektoritasot](capas-de-vectores.md)) |
 | ”Lisää URL-osoitteesta…” (pilvikuvake) | Avaa kuvia Azure Blob Storage -säilöstä |
 
 ## Kuvan rivi
@@ -75,5 +75,5 @@ valitaan painikkeella [”Kanavat”](pestana-inicio/imagen.md).
 
 ## DSM:n rivi
 
-DSM:t näkyvät kuvien alapuolella latausjärjestyksessä. Jokaisella rivillä näkyy nimi, koko
+DSM:t näkyvät kuvien ja vektoritasojen alapuolella latausjärjestyksessä. Jokaisella rivillä näkyy nimi, koko
 hilasoluina, hilasolun koko metreinä ja painike ”×” (”Poista DSM”). StereoSat ei piirrä DSM:iä.

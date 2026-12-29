@@ -1,6 +1,6 @@
 # Digitaaliset pintamallit
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Digitaalinen pintamalli (DSM, englanniksi digital surface model) on hila, johon on tallennettu maaston ja
 sen päällä olevien kohteiden (rakennusten, puiden) korkeudet. StereoSat käyttää ladattuja DSM:iä kohdistimen sijoittamiseen
@@ -18,7 +18,7 @@ oikealle korkeudelle, ja laajennukset käyttävät niitä ortokuvien laskentaan.
 
 ## DSM:n lataaminen
 
-1. Paina [paneelissa ”Tasot”](panel-capas.md) painiketta ”Lisää kuvia…”.
+1. Paina [paneelissa ”Tasot”](panel-capas.md) painiketta ”Lisää tiedostoja…”.
 2. Valitse DSM-tiedosto. Voit valita samalla kertaa sekä kuvia että DSM:iä.
 
 DSM näkyy kuvien alapuolella. Poista se painamalla sen rivin painiketta ”×”.

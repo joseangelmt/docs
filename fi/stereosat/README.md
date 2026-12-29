@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat on ilmainen Windows-ohjelma satelliittikuvien stereokuvaparien katseluun. Stereokuvapari
 koostuu kahdesta samasta maastoalueesta eri paikoista otetusta kuvasta. StereoSat lukee kummankin kuvan
@@ -25,7 +25,7 @@ StereoSat käyttää Windowsin kieltä. Jos Windowsin kieli ei ole jokin näist�
 |---|---|---|
 | Valintanauha | Välilehti ”Aloitus” ja asennettujen laajennusten välilehdet | [Välilehti ”Aloitus”](pestana-inicio/README.md) |
 | Otsikkorivi | Painike ”Luo tukipyyntö”, kysymysmerkillä merkitty painike ”Näytä opastus” ja hammasrattaalla merkitty painike ”Asetukset” | [Asetukset](configuracion/README.md) |
-| Paneeli ”Tasot” | Ladatut kuvat ja digitaaliset pintamallit | [Paneeli ”Tasot”](panel-capas.md) |
+| Paneeli ”Tasot” | Ladatut kuvat, vektoritasot ja digitaaliset pintamallit | [Paneeli ”Tasot”](panel-capas.md) |
 | Kuva-alue keskellä | Kuva tai kuvapari ja kohdistimen koordinaatit | [Aloittaminen](primeros-pasos.md) |
 | Paneeli ”Taustatehtävät” | Muunnosten, latausten ja laskentojen edistyminen | [Taustatehtävät](tareas-en-segundo-plano.md) |
 | Paneeli ”Kauppa” | Laajennusten asentaminen | [Kauppa](tienda.md) |
@@ -57,6 +57,7 @@ joka on kysymysmerkin vasemmalla puolella. Ohjeet ovat kohdassa
 - [Kuvien avaaminen](abrir-imagenes.md)
 - [Paneeli ”Tasot”](panel-capas.md)
 - [Digitaaliset pintamallit](modelos-digitales-de-superficies.md)
+- [Vektoritasot](capas-de-vectores.md)
 - [Välilehti ”Aloitus”](pestana-inicio/README.md)
 - [Komentoruutu](cuadro-de-comandos.md)
 - [Taustatehtävät](tareas-en-segundo-plano.md)

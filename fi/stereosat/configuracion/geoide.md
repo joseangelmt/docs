@@ -1,6 +1,6 @@
 # Geoidi
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 ”Geoidi”-osiossa ladataan EGM2008-geoidihila. Geoidi on ortometristen korkeuksien eli kartoissa käytettyjen
 korkeuksien vertailupinta. EGM2008 on National Geospatial-Intelligence Agencyn (NGA) vuoden 2008
@@ -11,6 +11,7 @@ Hilaa tarvitaan seuraaviin toimintoihin:
 
 - kohdistimen EGM2008-korkeuden näyttämiseen (katso [”Koordinaatit”](coordenadas.md));
 - EGM2008-korkeuksia sisältävän [digitaalisen pintamallin](../modelos-digitales-de-superficies.md) (DSM) käyttämiseen;
+- EGM2008-korkeuksia sisältävien [vektoritasojen](../capas-de-vectores.md) piirtämiseen;
 - EGM2008-korkeuksien syöttämiseen ”Siirry koordinaatteihin”-toiminnossa ja RPC-blokkitasoituksen pistetiedostossa
   (RPC, rationaalisten polynomien kertoimet).
 

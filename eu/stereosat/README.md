@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat Windowsen satelite-irudien bikote estereoskopikoak ikusteko doako programa da. Bikote
 estereoskopiko bat lur-eremu berari kokaleku desberdinetatik ateratako bi irudik osatzen dute. StereoSat-ek
@@ -25,7 +25,7 @@ StereoSat-ek Windowsen hizkuntza erabiltzen du, eta, hizkuntza hori bederatzi ho
 |---|---|---|
 | Ribbon (aukeren zinta) | «Hasiera» fitxa eta instalatutako luzapenen fitxak | [«Hasiera» fitxa](pestana-inicio/README.md) |
 | Titulu-barra | «Sortu laguntza-ticketa» botoia, galdera-ikurra duen «Erakutsi tutoriala» botoia eta engranajea duen «Ezarpenak» botoia | [Ezarpenak](configuracion/README.md) |
-| «Geruzak» panela | Kargatutako irudiak eta gainazal-eredu digitalak | [«Geruzak» panela](panel-capas.md) |
+| «Geruzak» panela | Kargatutako irudiak, geruza bektorialak eta gainazal-eredu digitalak | [«Geruzak» panela](panel-capas.md) |
 | Irudiaren eremua, erdian | Irudia edo bikotea, eta kurtsorearen koordenatuak | [Lehen urratsak](primeros-pasos.md) |
 | «Atzeko planoko zereginak» panela | Bihurketen, deskargen eta kalkuluen aurrerapena | [Atzeko planoko zereginak](tareas-en-segundo-plano.md) |
 | «Denda» panela | Luzapenen instalazioa | [Denda](tienda.md) |
@@ -57,6 +57,7 @@ botoia, galdera-ikurraren ezkerrean. Urratsak
 - [Irudiak irekitzea](abrir-imagenes.md)
 - [«Geruzak» panela](panel-capas.md)
 - [Gainazal-eredu digitalak](modelos-digitales-de-superficies.md)
+- [Geruza bektorialak](capas-de-vectores.md)
 - [«Hasiera» fitxa](pestana-inicio/README.md)
 - [Komando-koadroa](cuadro-de-comandos.md)
 - [Atzeko planoko zereginak](tareas-en-segundo-plano.md)

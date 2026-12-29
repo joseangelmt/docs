@@ -1,6 +1,6 @@
 # StereoSat
 <!-- id: stereosat -->
-<!-- origen: 4ab35cd6ef81a965011817356cf86e282bf250a7 -->
+<!-- origen: 47bf81ac703334624b8d4925e571b48f998cc849 -->
 
 StereoSat är ett gratisprogram för Windows som visar stereopar av satellitbilder. Ett stereopar består av två
 bilder av samma terräng tagna från olika positioner. StereoSat läser de rationella polynomkoefficienterna
@@ -25,7 +25,7 @@ StereoSat använder språket i Windows. Om språket inte är något av dessa elv
 |---|---|---|
 | Menyfliksområde | Fliken ”Start” och flikar för installerade tillägg | [Fliken ”Start”](pestana-inicio/README.md) |
 | Namnlist | Knappen ”Skapa supportärende”, knappen ”Visa Kom igång” med ett frågetecken och knappen ”Inställningar” med ett kugghjul | [Inställningar](configuracion/README.md) |
-| Panelen ”Lager” | Inlästa bilder och digitala ytmodeller | [Panelen ”Lager”](panel-capas.md) |
+| Panelen ”Lager” | Inlästa bilder, vektorlager och digitala ytmodeller | [Panelen ”Lager”](panel-capas.md) |
 | Bildområde i mitten | Bilden eller stereoparet samt markörens koordinater | [Kom igång](primeros-pasos.md) |
 | Panelen ”Bakgrundsaktiviteter” | Förlopp för konverteringar, hämtningar och beräkningar | [Bakgrundsaktiviteter](tareas-en-segundo-plano.md) |
 | Panelen ”Butik” | Installation av tillägg | [Butik](tienda.md) |
@@ -57,6 +57,7 @@ i namnlisten, till vänster om frågetecknet. Stegen beskrivs under
 - [Öppna bilder](abrir-imagenes.md)
 - [Panelen ”Lager”](panel-capas.md)
 - [Digitala ytmodeller](modelos-digitales-de-superficies.md)
+- [Vektorlager](capas-de-vectores.md)
 - [Fliken ”Start”](pestana-inicio/README.md)
 - [Kommandoruta](cuadro-de-comandos.md)
 - [Bakgrundsaktiviteter](tareas-en-segundo-plano.md)

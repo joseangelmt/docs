@@ -1,6 +1,6 @@
 # Bilder öffnen
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat öffnet Bilder von Ihrem Computer und aus einem Container in Azure Blob Storage (einem
 Dateispeicher in der Microsoft-Cloud). Jedes geöffnete Bild erscheint im [Bereich „Ebenen“](panel-capas.md).
@@ -32,7 +32,7 @@ die RPC an. Diese Datei wird von der [RPC-Blockausgleichung](extensiones/ajuste-
 
 ## Dateien von Ihrem Computer öffnen
 
-1. Klicken Sie im Bereich „Ebenen“ auf „Bilder hinzufügen…“.
+1. Klicken Sie im Bereich „Ebenen“ auf „Dateien hinzufügen…“.
 2. Wählen Sie eine oder mehrere Dateien aus.
 3. Klicken Sie im Dateiauswahldialog auf „Öffnen“.
 
@@ -49,12 +49,13 @@ Bilder zur Liste im Bereich „Ebenen“ hinzu. Um sie anzuzeigen, verwenden Sie
 (siehe [Bereich „Ebenen“](panel-capas.md)).
 
 Der Befehl „Bild öffnen…“ im [Befehlsfeld](cuadro-de-comandos.md) öffnet denselben Dateiauswahldialog
-wie „Bilder hinzufügen…“.
+wie „Dateien hinzufügen…“.
 Der Befehl „Stereopaar öffnen…“ fragt nacheinander nach zwei Dateien: zuerst nach dem linken, dann nach dem
 rechten Bild.
 
 Eine lokale TIFF-Datei mit einem einzigen 32-Bit-Gleitkommaband wird als
-[digitales Oberflächenmodell](modelos-digitales-de-superficies.md) geladen, nicht als Bild.
+[digitales Oberflächenmodell](modelos-digitales-de-superficies.md) geladen, nicht als Bild. Aus einem GeoPackage (.gpkg) werden
+[Vektorebenen](capas-de-vectores.md) geladen.
 
 ## Ein Streifen-TIFF konvertieren
 

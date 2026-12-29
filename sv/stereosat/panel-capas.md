@@ -1,9 +1,9 @@
 # Panelen ”Lager”
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-Panelen ”Lager” innehåller de inlästa bilderna och de [digitala
-ytmodellerna](modelos-digitales-de-superficies.md) (DSM, rutnät med höjdvärden). Här väljer du vilken bild
+Panelen ”Lager” innehåller de inlästa bilderna, [vektorlagren](capas-de-vectores.md) och de
+[digitala ytmodellerna](modelos-digitales-de-superficies.md) (DSM, rutnät med höjdvärden). Här väljer du vilken bild
 varje öga ska se.
 
 ![Panelen ”Lager” med vänster och höger bild markerade, en tredje bild utan markering och en DSM](../images/stereosat-capas.png)
@@ -12,7 +12,7 @@ varje öga ska se.
 
 | Knapp | Åtgärd |
 |---|---|
-| ”Lägg till bilder…” | Öppnar filer från din dator (se [Öppna bilder](abrir-imagenes.md)) |
+| ”Lägg till filer…” | Öppnar bilder, digitala ytmodeller och vektorfiler från din dator (se [Öppna bilder](abrir-imagenes.md) och [Vektorlager](capas-de-vectores.md)) |
 | ”Lägg till från URL…” (molnikon) | Öppnar bilder från en container i Azure Blob Storage |
 
 ## En bilds rad
@@ -75,5 +75,5 @@ skärmen väljer du med knappen [”Band”](pestana-inicio/imagen.md).
 
 ## En DSM:s rad
 
-Digitala ytmodeller visas under bilderna i den ordning de lästes in. Varje rad visar namnet, storleken i
+Digitala ytmodeller visas under bilderna och vektorlagren i den ordning de lästes in. Varje rad visar namnet, storleken i
 celler, cellstorleken i meter och knappen ”×” (”Ta bort DSM”). StereoSat ritar inte upp digitala ytmodeller.

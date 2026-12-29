@@ -1,10 +1,10 @@
 # Panneau « Couches »
 <!-- id: stereosat.panel.layers -->
-<!-- origen: b4073f5bead4800259d3826e6d8d08369fdc2f00 -->
+<!-- origen: b9eee0a54952bd474fa3537f7fe04f90c866a9ea -->
 
-Le panneau « Couches » contient les images chargées et les [modèles numériques de
-surface](modelos-digitales-de-superficies.md) (MNS, grilles de hauteurs). Il permet de choisir l'image que voit
-chaque œil.
+Le panneau « Couches » contient les images chargées, les [couches vectorielles](capas-de-vectores.md) et les
+[modèles numériques de surface](modelos-digitales-de-superficies.md) (MNS, grilles de hauteurs). Ce
+panneau permet de choisir l'image que voit chaque œil.
 
 ![Panneau « Couches » avec les images gauche et droite marquées, une troisième image non marquée et un MNS](../images/stereosat-capas.png)
 
@@ -12,7 +12,7 @@ chaque œil.
 
 | Bouton | Action |
 |---|---|
-| « Ajouter des images… » | Ouvre des fichiers de votre ordinateur (voir [Ouvrir des images](abrir-imagenes.md)) |
+| « Ajouter des fichiers… » | Ouvre des images, des MNS et des fichiers de vecteurs de votre ordinateur (voir [Ouvrir des images](abrir-imagenes.md) et [Couches vectorielles](capas-de-vectores.md)) |
 | « Ajouter depuis une URL… » (icône de nuage) | Ouvre des images d'un conteneur Azure Blob Storage |
 
 ## Ligne d'une image
@@ -75,5 +75,5 @@ l'écran se choisissent avec le bouton [« Bandes »](pestana-inicio/imagen.md
 
 ## Ligne d'un MNS
 
-Les MNS apparaissent sous les images, dans l'ordre de chargement. Chaque ligne affiche le nom, les dimensions en
+Les MNS apparaissent sous les images et les couches vectorielles, dans l'ordre de chargement. Chaque ligne affiche le nom, les dimensions en
 cellules, le côté de la cellule en mètres et le bouton « × » (« Retirer le MNS »). StereoSat n'affiche pas les MNS.

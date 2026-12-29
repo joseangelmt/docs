@@ -1,6 +1,6 @@
 # Geoide
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 La secció «Geoide» baixa la reixa del geoide EGM2008. El geoide és la superfície de referència de les
 alçades ortomètriques (les que fan servir els mapes), i EGM2008 és el model gravitatori terrestre de 2008 de la
@@ -11,6 +11,7 @@ La reixa és necessària per:
 
 - mostrar l'alçada EGM2008 del cursor (vegeu [«Coordenades»](coordenadas.md));
 - fer servir un [model digital de superfícies](../modelos-digitales-de-superficies.md) (MDS) amb alçades EGM2008;
+- dibuixar les [capes de vectors](../capas-de-vectores.md) amb alçades EGM2008;
 - escriure alçades EGM2008 a «Vés a coordenades» i al fitxer de punts de l'ajust en bloc d'RPC
   (coeficients polinòmics racionals).
 

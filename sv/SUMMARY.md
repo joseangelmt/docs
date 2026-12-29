@@ -1,10 +1,11 @@
 # Table of contents
-<!-- origen: 138db1610702df31ac7f7be42f8af3612061db2f -->
+<!-- origen: e5d1f4fe67898ec29ab746d3a96728a13b464b25 -->
 
 * [StereoSat](stereosat/README.md)
   * [Kom igång](stereosat/primeros-pasos.md)
   * [Öppna bilder](stereosat/abrir-imagenes.md)
   * [Panelen ”Lager”](stereosat/panel-capas.md)
+  * [Vektorlager](stereosat/capas-de-vectores.md)
   * [Digitala ytmodeller](stereosat/modelos-digitales-de-superficies.md)
   * [Fliken ”Start”](stereosat/pestana-inicio/README.md)
     * [Gruppen ”Mus”](stereosat/pestana-inicio/raton.md)

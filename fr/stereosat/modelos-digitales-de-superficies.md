@@ -1,6 +1,6 @@
 # Modèles numériques de surface
 <!-- id: stereosat.dsm -->
-<!-- origen: 6d509edf1d0f8e3e4dad13b52ec2f05184eec020 -->
+<!-- origen: bb36918109aa8d161ab05c95b93c6716e8f8202a -->
 
 Un modèle numérique de surface (MNS ; en anglais, DSM) est une grille qui contient la hauteur du terrain et de
 ce qui le recouvre (bâtiments, arbres). StereoSat utilise les MNS chargés pour placer le curseur à la bonne
@@ -18,7 +18,7 @@ hauteur, et les extensions les utilisent pour calculer des orthophotos. StereoSa
 
 ## Charger un MNS
 
-1. Cliquez sur « Ajouter des images… » dans le [panneau « Couches »](panel-capas.md).
+1. Cliquez sur « Ajouter des fichiers… » dans le [panneau « Couches »](panel-capas.md).
 2. Sélectionnez le fichier du MNS. Vous pouvez sélectionner à la fois des images et des MNS.
 
 Le MNS apparaît sous les images. Pour le retirer, cliquez sur le bouton « × » de sa ligne.

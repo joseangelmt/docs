@@ -1,6 +1,6 @@
 # Geoid
 <!-- id: stereosat.config.geoide -->
-<!-- origen: ebfa9fe30ee4deac9aa8f35966d7bab543707498 -->
+<!-- origen: 0296916591ec5a3469954ed00670eba7a8bb6172 -->
 
 Im Abschnitt „Geoid“ laden Sie das EGM2008-Geoidgitter herunter. Das Geoid ist die Bezugsfläche für
 orthometrische Höhen (die in Karten verwendeten Höhen). EGM2008 ist das Erdschwerefeldmodell von 2008 der
@@ -11,6 +11,7 @@ Das Gitter wird benötigt, um:
 
 - die EGM2008-Höhe des Cursors anzuzeigen (siehe [„Koordinaten“](coordenadas.md));
 - ein [digitales Oberflächenmodell](../modelos-digitales-de-superficies.md) (DOM) mit EGM2008-Höhen zu verwenden;
+- die [Vektorebenen](../capas-de-vectores.md) mit EGM2008-Höhen zu zeichnen;
 - EGM2008-Höhen unter „Zu Koordinaten“ und in der Punktdatei der RPC-Blockausgleichung
   (RPC sind rationale Polynomkoeffizienten) einzugeben.
 

@@ -1,6 +1,6 @@
 # Ouvrir des images
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat ouvre des images de votre ordinateur et d'un conteneur Azure Blob Storage (un espace de stockage de fichiers dans
 le cloud de Microsoft). Chaque image ouverte apparaît dans le [panneau « Couches »](panel-capas.md).
@@ -32,7 +32,7 @@ Ce fichier est créé par l'[ajustement en bloc des RPC](extensiones/ajuste-en-b
 
 ## Ouvrir des fichiers de votre ordinateur
 
-1. Cliquez sur « Ajouter des images… » dans le panneau « Couches ».
+1. Cliquez sur « Ajouter des fichiers… » dans le panneau « Couches ».
 2. Sélectionnez un ou plusieurs fichiers.
 3. Cliquez sur « Ouvrir » dans le sélecteur de fichiers.
 
@@ -47,12 +47,13 @@ Si une image ou une paire est déjà affichée, StereoSat conserve la vue actuel
 liste du panneau « Couches ». Pour les afficher, utilisez les boutons de leur ligne (voir [Panneau « Couches »](panel-capas.md)).
 
 La commande « Ouvrir une image… » de la [boîte de commandes](cuadro-de-comandos.md) ouvre le même sélecteur de fichiers
-que « Ajouter des images… ».
+que « Ajouter des fichiers… ».
 La commande « Ouvrir une paire stéréoscopique… » demande deux fichiers l'un après l'autre : d'abord l'image gauche,
 puis l'image droite.
 
 Un fichier TIFF local à une seule bande en virgule flottante de 32 bits est chargé comme
-[modèle numérique de surface](modelos-digitales-de-superficies.md), et non comme image.
+[modèle numérique de surface](modelos-digitales-de-superficies.md), et non comme image. Un GeoPackage (.gpkg) est chargé sous forme de
+[couches vectorielles](capas-de-vectores.md).
 
 ## Convertir un TIFF en bandes
 

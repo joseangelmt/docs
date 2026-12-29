@@ -1,6 +1,6 @@
 # Obrir imatges
 <!-- id: stereosat.open-images -->
-<!-- origen: 588834dd841266fad0d1f1a67d3e2bb53241b9a6 -->
+<!-- origen: 8af2ba08d286ee85e7f360a8ad53b6e653941a53 -->
 
 StereoSat obre imatges del teu equip i d'un contenidor d'Azure Blob Storage (un magatzem de fitxers al
 núvol de Microsoft). Cada imatge oberta apareix al [tauler «Capes»](panel-capas.md).
@@ -32,7 +32,7 @@ Aquest fitxer l'escriu l'[ajust en bloc dels RPC](extensiones/ajuste-en-bloque-d
 
 ## Obrir fitxers del teu equip
 
-1. Prem «Afegeix imatges…» al tauler «Capes».
+1. Prem «Afegeix fitxers…» al tauler «Capes».
 2. Selecciona un o més fitxers.
 3. Prem «Obre» al selector de fitxers.
 
@@ -47,12 +47,13 @@ Si ja es veu una imatge o un parell, StereoSat no canvia el que estàs veient: a
 llista del tauler «Capes». Per veure-les, fes servir els botons de la seva fila (vegeu [Tauler «Capes»](panel-capas.md)).
 
 L'ordre «Obre imatge…» del [quadre d'ordres](cuadro-de-comandos.md) obre el mateix selector de fitxers
-que «Afegeix imatges…».
+que «Afegeix fitxers…».
 L'ordre «Obre parell estereoscòpic…» demana dos fitxers, l'un darrere l'altre: primer la imatge esquerra i
 després la dreta.
 
 Un fitxer TIFF local amb una sola banda de coma flotant de 32 bits es carrega com a
-[model digital de superfícies](modelos-digitales-de-superficies.md), no com a imatge.
+[model digital de superfícies](modelos-digitales-de-superficies.md), no com a imatge. Un GeoPackage (.gpkg) es carrega com a
+[capes de vectors](capas-de-vectores.md).
 
 ## Convertir un TIFF en tires
 

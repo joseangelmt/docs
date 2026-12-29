@@ -1,10 +1,11 @@
 # Table of contents
-<!-- origen: 138db1610702df31ac7f7be42f8af3612061db2f -->
+<!-- origen: e5d1f4fe67898ec29ab746d3a96728a13b464b25 -->
 
 * [StereoSat](stereosat/README.md)
   * [Aloittaminen](stereosat/primeros-pasos.md)
   * [Kuvien avaaminen](stereosat/abrir-imagenes.md)
   * [Paneeli ”Tasot”](stereosat/panel-capas.md)
+  * [Vektoritasot](stereosat/capas-de-vectores.md)
   * [Digitaaliset pintamallit](stereosat/modelos-digitales-de-superficies.md)
   * [Välilehti ”Aloitus”](stereosat/pestana-inicio/README.md)
     * [Ryhmä ”Hiiri”](stereosat/pestana-inicio/raton.md)

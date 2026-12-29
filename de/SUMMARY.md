@@ -1,10 +1,11 @@
 # Table of contents
-<!-- origen: 138db1610702df31ac7f7be42f8af3612061db2f -->
+<!-- origen: e5d1f4fe67898ec29ab746d3a96728a13b464b25 -->
 
 * [StereoSat](stereosat/README.md)
   * [Erste Schritte](stereosat/primeros-pasos.md)
   * [Bilder öffnen](stereosat/abrir-imagenes.md)
   * [Bereich „Ebenen“](stereosat/panel-capas.md)
+  * [Vektorebenen](stereosat/capas-de-vectores.md)
   * [Digitale Oberflächenmodelle](stereosat/modelos-digitales-de-superficies.md)
   * [Registerkarte „Start“](stereosat/pestana-inicio/README.md)
     * [Gruppe „Maus“](stereosat/pestana-inicio/raton.md)
