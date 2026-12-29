@@ -1,8 +1,8 @@
 # Python
 <!-- id: lot-of-points-python -->
-<!-- origen: bfabd6509ccf3ab456b1abfaf9214cd92a483c35 -->
+<!-- origen: 1c328b1276f4179e7b9b3dcf821ea7d7256bc4cf -->
 
-The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host`.
+The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host` and, in background tasks, `lop.TaskHost`.
 
 ## Write and run a script
 
@@ -44,12 +44,12 @@ Each editor run starts with an empty namespace. The interpreter retains modules 
 3. Restart Lot Of Points.
 4. Check buttons on each command's declared tabs.
 
-Files use `@lop.command` to declare buttons and receive a `lop.Host` on each run. The [extension manager](../../gestor-de-extensiones.md) enables or disables each file and its commands. `@lop.command` declarations are accepted only while loading command files; the panel editor does not register buttons.
+Files use `@lop.command` to declare classes derived from `lop.Command` as commands. Each command accesses its host, `lop.Host`, with `self.host`. The [extension manager](../../gestor-de-extensiones.md) enables or disables each file and its commands. `@lop.command` declarations are accepted only while loading command files; the panel editor does not register buttons.
 
-`Sdk/example/python` contains **Point data (Python)** and **Select object (Python)**, with PNG (*Portable Network Graphics*) icons. Commands use **Esc** to cancel; **Stop** applies to the editor script.
+`Sdk/example/python` contains example commands, such as **Point data (Python)** and **Select object (Python)**, with PNG (*Portable Network Graphics*) icons. Commands use **Esc** to cancel; **Stop** applies to the editor script.
 
 ## Distributed environment
 
 Lot Of Points prepares 64-bit CPython 3.13 and `numpy` 2.5.4 through `Lop.Scripting/Obtener-Python.ps1`. The environment includes neither `pip` nor a package installer in the panel. If the interpreter cannot be found, **Output** shows “No python3XX.dll in *folder*”.
 
-Members of `lop.viewer` retain .NET names, such as `PointSizeScale`. `lop.Host` methods use SDK names, such as `ask_point` and `process_tiles`. See the [examples](ejemplos.md) and [module reference](referencia.md) for contracts and conversions.
+Members of `lop.viewer` retain .NET names, such as `PointSizeScale`. `lop.Host` and `lop.TaskHost` methods use SDK names, such as `ask_point` and `process_tiles`. See the [examples](ejemplos.md) and [module reference](referencia.md) for contracts and conversions.

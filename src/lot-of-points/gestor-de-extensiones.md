@@ -30,8 +30,8 @@ Para instalar una DLL:
 
 El programa busca primero en esa carpeta y después en `algorithms` de su instalación.
 El programa carga las DLL por orden alfabético dentro de cada carpeta.
-Las DLL deben exportar `lop_register_commands`; Lot Of Points no carga extensiones que exporten únicamente
-`lop_register`. Consulta [Instalar y comprobar una DLL](programacion/c-cpp/instalar-y-comprobar.md).
+Las DLL deben exportar `lop_register_extension`; Lot Of Points no carga extensiones que exporten únicamente
+`lop_register_commands` o `lop_register`. Consulta [Instalar y comprobar una DLL](programacion/c-cpp/instalar-y-comprobar.md).
 
 Para instalar comandos de Python:
 
@@ -98,6 +98,7 @@ El panel **Salida** muestra los problemas de carga con el prefijo «Extensiones:
 Lot Of Points conserva la primera declaración válida de cada identificador y muestra un aviso si encuentra otra declaración con ese identificador.
 El programa publica cada aviso una vez por sesión.
 
-Al cerrar Lot Of Points con hilos de comandos de extensiones en ejecución, el programa solicita su cancelación
-y espera hasta 3 segundos. El programa muestra el mensaje
-«Cancelando los comandos de las extensiones antes de cerrar Lot Of Points…» durante esa espera.
+Las extensiones ejecutan sus cálculos en tareas en segundo plano. Al cerrar Lot Of Points con tareas en marcha,
+el programa pide confirmación. Si pulsas **Cerrar y cancelar las tareas**, el programa solicita su cancelación y
+muestra «Cancelando las tareas en segundo plano antes de cerrar Lot Of Points…». El programa espera hasta
+3 segundos a que terminen las tareas de las extensiones.

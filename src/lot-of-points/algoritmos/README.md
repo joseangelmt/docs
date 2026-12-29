@@ -18,9 +18,9 @@ La DLL de ejemplo `lop_examples.dll` distribuye sus botones así:
 
 | Pestaña | Sección | Comandos |
 |---|---|---|
-| Visualización | Algoritmos básicos | Información y Datos del punto. |
-| Herramientas de selección | Algoritmos básicos | Seleccionar objeto. |
-| Clasificación de puntos | Algoritmos básicos | Quitar clasificación y Clasificar por altura. |
+| Visualización | Utilidades | Información, Datos del punto y Puntos alrededor. |
+| Selección | Utilidades | Seleccionar objeto. |
+| Clasificación de puntos | Utilidades | Quitar clasificación y Clasificar por altura. |
 
 El [gestor de extensiones](../gestor-de-extensiones.md) permite habilitar o deshabilitar los comandos.
 La sección de [Programación](../programacion/README.md) explica cómo crear extensiones.
@@ -90,9 +90,11 @@ El botón de otro comando también solicita la cancelación del comando activo.
 Una llamada a `process_tiles` cancelada descarta los resultados de esa llamada.
 La cancelación no revierte una llamada anterior que el mismo comando ya haya confirmado.
 
-Al cerrar Lot Of Points con hilos de comandos de extensiones en ejecución, el programa solicita la
-cancelación y muestra «Cancelando los comandos de las extensiones antes de cerrar Lot Of Points…».
-El programa espera hasta 3 segundos a que terminen los hilos y no permite iniciar comandos durante esa espera.
+Al cerrar Lot Of Points con tareas en segundo plano en marcha, el programa muestra cuántas hay y pide confirmación.
+Si pulsas **Cerrar y cancelar las tareas**, el programa solicita la cancelación de las tareas, muestra
+«Cancelando las tareas en segundo plano antes de cerrar Lot Of Points…» y no permite iniciar comandos.
+El programa espera sin límite de tiempo a que finalicen las tareas de creación de niveles de detalle y hasta
+3 segundos a que terminen las demás tareas, incluidas las de las extensiones.
 
 ## Parámetros y teselas
 

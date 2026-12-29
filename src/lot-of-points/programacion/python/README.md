@@ -3,7 +3,7 @@
 
 El módulo `lop` ofrece una interfaz de programación de aplicaciones (API) para controlar el visor desde
 guiones y para añadir comandos al ribbon. Los comandos de Python disponen de las operaciones del kit de
-desarrollo de software (SDK) de C y C++ mediante `lop.Host`.
+desarrollo de software (SDK) de C y C++ mediante `lop.Host` y, en las tareas en segundo plano, `lop.TaskHost`.
 
 ## Escribir y ejecutar un guion
 
@@ -55,12 +55,13 @@ importados durante la sesión.
 3. Reinicia Lot Of Points.
 4. Comprueba los botones en las pestañas que declara cada comando.
 
-Los archivos usan `@lop.command` para declarar sus botones y reciben un `lop.Host` en cada ejecución.
+Los archivos usan `@lop.command` para declarar como comandos clases derivadas de `lop.Command`. Cada comando accede a
+su anfitrión, `lop.Host`, con `self.host`.
 El [gestor de extensiones](../../gestor-de-extensiones.md) permite habilitar o deshabilitar cada archivo
 y sus comandos. La declaración `@lop.command` solo se admite durante la carga de archivos de comandos;
 el editor del panel no registra botones.
 
-La carpeta `Sdk/example/python` contiene **Datos del punto (Python)** y **Seleccionar objeto (Python)**,
+La carpeta `Sdk/example/python` contiene comandos de ejemplo, como **Datos del punto (Python)** y **Seleccionar objeto (Python)**,
 con sus iconos en formato PNG (*Portable Network Graphics*). Los comandos usan **Esc** para cancelar; **Detener** corresponde al guion del editor.
 
 ## Entorno distribuido
@@ -70,5 +71,5 @@ Lot Of Points prepara CPython 3.13 de 64 bits y `numpy` 2.5.4 mediante
 Si el programa no encuentra el intérprete, **Salida** muestra «No hay python3XX.dll en *carpeta*».
 
 Los miembros de `lop.viewer` conservan los nombres de .NET, como `PointSizeScale`.
-Los métodos de `lop.Host` usan los nombres del SDK, como `ask_point` y `process_tiles`.
+Los métodos de `lop.Host` y `lop.TaskHost` usan los nombres del SDK, como `ask_point` y `process_tiles`.
 Consulta los [ejemplos](ejemplos.md) y la [referencia del módulo](referencia.md) para los contratos y conversiones.

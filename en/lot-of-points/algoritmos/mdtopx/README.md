@@ -1,8 +1,8 @@
 # MDTopX
 <!-- id: lot-of-points-pestana-mdtopx -->
-<!-- origen: 8b9ba42491adaa007843a3bc1ef49eb0b8fd6a84 -->
+<!-- origen: bd28c35e3368276a57b97837f5db386f28281aec -->
 
-The dynamic-link library (DLL) `lop_magic_surface.dll` adds two commands through `lop_register_commands`. Buttons appear in **MDTopX** on **Point classification** (`lop.tab.classification`). The DLL supplies Spanish text for language `es` and English for other languages.
+The dynamic-link library (DLL) `lop_magic_surface.dll` adds two commands through `lop_register_extension`. Buttons appear in **MDTopX** on **Point classification** (`lop.tab.classification`). The DLL supplies Spanish text for language `es` and English for other languages.
 
 | Button | Operation | Button requirement |
 |---|---|---|

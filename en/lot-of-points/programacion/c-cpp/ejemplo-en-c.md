@@ -1,20 +1,26 @@
 # C example
 <!-- id: lot-of-points-sdk-ejemplo-c -->
-<!-- origen: 6d5f7131f48fcf88d55b38ec68c3ee723f8dc61e -->
+<!-- origen: c08157aa98d6ac805e98afd8f700fa43817a6531 -->
 
-This example declares **Borrar por intensidad** (Delete by intensity) using the current software development kit (SDK). The dynamic-link library (DLL) queries clouds, chooses those with an edit log and original-file indices, and calls `process_tiles`.
+This example declares **Borrar por intensidad** (Delete by intensity) with the software development kit (SDK) 0.11. The command starts a background task that queries the open clouds, chooses those with an edit log and original-file indices, and uses `process_tiles` to delete the points whose intensity is below a threshold.
 
 ## Code
 
-Save this as `intensity_filter.c`:
+Save the following as `intensity_filter.c`:
 
 ```c
 #include "lop_sdk.h"
 #include <stdlib.h>
 
+typedef struct intensity_filter
+{
+    lop_command_host const* host;
+    double minimum_intensity;
+} intensity_filter;
+
 static lop_parameter const parameters[] = {
     { "min_intensity", "Intensidad mínima", "Borra puntos de menor intensidad.",
-      LOP_PARAMETER_INTEGER, 100.0, 0.0, 65535.0, "", NULL }
+      LOP_PARAMETER_INTEGER, 100.0, 0.0, 65535.0, "" }
 };
 
 static int process_tile(void* user_data, lop_tile const* tile,
@@ -37,24 +43,23 @@ static int process_tile(void* user_data, lop_tile const* tile,
     return LOP_OK;
 }
 
-static int run(lop_command const* command, double const* values,
-    lop_command_host const* host)
+static int delete_by_intensity(void* user_data, lop_task_host const* task)
 {
+    intensity_filter* filter = (intensity_filter*)user_data;
     lop_cloud const* clouds;
     uint32_t count, chosen = 0, i;
     uint32_t* ids;
     lop_tile_options options = {0};
     lop_tiles_summary summary = {0};
     int outcome;
-    (void)command;
 
-    outcome = host->clouds(host->context, &clouds, &count);
+    outcome = task->clouds(task->context, &clouds, &count);
     if (outcome != LOP_OK)
         return outcome;
     ids = (uint32_t*)malloc(sizeof(uint32_t) * (count ? count : 1));
     if (!ids)
     {
-        host->log(host->context, "Borrar por intensidad: sin memoria.");
+        task->log_error(task->context, "Borrar por intensidad: sin memoria.");
         return LOP_FAILED;
     }
     for (i = 0; i < count; ++i)
@@ -63,7 +68,7 @@ static int run(lop_command const* command, double const* values,
     if (chosen == 0)
     {
         free(ids);
-        host->log(host->context, "Borrar por intensidad: no hay nubes editables con índices originales.");
+        task->log_error(task->context, "Borrar por intensidad: no hay nubes editables con índices originales.");
         return LOP_OK;
     }
     options.tile_core_side_length_cloud_units = 100.0;
@@ -71,41 +76,83 @@ static int run(lop_command const* command, double const* values,
     options.flags = LOP_TILES_CONCURRENT;
     options.estimated_peak_bytes_per_point = 1.0;
     options.process_tile = process_tile;
-    options.user_data = (void*)&values[0];
-    outcome = host->process_tiles(host->context, ids, chosen, &options, &summary);
+    options.user_data = &filter->minimum_intensity;
+    outcome = task->process_tiles(task->context, ids, chosen, &options, &summary);
     free(ids);
     if (outcome == LOP_OK)
-        host->log(host->context, "Borrar por intensidad: procesamiento terminado.");
+        task->log(task->context, "Borrar por intensidad: procesamiento terminado.");
     return outcome;
 }
 
-LOP_SDK_EXPORT int lop_register_commands(uint32_t api_version, char const* language,
-    lop_command const** commands, uint32_t* command_count)
+static void* create(lop_command const* command, double const* values,
+    lop_command_host const* host)
 {
-    static lop_command list[1] = {0};
+    intensity_filter* filter = (intensity_filter*)malloc(sizeof(intensity_filter));
+    (void)command;
+    if (!filter)
+    {
+        host->log_error(host->context, "Borrar por intensidad: sin memoria.");
+        return NULL;
+    }
+    filter->host = host;
+    filter->minimum_intensity = values[0];
+    return filter;
+}
+
+static int on_event(void* instance, lop_event const* event)
+{
+    intensity_filter* filter = (intensity_filter*)instance;
+    lop_command_host const* host = filter->host;
+    if (event->type == LOP_EVENT_START)
+    {
+        if (host->start_background_task(host->context, "Borrar por intensidad",
+                delete_by_intensity, filter) != LOP_OK)
+            host->log_error(host->context, "Borrar por intensidad: la tarea no se ha iniciado.");
+        host->finish(host->context);
+    }
+    return 0;
+}
+
+static void destroy(void* instance)
+{
+    free(instance);
+}
+
+LOP_SDK_EXPORT int lop_register_extension(uint32_t api_version, char const* language,
+    lop_extension* extension)
+{
+    static lop_command command;
     (void)language;
     if (api_version != LOP_SDK_API_VERSION)
         return LOP_FAILED;
-    list[0].id = "example.intensity_filter";
-    list[0].name = "Borrar por intensidad";
-    list[0].existing_tab_id = "lop.tab.classification";
-    list[0].ribbon_section = "Filtros";
-    list[0].description = "Borra puntos cuya intensidad es menor que el umbral.";
-    list[0].parameters = parameters;
-    list[0].parameter_count = 1;
-    list[0].run = run;
-    list[0].requirements = LOP_REQUIRES_EDITABLE_CLOUD;
-    *commands = list;
-    *command_count = 1;
+    command.id = "example.intensity_filter";
+    command.name = "Borrar por intensidad";
+    command.existing_tab_id = "lop.tab.classification";
+    command.ribbon_section = "Filtros";
+    command.description = "Borra puntos cuya intensidad es menor que el umbral.";
+    command.parameters = parameters;
+    command.parameter_count = 1;
+    command.create = create;
+    command.on_event = on_event;
+    command.destroy = destroy;
+    command.requirements = LOP_REQUIRES_EDITABLE_CLOUD;
+    extension->commands = &command;
+    extension->command_count = 1;
     return LOP_OK;
 }
 ```
 
-The declaration and its text are static so the program can read them while the DLL is loaded. This example returns Spanish text for every received language.
+`lop_register_extension` declares the command. The declaration and its text are static because Lot Of Points reads them while the DLL is loaded. The example declares Spanish text for every received language.
 
-`run` does not filter by `visible`: it also processes hidden clouds meeting the conditions. It passes the threshold to each tile through `options.user_data`. `process_tiles` waits for tiles to finish before returning, so the threshold pointer remains valid throughout processing.
+`create` copies the threshold, because `values` is only valid until `create` returns, and stores `host`, which remains valid until `destroy` returns.
 
-`LOP_TILES_CONCURRENT` allows concurrent calls to `process_tile`. The calculation reads the shared threshold and writes only to its tile's result. The 1-byte-per-point memory estimate corresponds to a calculation allocating no additional memory. With 0, the program would apply the default estimate of 1024 bytes per point.
+On receiving `LOP_EVENT_START`, `on_event` starts the task and calls `finish`. Lot Of Points does not call `destroy` until the task returns, so the task can read the instance.
+
+The task does not filter by `visible`: it also processes hidden clouds that meet the conditions. `process_tiles` waits for the tiles to finish before returning, so the pointer to the threshold that the tiles receive remains valid throughout processing.
+
+`LOP_TILES_CONCURRENT` allows `process_tile` to run for several tiles at once. The calculation reads the shared threshold and writes only to the result of its tile. The estimate of 1 byte per point corresponds to a calculation that allocates no additional memory. With 0, the program would apply the default estimate of 1024 bytes per point.
+
+The example writes with `log_error` the reasons why it does not complete the deletion requested by the user. `log_error` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
 
 ## Build with CMake
 
@@ -134,9 +181,9 @@ With the Visual Studio generator, the DLL is written to `build\Release\intensity
 ## Install and check
 
 1. Copy the DLL to `%AppData%\lop\algorithms` with Lot Of Points closed.
-2. Open Lot Of Points and check **Borrar por intensidad**, in **Filtros** on **Point classification**.
+2. Open Lot Of Points and check the **Borrar por intensidad** button, in **Filtros** on **Point classification**.
 3. Open a cloud and adjust **Intensidad mínima** in **Settings**, under **Filtros**.
-4. Click **Borrar por intensidad**.
+4. Click **Borrar por intensidad** and follow its progress in the **Background tasks** pane.
 5. Click **Undo** on the title bar to undo the committed event.
 
 See [Install and check a DLL](instalar-y-comprobar.md) if the command does not load.

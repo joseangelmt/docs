@@ -1,7 +1,7 @@
 # Información
 <!-- id: lot-of-points-informacion -->
 
-**Información**, en la sección **Algoritmos básicos** de **Visualización**, consulta las nubes abiertas
+**Información**, en la sección **Utilidades** de **Visualización**, consulta las nubes abiertas
 y escribe sus estadísticas en **Salida**. El botón se habilita cuando hay alguna nube abierta.
 
 El comando procesa también las nubes ocultas y las remotas. El modo de solo lectura no necesita registro
@@ -18,7 +18,8 @@ que el del archivo original.
 
 ## Salida
 
-El comando escribe un bloque por nube cuando `process_tiles` devuelve `LOP_OK`.
+El comando inicia una tarea en segundo plano. La tarea escribe un bloque por nube cuando `process_tiles` termina
+correctamente.
 Una nube sin puntos también tiene bloque, con el nombre, la ruta y el recuento 0.
 
 | Línea | Contenido |
@@ -56,7 +57,7 @@ El comando calcula la densidad media dividiendo el número de puntos entre la su
 |---|---|---|---|
 | Lado de la celda de la superficie | Unidades de la nube | 1 | 0,1–100 |
 
-Abre **Configuración** y selecciona **Algoritmos básicos** para ajustar el parámetro del grupo **Información**.
+Abre **Configuración** y selecciona **Utilidades** para ajustar el parámetro del grupo **Información**.
 La salida expresa las superficies en unidades de la nube al cuadrado y las densidades en puntos por unidad
 al cuadrado.
 
@@ -69,5 +70,6 @@ al cuadrado.
 | Modo | Solo lectura. |
 
 El identificador es `lop.example.information`.
-El código `Sdk/example/information.c` prepara el estado en `run`, acumula los datos en la función
-de cada tesela y escribe los bloques cuando `process_tiles` devuelve `LOP_OK`.
+El código está en `Sdk/example/information.cpp`. El método `on_start` del comando lee el parámetro e inicia una tarea
+con `run_in_background`. La tarea llama a `process_tiles` en modo de solo lectura, acumula los datos en la función
+de cada tesela y escribe los bloques cuando `process_tiles` termina correctamente.

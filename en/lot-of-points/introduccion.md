@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: 4f8fb078ac3d59b5c2a379b616f21383b0ba465e -->
+<!-- origen: 6f14cd2c9da47f42fbfec98c36b5ca7269072bed -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -223,4 +223,4 @@ Commands modifying points by tiles need the original indices in `.index.atributo
 
 ## Close the program
 
-When closing Lot Of Points with extension command threads running, the program requests cancellation, displays “Cancelling the extension commands before closing Lot Of Points…” and waits up to 3 seconds for the threads to finish. Commands cannot start during this wait.
+When closing Lot Of Points with background tasks running, the program shows how many there are and asks for confirmation. If you click **Close and cancel the tasks**, the program requests cancellation of the tasks, displays “Cancelling the background tasks before closing Lot Of Points…” and prevents commands from starting. The program waits without a time limit for the level of detail creation tasks to finish and up to 3 seconds for the other tasks, including those of extensions.

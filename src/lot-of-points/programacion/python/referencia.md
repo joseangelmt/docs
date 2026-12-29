@@ -228,12 +228,18 @@ Un error de Lot Of Points dentro de una llamada llega al guion como una excepci�
 ```python
 @lop.command(id, name, *, existing_tab_id="", new_tab_title="",
              ribbon_section="", description="", parameters=(), icon="",
-             requirements=0, module="")
-def command_function(host):
-    ...
+             requirements=0, module="", cancels_previous=False)
+class MyCommand(lop.Command):
+    def on_start(self):
+        ...
 ```
 
-Exactamente uno de `existing_tab_id` y `new_tab_title` debe contener texto.
+`@lop.command` declara una clase derivada de `lop.Command`; decorar una función lanza `TypeError`.
+Lot Of Points crea una instancia de la clase, sin argumentos, cada vez que el usuario lanza el comando.
+El comando sigue en marcha hasta que llama a `self.finish()` o el usuario pulsa **Esc**.
+
+Como máximo uno de `existing_tab_id` y `new_tab_title` puede contener texto. Un comando sin pestaña no tiene botón:
+lo lanza un control de un panel.
 Los identificadores de pestañas existentes son `lop.tab.view`, `lop.tab.draw`, `lop.tab.edit` y
 `lop.tab.classification`. `ribbon_section` determina la sección del plugin.
 `icon` es la ruta de una imagen PNG (*Portable Network Graphics*), relativa a la carpeta del guion. La imagen debe medir 32 × 32 píxeles y contener un dibujo negro sobre fondo transparente.
@@ -249,44 +255,92 @@ Una nube editable para este requisito necesita registro de ediciones e índices 
 `.` y `-`. Con `""`, el comando no requiere licencia. Si module contiene texto, Lot Of Points solo muestra y
 ejecuta el comando si una licencia activada en el equipo incluye el módulo indicado. Consulta [Publicar en la tienda de extensiones](../publicar-en-la-tienda.md).
 
+Con `cancels_previous=False`, lanzar el comando no finaliza los comandos en marcha. Con `cancels_previous=True`,
+los finaliza antes, salvo los que tienen un panel o se mantienen debajo de los nuevos con
+`set_kept_below_new_commands`. `cancels_previous` existe desde Lot Of Points 1.0.35.
+
 ```python
-lop.Parameter(id, name, default, minimum, maximum, unit="",
-              description="", settings_group=None, type="real")
+lop.Parameter(id, name, default=None, minimum=None, maximum=None, unit="",
+              description="", settings_group=None, type="real",
+              file_extensions=())
 ```
 
-`type` admite `"real"`, `"integer"` y `"boolean"`.
-`settings_group` agrupa controles en **Configuración**; `host.parameter_value(id)` obtiene el valor
-que el programa tomó al iniciar el comando.
+`type` admite `"real"`, `"integer"`, `"boolean"`, `"file_path"` y `"text"`. Los tres primeros exigen `default`,
+`minimum` y `maximum`.
+`settings_group` agrupa controles en **Configuración**. El comando lee el valor que el programa tomó al lanzarlo
+con `self.host.parameter_value(id)`, o con `parameter_file_path(id)` y `parameter_text(id)` para los dos últimos tipos.
+
+### lop.Command
+
+El programa llama a los métodos del comando en el hilo de la interfaz, de uno en uno. Los métodos de ratón y teclado
+devuelven `True` para consumir el evento. `self.host` está disponible desde `on_start`, no en el constructor.
+
+| Método | Cuándo se llama |
+|---|---|
+| `on_start()` | Al lanzar el comando. |
+| `on_set_focus()`, `on_lost_focus()`, `on_focus_restored()` | Al recibir el foco, al retirar el comando de la pila y al volver el comando a la cima de la pila. |
+| `on_mouse_button_down(button, position, double_click)`, `on_mouse_button_up(button, position)` | Al pulsar y soltar un botón. |
+| `on_mouse_move(position, is_any_mouse_button_pressed)`, `on_mouse_wheel(delta, position, control, shift)` | Al mover el puntero y al girar la rueda. |
+| `on_key_down(key)` | Al pulsar una tecla; si no consume **Esc**, el comando termina. |
+| `on_panel_action(panel_id, action)`, `on_panel_value_changed(panel_id, key, value)` | Al usar el panel del comando. |
+| `on_view_frame(frame)`, `on_banner_action(action_name)` | En los fotogramas pedidos y al pulsar un botón del banner. |
+| `on_finish()` | Último evento del comando. |
+
+`on_start`, `on_panel_action`, `on_panel_value_changed` y `on_banner_action` pueden declararse con `async def`
+para esperar peticiones del anfitrión con `await`.
 
 ### lop.Host
 
-El programa entrega el anfitrión a la función del comando y mantiene ese anfitrión válido durante la ejecución.
-Las llamadas que esperan puntos o teselas bloquean el hilo del comando y permiten que la interfaz atienda la navegación.
+El programa entrega el anfitrión en `self.host`. Ninguno de sus métodos espera. Las peticiones se esperan con `await`
+y devuelven `None` si se cancelan o el comando termina; lanzan `lop.RequestFailed` si fallan.
+El comando recibe otros eventos mientras espera la respuesta.
+
+| Petición | Resultado |
+|---|---|
+| `ask_point(prompt, preview=None)` | `Point3` del clic o del punto confirmado con el tentativo. |
+| `ask_cloud_point(prompt, preview=None, accept=None)` | `Point` de una nube. |
+| `ask_geometry(prompt)` | `Geometry`. |
+| `points_in_sphere(center, radius, cloud_ids=None)` | `Points`. |
+| `clouds()` | Lista de `Cloud` en orden de **Capas**. |
+| `ask_file(extensions=())`, `ask_save_file_path(suggested_file_name, file_type_name, extension)` | Ruta del archivo. |
+| `ask_crs(prompt, initial_crs_wkt="")` | Sistema de referencia en WKT (*Well-Known Text*). |
+| `show_dialog(dialog_id, check_acceptance=None)` | `True` si el usuario pulsa el botón principal. |
+| `ask_original_to_world_transform_change(cloud_id, original_to_world_transform, crs_wkt="")`, `animate_camera(pose)` | `True` si el usuario acepta el cambio o la cámara llega a la posición. |
 
 | Método | Resultado y condiciones |
 |---|---|
 | `log(message)` | Escribe una línea en **Salida**; si el contenido del panel está oculto, su pestaña parpadea hasta que el usuario muestra el panel **Salida**. |
+| `log_error(message)` | Escribe una línea en **Salida** como error; si el contenido del panel está oculto, su pestaña parpadea en rojo hasta que el usuario muestra el panel **Salida**. |
 | `status(message)` | Escribe en la barra de estado; una cadena vacía borra el mensaje. |
-| `cancelled()` | `True` si se ha solicitado la cancelación. |
-| `ask_point(prompt, accept_point=None)` | Devuelve un `Point`, o `None` al cancelar. |
-| `points_in_sphere(center, radius, cloud_ids=None)` | Devuelve `Points`, o `None` al cancelar. |
-| `select_points(points, indices)` | Sustituye la selección; devuelve `False` al cancelar o si se ha cerrado alguna nube de esos puntos. |
+| `finish()` | Retira el comando de la pila; las tareas en segundo plano siguen. |
+| `run_in_background(name, work)` | Ejecuta `work(task)` con un `TaskHost` en un hilo de fondo; lanza `RuntimeError` si el programa no inicia la tarea. |
+| `select_points(points, indices)` | Sustituye la selección; devuelve `False` si el comando ha terminado o se ha cerrado alguna nube de esos puntos. |
 | `show_temporary_line(vertices, closed=False)` | Dibuja una polilínea temporal de secuencias `(x, y, z)`; una lista vacía la retira. |
 | `class_name(classification)` | Nombre actual de la clase del panel **Clasificaciones**, o cadena vacía; exige un entero entre 0 y 255. |
-| `clouds()` | Lista de `Cloud` en orden de **Capas**, o `None` al cancelar. |
-| `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` al terminar, `None` al cancelar; lanza `ProcessTilesFailed` si falla. |
-| `load_geopackage(geopackage_file_path)` | `True` si carga el archivo como capas; `False` al cancelar o fallar. **Salida** recoge el motivo del fallo. |
-| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` al terminar, `None` al cancelar o fallar; lanza `ValueError` o `TypeError` si un argumento no es válido. **Salida** recoge el motivo del fallo. |
-| `parameter_value(id)` | Valor del parámetro que el programa tomó al iniciar el comando; lanza `KeyError` si el identificador no existe. |
+| `parameter_value(id)` | Valor del parámetro que el programa tomó al lanzar el comando; lanza `KeyError` si el identificador no existe. |
 
-`ask_point` espera un clic sobre una nube visible y ofrece al filtro `accept_point(point, cloud)`
-los candidatos no borrados que estén a 0,05 unidades de la nube o menos del punto pulsado.
-El filtro recibe candidatos de todas las nubes abiertas, incluidas las ocultas, del más cercano al más lejano.
-El filtro devuelve `True` para aceptar y `False` para probar el candidato siguiente; una excepción del filtro
-se propaga al comando. Sin filtro, la función acepta el punto más cercano de las nubes visibles.
-Si ningún candidato sirve, el programa espera otro clic. La consulta respeta el aislamiento.
+`lop.Host` ofrece además métodos para las geometrías temporales, los paneles y cuadros de diálogo, la cámara, el
+banner y las carpetas de datos de la extensión, como `show_temporary_geometries`, `show_panel`, `set_camera_pose`,
+`show_banner` y `get_extension_data_directory_path`.
 
-`points_in_sphere` admite un `Point` o una secuencia `(x, y, z)` como centro.
+Usa `log_error` cuando la operación que ha pedido el usuario no se ha completado. Usa `log` para resultados,
+avances, cancelaciones y operaciones completadas con limitaciones.
+Los anfitriones de las tareas en segundo plano, de las teselas y de los avisos de nube también tienen
+`log_error(message)`.
+
+Lot Of Points escribe como error la traza de una excepción que la extensión no captura en un comando, en una
+tarea en segundo plano, en una tesela o en un aviso de nube. Si el usuario ha cancelado la tarea, el programa escribe
+como información las trazas de la tarea y de sus teselas, y la pestaña del panel **Salida** no parpadea en rojo.
+
+`log_error` existe desde el SDK 0.11, incluido en Lot Of Points 1.0.35: al
+[publicar la extensión](../publicar-en-la-tienda.md#publicar-una-versión), declara 1.0.35 como versión mínima de Lot Of Points.
+
+`ask_cloud_point` devuelve el punto no borrado de una nube visible más cercano al punto pulsado, a 0,05 unidades
+de la nube o menos. Con un filtro `accept(point, cloud)`, el programa le ofrece los candidatos no borrados de todas
+las nubes abiertas, incluidas las ocultas, del más cercano al más lejano, hasta que el filtro devuelve `True`.
+Una excepción del filtro se propaga al comando. Si ningún candidato sirve, el programa espera otro clic.
+
+`points_in_sphere` admite un `Point`, un `Point3` o una secuencia `(x, y, z)` como centro.
 El radio debe ser finito y mayor o igual que 0, en unidades de la nube.
 Con `cloud_ids=None` o una lista vacía, la función consulta las nubes visibles.
 Con identificadores explícitos, la función consulta las nubes indicadas que sigan abiertas, incluidas las ocultas.
@@ -297,6 +351,25 @@ Para convertir una máscara booleana en índices, usa `numpy.flatnonzero(mask)`.
 La función rechaza índices negativos o mayores o iguales que el número de puntos.
 La selección permanece al terminar el comando para aplicar **Borrar**, **Clasificar** o **Aislar**.
 Una lista vacía de índices limpia la selección.
+
+### lop.TaskHost
+
+`run_in_background(name, work)` muestra `name` en el panel **Tareas en segundo plano**. El comando puede llamar a
+`finish()` a continuación. Los métodos de `TaskHost` pueden esperar.
+
+| Método | Resultado y condiciones |
+|---|---|
+| `log(message)`, `log_error(message)` | Como en `lop.Host`. |
+| `report_state(state)`, `report_progress(fraction)` | Texto de estado y fracción completada de la tarea. |
+| `cancelled()` | `True` si el usuario ha cancelado la tarea. |
+| `clouds()` | Lista de `Cloud` en orden de **Capas**, o `None` al cancelar. |
+| `points_in_sphere(center, radius, cloud_ids=None)` | `Points`, o `None` al cancelar. |
+| `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` al terminar, `None` al cancelar; lanza `ProcessTilesFailed` si falla. |
+| `read_cloud_points(cloud_ids, process_point_block, required_extra_fields=0, max_block_point_count=0)` | Recorre los puntos en bloques; `None` al cancelar. |
+| `add_points(cloud_id, x, y, z, ...)`, `commit_point_changes(cloud_id, original_point_index, classification=None, deleted=None)` | `add_points` añade puntos y confirma la edición. `commit_point_changes` cambia la clase o borra los puntos indicados y confirma la edición. |
+| `start_editing_event(cloud_ids)` | Reúne las ediciones siguientes en un evento; `end_editing_event()` lo cierra. |
+| `load_geopackage(geopackage_file_path)` | `True` si carga el archivo como capas; `False` al cancelar o fallar. **Salida** recoge el motivo del fallo. |
+| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` al terminar, `None` al cancelar o fallar; lanza `ValueError` o `TypeError` si un argumento no es válido. **Salida** recoge el motivo del fallo. |
 
 `export_cloud` escribe la nube `cloud_id` con sus ediciones confirmadas y sus puntos añadidos en `file_path`.
 `format` es `"las"`, `"laz"` o `"e57"`. `coordinates` es `"world"` (coordenadas del mundo, con la transformación de la nube)
@@ -316,18 +389,20 @@ con el permiso de exportación de nubes y la tarea ha confirmado cambios en esa 
 ### Point, Points y Cloud
 
 `Point` contiene `x`, `y`, `z`, `original_point_index`, `cloud_id`, `intensity`,
-`classification`, `return_number`, `number_of_returns`, `red`, `green` y `blue`.
+`classification`, `return_number`, `number_of_returns`, `red`, `green`, `blue` y `classification_flags`.
 El identificador de nube permanece válido mientras la nube siga abierta.
 El índice del original empieza en 0; `lop.UNKNOWN_ORIGINAL_POINT_INDEX` indica que la nube no conserva ese dato.
 
-`Points` expone esas propiedades como columnas de `numpy` de solo lectura.
+`Points` expone esas propiedades, salvo `classification_flags`, como columnas de `numpy` de solo lectura.
 `len(points)` devuelve el recuento y `points[i]` devuelve un `Point`.
 Las columnas comparten la memoria del resultado sin copiarla y conservan esa memoria mientras exista alguna
 columna o el objeto `Points`. Python libera el resultado sin una llamada explícita a `release_points`.
-`points.complete` vale `False` si algún nodo no se pudo leer o no llegó en el plazo de 2 minutos.
+`points.complete` vale `False` si la carga no ha terminado completa, por ejemplo si algún nodo no se ha podido leer
+o no ha llegado en el plazo de 2 minutos.
 
 `Cloud` es una copia con `cloud_id`, `name`, `original_path`, `visible`, `remote`, `editable`,
-`has_original_point_indices`, `extra_fields`, `box_min` y `box_max`.
+`has_original_point_indices`, `extra_fields`, `box_min`, `box_max`, `original_to_world_transform`,
+`original_point_count` y `added_point_count`.
 Los límites son tuplas de tres coordenadas. La copia sigue siendo válida después de otra llamada a `clouds`,
 aunque el estado de la nube pueda cambiar.
 
@@ -356,12 +431,12 @@ El lado del núcleo debe ser mayor que 0 y no superar 10.000.000 de unidades de 
 El solape admite de 0 a 10.000.000 de unidades de la nube, ambos incluidos.
 El lado predeterminado 0 debe sustituirse antes de ejecutar `process_tiles`.
 
-`required_extra_fields` combina `lop.FIELD_GPS_TIME` y `lop.FIELD_POINT_SOURCE_ID`: tiempo del
-sistema de posicionamiento global (GPS) e identificador de pasada.
+`required_extra_fields` combina `lop.FIELD_GPS_TIME` (tiempo del sistema de posicionamiento global, GPS),
+`lop.FIELD_POINT_SOURCE_ID` (identificador de pasada) y `lop.FIELD_CLASSIFICATION_FLAGS`.
 `point_order` admite `lop.ORDER_ORIGINAL_POINT_INDEX` y `lop.ORDER_SOURCE_AND_GPS_TIME`;
-el segundo orden exige los dos atributos adicionales.
+el segundo orden exige los dos primeros atributos.
 
-El comando pasa a `process_tiles` los identificadores que elige de `clouds()`, también de nubes ocultas.
+La tarea pasa a `process_tiles` los identificadores que elige de `clouds()`, también de nubes ocultas.
 Cada nube debe estar abierta y aportar los atributos pedidos.
 Para modificar puntos, cada nube necesita registro de ediciones e índices originales.
 Con `read_only=True`, el programa no exige esos dos datos y entrega `result=None`.
@@ -375,20 +450,23 @@ el bloqueo global del intérprete (GIL, del inglés *Global Interpreter Lock*).
 `estimated_peak_bytes_per_point` estima la memoria máxima que asigna el cálculo por punto.
 El valor 0 aplica `lop.DEFAULT_PEAK_BYTES_PER_POINT`, que vale 1024 bytes por punto.
 
-El programa muestra los resultados durante el procesamiento. Una llamada que confirma cambios en puntos
-añade un evento al historial. El historial muestra el nombre actual del comando si está disponible, o el código.
-`TilesSummary` contiene `reclassified_point_count`, `deleted_point_count` y `changed_cloud_count`.
+El programa muestra los resultados durante el procesamiento. Una llamada que confirma cambios
+añade un evento al historial, salvo que la tarea tenga abierto un evento con `start_editing_event`.
+El historial muestra el nombre del comando, o el de la tarea si no la inició un comando.
+`TilesSummary` contiene `reclassified_point_count`, `deleted_point_count`, `changed_cloud_count`,
+`added_point_count` y `discarded_added_point_count`.
 La cancelación descarta los resultados de esa llamada. Un fallo al guardar puede dejar cambios confirmados
 en algunas nubes.
 
 Durante la llamada, el usuario no puede cerrar las nubes reservadas; puede abrir otras y cerrar nubes
-no reservadas. Al cerrar Lot Of Points, el programa solicita la cancelación y espera hasta 3 segundos
-a que terminen los hilos de comandos.
+no reservadas. Al cerrar Lot Of Points con tareas en marcha, el programa pide confirmación; si el usuario confirma
+el cierre, solicita la cancelación de las tareas y espera hasta 3 segundos a que terminen las tareas de las
+extensiones.
 
 ### Tile, TileResult y TileHost
 
-`Tile` contiene las columnas de puntos, sin `cloud_id` por columna, y añade `in_core`, `gps_time`
-y `point_source_id`. Los atributos adicionales valen `None` si las opciones no los piden.
+`Tile` contiene las columnas de puntos, sin `cloud_id` por columna, y añade `in_core`, `gps_time`,
+`point_source_id` y `classification_flags`. Las tres últimas columnas valen `None` si las opciones no las piden.
 Sus propiedades `point_count`, `core_min`, `core_max`, `tile_index`, `tile_count` y `cloud_id`
 identifican la tesela. `len(tile)` devuelve `point_count`.
 
@@ -402,8 +480,9 @@ La función puede modificar los arrays o sustituirlos por arrays de la misma lon
 Las clases deben ser enteros de 0 a 255; un valor distinto de 0 en `deleted` marca el punto para borrar.
 Cuando la función termina normalmente, el programa valida y copia al resultado nativo las columnas leídas
 o asignadas. El programa guarda únicamente los resultados de los puntos del núcleo.
+`result.add_points(x, y, z, ...)` añade puntos nuevos; el programa conserva los que caen en el núcleo de la tesela.
 
-`TileHost` proporciona `report_tile_progress(fraction)`, `cancelled()`, `log(message)` y
-`max_worker_thread_count()`. `report_tile_progress` recibe una fracción de progreso entre 0 y 1, ambos incluidos.
-Después de terminar la función de la tesela, `cancelled()` devuelve `True`, los métodos de progreso
-y registro no realizan acciones y `max_worker_thread_count()` conserva su valor.
+`TileHost` proporciona `report_tile_progress(fraction)`, `cancelled()`, `log(message)`,
+`log_error(message)` y `max_worker_thread_count()`. `report_tile_progress` recibe una fracción de progreso entre 0 y 1, ambos incluidos.
+Después de terminar la función de la tesela, `cancelled()` devuelve `True`, `report_tile_progress`,
+`log` y `log_error` no realizan acciones y `max_worker_thread_count()` conserva su valor.

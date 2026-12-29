@@ -1,7 +1,7 @@
 # Quitar clasificación
 <!-- id: lot-of-points-quitar-clasificacion -->
 
-**Quitar clasificación**, en **Algoritmos básicos** de **Clasificación de puntos**, asigna la clase 1
+**Quitar clasificación**, en **Utilidades** de **Clasificación de puntos**, asigna la clase 1
 a los puntos procesados. El comando no necesita parámetros.
 El botón requiere alguna nube con registro de ediciones e índices del archivo original.
 
@@ -22,5 +22,5 @@ Pulsa **Deshacer** en la barra de título para revertir el evento confirmado.
 | Atributos adicionales requeridos | Ninguno. |
 
 El identificador es `lop.example.remove_classification`.
-El código está en `Sdk/example/remove_classification.c`; la selección de nubes está en
-`Sdk/example/editable_clouds.c`.
+El código está en `Sdk/example/remove_classification.cpp`; la selección de nubes está en la función
+`editable_cloud_ids_with_original_point_indices` de `Sdk/example/register.cpp`.

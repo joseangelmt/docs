@@ -1,8 +1,11 @@
 # Instalar y comprobar una DLL
 <!-- id: lot-of-points-sdk-instalar -->
 
-Una biblioteca de enlace dinámico (DLL) de comandos debe usar la cabecera actual `lop_sdk.h` del kit de
-desarrollo de software (SDK) y exportar `lop_register_commands`.
+Lot Of Points 1.0.35 carga una biblioteca de enlace dinámico (DLL) de extensión que exporta `lop_register_extension`
+y está compilada con la versión 0.11 o 0.10 del kit de desarrollo de software (SDK).
+
+Si tienes una DLL compilada con el SDK 0.2, que exporta `lop_register_commands`, Lot Of Points no la carga y escribe en
+**Salida** el aviso «declara sus comandos con lop_register_commands, de la version 0.2 del SDK, que esta version no carga».
 
 ## Instalar
 
@@ -14,9 +17,9 @@ desarrollo de software (SDK) y exportar `lop_register_commands`.
 
 Lot Of Points busca las dependencias de cada DLL con las opciones de carga de Windows que incluyen la carpeta de la DLL
 y los directorios predeterminados del sistema.
-El programa carga primero las DLL de `%AppData%\lop\algorithms` y después las de `algorithms`
-de la instalación, por orden alfabético en cada carpeta.
-La primera declaración válida de un identificador tiene prioridad.
+El programa carga primero las DLL de `%AppData%\lop\algorithms`, después las de `algorithms` de la instalación y
+después las de las extensiones instaladas desde la tienda, por orden alfabético en cada carpeta.
+La primera declaración válida de un identificador de comando tiene prioridad.
 
 ## Comprobar
 
@@ -24,43 +27,51 @@ La primera declaración válida de un identificador tiene prioridad.
 2. Comprueba que la extensión y sus comandos están habilitados.
 3. Comprueba los botones en las pestañas declaradas.
 4. Abre una nube que cumpla los requisitos del comando.
-5. Ejecuta el comando y consulta **Salida**.
+5. Lanza el comando y consulta **Salida** y, si el comando inicia una tarea, el panel **Tareas en segundo plano**.
 6. Pulsa **Deshacer** en la barra de título si el comando ha confirmado una edición y quieres revertirla.
 
-La sección **Algoritmos básicos** de `lop_examples.dll` aparece en **Visualización**,
-**Herramientas de selección** y **Clasificación de puntos**.
+La sección **Utilidades** de `lop_examples.dll` aparece en **Visualización**,
+**Selección** y **Clasificación de puntos**.
 Un botón habilitado en el gestor puede quedar deshabilitado en el ribbon por los requisitos
 `LOP_REQUIRES_*`.
 
 ## Si la DLL no aparece
 
 1. Comprueba la ubicación del archivo y su arquitectura de 64 bits.
-2. Comprueba que la DLL exporta `lop_register_commands` sin decoración de nombres.
-3. Comprueba que el registro devuelve `LOP_OK` y algún comando válido.
+2. Comprueba que la DLL exporta `lop_register_extension` sin decoración de nombres.
+3. Comprueba que la función devuelve `LOP_OK` con la versión del SDK de su cabecera y declara al menos un comando,
+   un panel o un cuadro de diálogo válido.
 4. Consulta los avisos de **Salida**.
 
 Para inspeccionar las exportaciones, ejecuta `dumpbin /exports mi_dll.dll` desde un entorno que disponga
-de esa herramienta. En C++, usa `extern "C"` o `LOP_SDK_COMMANDS` como explica la [página de C++](cpp.md).
+de esa herramienta. En C++, usa `LOP_SDK_EXTENSION` como explica la [página de C++](cpp.md).
 
 Los avisos llevan el prefijo «Extensiones:» y la ruta del archivo.
-El catálogo conserva algunos diagnósticos sin tildes; estos fragmentos reproducen el código:
+El programa escribe algunos avisos sin tildes; estos fragmentos reproducen su texto:
 
 | Fragmento del aviso | Causa |
 |---|---|
 | `no se puede cargar (error 126)` | Windows no encuentra una dependencia. |
 | `no se puede cargar (error 193)` | Windows rechaza el formato del ejecutable; comprueba su arquitectura. |
-| `lop_register_commands no acepta la version 1 del SDK` | El registro devuelve un valor distinto de `LOP_OK`. |
-| `devuelve commands nulo` | El registro declara comandos pero devuelve un array nulo. |
-| `declara algoritmos por teselas con lop_register, que esta version no carga` | La DLL utiliza la interfaz eliminada; debe declarar comandos y llamar a `process_tiles`. |
+| `declara sus comandos con lop_register_commands, de la version 0.2 del SDK, que esta version no carga` | La DLL se compiló con el SDK 0.2; compílala con el SDK 0.11. |
+| `declara algoritmos por teselas con lop_register, que esta version no carga` | Sus comandos deben declararse con `lop_register_extension` y llamar a `process_tiles`. |
+| `lop_register_extension ha fallado al registrar los comandos con las versiones 0.11 y 0.10 del SDK` | La función devuelve un valor distinto de `LOP_OK` con las dos versiones, por ejemplo porque la DLL se compiló con otra versión del SDK. |
+| `declara comandos, paneles, cuadros de dialogo, paneles de comando o disposiciones de cuadros del visor de realidad virtual con un array nulo` | Un recuento de `lop_extension` es mayor que 0 y su array es nulo. |
 | `ya esta declarado, en esta DLL o en otra` | Un identificador de comando está repetido. |
-| `no declara exactamente uno de los campos existing_tab_id y new_tab_title` | La declaración no elige una única forma de indicar la pestaña. |
-| `no tiene run` | La declaración carece de función de ejecución. |
+| `un comando le falta el id o el nombre` | La declaración no tiene `id` o `name`. |
+| `declara a la vez existing_tab_id y new_tab_title` | La declaración indica dos pestañas. |
+| `no tiene create, on_event o destroy` | Falta una de las tres funciones del comando. |
+| `no tiene id, titulo o XAML` | A un panel le falta uno de esos datos. |
 
-Una DLL que no exporta ni `lop_register_commands` ni `lop_register` se considera una dependencia
-y no produce un aviso por ausencia de función de registro.
+Los avisos de otras declaraciones rechazadas nombran el comando, el panel, el cuadro de diálogo o la entrada afectada
+e indican el motivo.
 
-Si la extensión aparece pero falta su botón, comprueba los interruptores del gestor y la pestaña declarada.
-El programa avisa si `existing_tab_id` nombra una pestaña que no existe o una pestaña contextual.
+Una DLL que no exporta `lop_register_extension`, `lop_register_commands` ni `lop_register` se considera una dependencia
+y no produce un aviso.
+
+Si la extensión aparece pero falta el botón de un comando, comprueba los interruptores del gestor y la pestaña declarada.
+Un comando sin pestaña no tiene botón. El programa avisa si `existing_tab_id` nombra una pestaña que no existe o una
+pestaña contextual.
 
 ## Si falla el procesamiento
 

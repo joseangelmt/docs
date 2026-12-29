@@ -1,8 +1,8 @@
 # Information
 <!-- id: lot-of-points-informacion -->
-<!-- origen: b7f0bf71bd719cbee0ad709f3dcd534c167ef1ef -->
+<!-- origen: d4745d97e83bf48c4279b319c948dd4a8bf882ea -->
 
-**Information**, in **Basic algorithms** on **Visualization**, queries open clouds and writes statistics to **Output**. The button is enabled when a cloud is open.
+**Information**, in **Utilities** on **Visualization**, queries open clouds and writes statistics to **Output**. The button is enabled when a cloud is open.
 
 The command also processes hidden and remote clouds. Read-only mode needs neither an edit log nor original-file indices. The query does not modify points or add history events.
 
@@ -14,7 +14,7 @@ Level-of-detail creation discards exact duplicate points, so the total can be lo
 
 ## Output
 
-The command writes a block per cloud when `process_tiles` returns `LOP_OK`. An empty cloud also has a block, with its name, path and a count of 0.
+The command starts a background task. The task writes a block per cloud when `process_tiles` finishes successfully. An empty cloud also has a block, with its name, path and a count of 0.
 
 | Line | Contents |
 |---|---|
@@ -43,7 +43,7 @@ The command divides each core into square cells and sums the area of those conta
 |---|---|---|---|
 | Area cell side | Cloud units | 1 | 0.1–100 |
 
-Open **Settings** and select **Basic algorithms** to adjust the **Information** group's parameter. Output expresses areas in squared cloud units and densities in points per squared unit.
+Open **Settings** and select **Utilities** to adjust the **Information** group's parameter. Output expresses areas in squared cloud units and densities in points per squared unit.
 
 | Feature | Value |
 |---|---|
@@ -53,4 +53,4 @@ Open **Settings** and select **Basic algorithms** to adjust the **Information** 
 | Required additional attributes | None. |
 | Mode | Read-only. |
 
-The identifier is `lop.example.information`. `Sdk/example/information.c` prepares state in `run`, accumulates data in each tile's function and writes blocks when `process_tiles` returns `LOP_OK`.
+The identifier is `lop.example.information`. The code is in `Sdk/example/information.cpp`. The command's `on_start` method reads the parameter and starts a task with `run_in_background`. The task calls `process_tiles` in read-only mode, accumulates data in each tile's function and writes the blocks when `process_tiles` finishes successfully.

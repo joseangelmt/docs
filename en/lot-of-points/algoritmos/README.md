@@ -1,6 +1,6 @@
 # Tile-based algorithms
 <!-- id: lot-of-points-algoritmos -->
-<!-- origen: baa6768dd25ca640b3d8fa523486e8e7f7ea5e87 -->
+<!-- origen: dba9f38636920490de7a67e7ffbcc974d5ddde41 -->
 
 Extension commands can process clouds by tiles using `process_tiles`. The command chooses the clouds and options; Lot Of Points prepares the tiles, calls the `process_tile` function to process each tile, and records the classification and deletion changes committed by the calculation.
 
@@ -14,9 +14,9 @@ The example DLL `lop_examples.dll` distributes its buttons as follows:
 
 | Tab | Section | Commands |
 |---|---|---|
-| Visualization | Basic algorithms | Information and Point data. |
-| Selection tools | Basic algorithms | Select object. |
-| Point classification | Basic algorithms | Remove classification and Classify by height. |
+| Visualization | Utilities | Information, Point data and Points around. |
+| Selection | Utilities | Select object. |
+| Point classification | Utilities | Remove classification and Classify by height. |
 
 The [extension manager](../gestor-de-extensiones.md) lets you enable or disable commands. The [Programming](../programacion/README.md) section explains how to create extensions.
 
@@ -57,7 +57,7 @@ Press **Esc** to request cancellation. During processing, the message changes to
 
 A cancelled `process_tiles` call discards that call's results. Cancellation does not undo an earlier call already committed by the same command.
 
-When closing Lot Of Points with extension command threads running, the program requests cancellation and displays “Cancelling the extension commands before closing Lot Of Points…”. It waits up to 3 seconds for the threads to finish and prevents commands from starting during this wait.
+When closing Lot Of Points with background tasks running, the program shows how many there are and asks for confirmation. If you click **Close and cancel the tasks**, the program requests cancellation of the tasks, displays “Cancelling the background tasks before closing Lot Of Points…” and prevents commands from starting. The program waits without a time limit for the level of detail creation tasks to finish and up to 3 seconds for the other tasks, including those of extensions.
 
 ## Parameters and tiles
 

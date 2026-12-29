@@ -1,6 +1,6 @@
 # lop module reference
 <!-- id: lot-of-points-python-referencia -->
-<!-- origen: 26ede24027496e2eda3c6d2a471ea0312e62f748 -->
+<!-- origen: 11d45100790efe5e5d565a62bae3bc3f83a3d947 -->
 
 The `lop` module provides the Python application programming interface (API) for the viewer and software development kit (SDK) commands. A script imports it with:
 
@@ -211,59 +211,116 @@ A Lot Of Points error within a call reaches the script as an exception. If uncau
 ```python
 @lop.command(id, name, *, existing_tab_id="", new_tab_title="",
              ribbon_section="", description="", parameters=(), icon="",
-             requirements=0, module="")
-def command_function(host):
-    ...
+             requirements=0, module="", cancels_previous=False)
+class MyCommand(lop.Command):
+    def on_start(self):
+        ...
 ```
 
-Exactly one of `existing_tab_id` and `new_tab_title` must contain text. Existing tab identifiers are `lop.tab.view`, `lop.tab.draw`, `lop.tab.edit` and `lop.tab.classification`. `ribbon_section` determines the plugin section. `icon` is a PNG (*Portable Network Graphics*) path relative to the script folder. The image must be 32 × 32 pixels, with black artwork on a transparent background. Its maximum size is 1,048,576 bytes. An unreadable or invalid icon produces a warning and the button uses the default icon.
+`@lop.command` declares a class derived from `lop.Command`; decorating a function raises `TypeError`. Lot Of Points creates an instance of the class, without arguments, each time the user launches the command. The command keeps running until it calls `self.finish()` or the user presses **Esc**.
+
+At most one of `existing_tab_id` and `new_tab_title` can contain text. A command without a tab has no button: a control of a pane launches it. Existing tab identifiers are `lop.tab.view`, `lop.tab.draw`, `lop.tab.edit` and `lop.tab.classification`. `ribbon_section` determines the plugin section. `icon` is a PNG (*Portable Network Graphics*) path relative to the script folder. The image must be 32 × 32 pixels, with black artwork on a transparent background. Its maximum size is 1,048,576 bytes. An unreadable or invalid icon produces a warning and the button uses the default icon.
 
 `requirements` combines `lop.REQUIRES_OPEN_CLOUD`, `lop.REQUIRES_VISIBLE_CLOUD` and `lop.REQUIRES_EDITABLE_CLOUD`. The program enables the button and permits execution when all declared requirements are met. With 0, the button does not depend on these requirements. An editable cloud for this requirement needs an edit log and original-file indices.
 
 `module` is the licensed module required by the command, `prefijo.nombre` with letters from `a` to `z`, digits, `.` and `-`. With `""`, no license is required. If module contains text, Lot Of Points only shows and executes the command if a license activated on the computer includes it. See [Publish in the extension store](../publicar-en-la-tienda.md).
 
+With `cancels_previous=False`, launching the command does not finish the running commands. With `cancels_previous=True`, it finishes them first, except those that have a pane or keep themselves below new commands with `set_kept_below_new_commands`. `cancels_previous` is available from Lot Of Points 1.0.35.
+
 ```python
-lop.Parameter(id, name, default, minimum, maximum, unit="",
-              description="", settings_group=None, type="real")
+lop.Parameter(id, name, default=None, minimum=None, maximum=None, unit="",
+              description="", settings_group=None, type="real",
+              file_extensions=())
 ```
 
-`type` accepts `"real"`, `"integer"` and `"boolean"`. `settings_group` groups controls in **Settings**; `host.parameter_value(id)` retrieves the value read when the command started.
+`type` accepts `"real"`, `"integer"`, `"boolean"`, `"file_path"` and `"text"`. The first three require `default`, `minimum` and `maximum`. `settings_group` groups controls in **Settings**. The command reads the value that the program took when launching it with `self.host.parameter_value(id)`, or with `parameter_file_path(id)` and `parameter_text(id)` for the last two types.
+
+### lop.Command
+
+The program calls the command methods on the interface thread, one at a time. The mouse and keyboard methods return `True` to consume the event. `self.host` is available from `on_start`, not in the constructor.
+
+| Method | When it is called |
+|---|---|
+| `on_start()` | When the command is launched. |
+| `on_set_focus()`, `on_lost_focus()`, `on_focus_restored()` | When the command receives the focus, when it is removed from the stack and when it returns to the top of the stack. |
+| `on_mouse_button_down(button, position, double_click)`, `on_mouse_button_up(button, position)` | When a button is pressed and released. |
+| `on_mouse_move(position, is_any_mouse_button_pressed)`, `on_mouse_wheel(delta, position, control, shift)` | When the pointer moves and when the wheel turns. |
+| `on_key_down(key)` | When a key is pressed; if it does not consume **Esc**, the command finishes. |
+| `on_panel_action(panel_id, action)`, `on_panel_value_changed(panel_id, key, value)` | When the command pane is used. |
+| `on_view_frame(frame)`, `on_banner_action(action_name)` | In the requested frames and when a banner button is pressed. |
+| `on_finish()` | Last event of the command. |
+
+`on_start`, `on_panel_action`, `on_panel_value_changed` and `on_banner_action` can be declared with `async def` to wait for host requests with `await`.
 
 ### lop.Host
 
-The program supplies the host to the command function and keeps it valid during execution. Calls waiting for points or tiles block the command thread while letting the interface handle navigation.
+The program supplies the host in `self.host`. None of its methods waits. Requests are awaited with `await` and return `None` if they are cancelled or the command finishes; they raise `lop.RequestFailed` if they fail. The command receives other events while it waits for the response.
+
+| Request | Result |
+|---|---|
+| `ask_point(prompt, preview=None)` | `Point3` of the click or of the point confirmed with the snap. |
+| `ask_cloud_point(prompt, preview=None, accept=None)` | `Point` of a cloud. |
+| `ask_geometry(prompt)` | `Geometry`. |
+| `points_in_sphere(center, radius, cloud_ids=None)` | `Points`. |
+| `clouds()` | List of `Cloud` in **Layers** order. |
+| `ask_file(extensions=())`, `ask_save_file_path(suggested_file_name, file_type_name, extension)` | File path. |
+| `ask_crs(prompt, initial_crs_wkt="")` | Reference system in WKT (*Well-Known Text*). |
+| `show_dialog(dialog_id, check_acceptance=None)` | `True` if the user presses the primary button. |
+| `ask_original_to_world_transform_change(cloud_id, original_to_world_transform, crs_wkt="")`, `animate_camera(pose)` | `True` if the user accepts the change or the camera reaches the position. |
 
 | Method | Result and conditions |
 |---|---|
 | `log(message)` | Writes a line to **Output**; if contents are hidden, the tab flashes until the user shows **Output**. |
+| `log_error(message)` | Writes a line to **Output** as an error; if contents are hidden, the tab flashes red until the user shows **Output**. |
 | `status(message)` | Writes to the status bar; an empty string clears the message. |
-| `cancelled()` | `True` if cancellation has been requested. |
-| `ask_point(prompt, accept_point=None)` | Returns a `Point`, or `None` on cancellation. |
-| `points_in_sphere(center, radius, cloud_ids=None)` | Returns `Points`, or `None` on cancellation. |
-| `select_points(points, indices)` | Replaces selection; returns `False` on cancellation or if a cloud containing those points has closed. |
+| `finish()` | Removes the command from the stack; background tasks keep running. |
+| `run_in_background(name, work)` | Runs `work(task)` with a `TaskHost` on a background thread; raises `RuntimeError` if the program does not start the task. |
+| `select_points(points, indices)` | Replaces selection; returns `False` if the command has finished or a cloud containing those points has closed. |
 | `show_temporary_line(vertices, closed=False)` | Draws a temporary polyline from `(x, y, z)` sequences; an empty list removes it. |
 | `class_name(classification)` | Current **Classifications** class name, or empty string; requires an integer from 0 to 255. |
-| `clouds()` | List of `Cloud` in **Layers** order, or `None` on cancellation. |
-| `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` on completion, `None` on cancellation; throws `ProcessTilesFailed` on failure. |
-| `load_geopackage(geopackage_file_path)` | `True` if loaded as layers; `False` on cancellation or failure. **Output** records failure reasons. |
-| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` on completion, `None` on cancellation or failure; throws `ValueError` or `TypeError` if an argument is invalid. **Output** records failure reasons. |
-| `parameter_value(id)` | Parameter value read when the command started; throws `KeyError` if the identifier does not exist. |
+| `parameter_value(id)` | Parameter value that the program took when launching the command; raises `KeyError` if the identifier does not exist. |
 
-`ask_point` waits for a click on a visible cloud and offers `accept_point(point, cloud)` undeleted candidates within 0.05 cloud units of the clicked point. The filter receives candidates from all open clouds, including hidden ones, nearest first. It returns `True` to accept and `False` to try the next; filter exceptions propagate to the command. Without a filter, the nearest visible-cloud point is accepted. If no candidate qualifies, the program waits for another click. The query respects isolation.
+`lop.Host` also offers methods for temporary geometries, panes and dialog boxes, the camera, the banner and the extension data folders, such as `show_temporary_geometries`, `show_panel`, `set_camera_pose`, `show_banner` and `get_extension_data_directory_path`.
 
-`points_in_sphere` accepts a `Point` or `(x, y, z)` sequence as center. Radius must be finite and at least 0, in cloud units. With `cloud_ids=None` or an empty list, visible clouds are queried. Explicit identifiers query specified clouds still open, including hidden ones. The query retrieves full detail, applies edits and isolation, and excludes deleted points.
+Use `log_error` when the operation requested by the user has not been completed. Use `log` for results, progress, cancellations and operations completed with limitations. The background task, tile and cloud notice hosts also have `log_error(message)`.
+
+Lot Of Points writes as an error the traceback of an exception that the extension does not catch in a command, a background task, a tile or a cloud notice. If the user has cancelled the task, the program writes the tracebacks of the task and its tiles as information, and the tab of the **Output** pane does not flash red.
+
+`log_error` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
+
+`ask_cloud_point` returns the undeleted point of a visible cloud nearest to the clicked point, within 0.05 cloud units. With an `accept(point, cloud)` filter, the program offers it the undeleted candidates of all open clouds, including hidden ones, nearest first, until the filter returns `True`. A filter exception propagates to the command. If no candidate qualifies, the program waits for another click.
+
+`points_in_sphere` accepts a `Point`, a `Point3` or an `(x, y, z)` sequence as center. Radius must be finite and at least 0, in cloud units. With `cloud_ids=None` or an empty list, visible clouds are queried. Explicit identifiers query specified clouds still open, including hidden ones. The query retrieves full detail, applies edits and isolation, and excludes deleted points.
 
 `select_points` receives integer indices into a `points_in_sphere` result. Use `numpy.flatnonzero(mask)` to convert a Boolean mask to indices. Negative indices or those at least as large as the point count are rejected. Selection remains when the command ends for **Delete**, **Classify** or **Isolate**. An empty index list clears selection.
+
+### lop.TaskHost
+
+`run_in_background(name, work)` shows `name` in the **Background tasks** pane. The command can then call `finish()`. `TaskHost` methods can wait.
+
+| Method | Result and conditions |
+|---|---|
+| `log(message)`, `log_error(message)` | As in `lop.Host`. |
+| `report_state(state)`, `report_progress(fraction)` | Status text and completed fraction of the task. |
+| `cancelled()` | `True` if the user has cancelled the task. |
+| `clouds()` | List of `Cloud` in **Layers** order, or `None` on cancellation. |
+| `points_in_sphere(center, radius, cloud_ids=None)` | `Points`, or `None` on cancellation. |
+| `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` on completion, `None` on cancellation; raises `ProcessTilesFailed` on failure. |
+| `read_cloud_points(cloud_ids, process_point_block, required_extra_fields=0, max_block_point_count=0)` | Reads the points in blocks; `None` on cancellation. |
+| `add_points(cloud_id, x, y, z, ...)`, `commit_point_changes(cloud_id, original_point_index, classification=None, deleted=None)` | `add_points` adds points and commits the edit. `commit_point_changes` changes the classification of the specified points or deletes them, and commits the edit. |
+| `start_editing_event(cloud_ids)` | Groups the following edits into one event; `end_editing_event()` closes it. |
+| `load_geopackage(geopackage_file_path)` | `True` if the file loads as layers; `False` on cancellation or failure. **Output** records failure reasons. |
+| `export_cloud(cloud_id, file_path, format="las", coordinates="world", only_isolated_points=False, target_crs_wkt=None)` | `ExportSummary` on completion, `None` on cancellation or failure; raises `ValueError` or `TypeError` if an argument is invalid. **Output** records failure reasons. |
 
 `export_cloud` writes the cloud `cloud_id` with its confirmed edits and added points to `file_path`. `format` is `"las"`, `"laz"` or `"e57"`. `coordinates` is `"world"` (world coordinates, with the cloud's transformation) or `"original"` (the coordinates of the cloud file). With `only_isolated_points=True`, the function writes only the document's isolated points and fails if the document has no isolation; with `False`, isolation does not limit the export. `target_crs_wkt` contains the target reference system definition in WKT (*Well-Known Text*): with `None` or `""`, the function does not reproject the coordinates; with a WKT, it reprojects every written coordinate with the most accurate transformation operation whose grid files are installed, without showing dialogs, and the file declares that system. The function returns an `ExportSummary` with `written_point_count` (points in the file, added points included), `written_added_point_count`, `deleted_point_count` (points that the edits delete and the file does not contain) and `from_level_of_detail` (`True` if lop read the level of detail instead of the original file). It returns `None` if the task is cancelled or the export fails; the reason for a failure goes to the **Output** panel. It throws `ValueError` if `format` or `coordinates` has another value, and `TypeError` if `target_crs_wkt` is neither `str` nor `None`. Without the `lop.exportacion` license, the function exports a cloud only if the command belongs to a store extension with the cloud export permission and the task has confirmed changes in that cloud.
 
 ### Point, Points and Cloud
 
-`Point` contains `x`, `y`, `z`, `original_point_index`, `cloud_id`, `intensity`, `classification`, `return_number`, `number_of_returns`, `red`, `green` and `blue`. The cloud identifier remains valid while open. Original indices start at 0; `lop.UNKNOWN_ORIGINAL_POINT_INDEX` indicates that the cloud does not retain that data.
+`Point` contains `x`, `y`, `z`, `original_point_index`, `cloud_id`, `intensity`, `classification`, `return_number`, `number_of_returns`, `red`, `green`, `blue` and `classification_flags`. The cloud identifier remains valid while open. Original indices start at 0; `lop.UNKNOWN_ORIGINAL_POINT_INDEX` indicates that the cloud does not retain that data.
 
-`Points` exposes those properties as read-only `numpy` columns. `len(points)` returns the count and `points[i]` returns a `Point`. Columns share result memory without copying and retain it while any column or the `Points` object exists. Python releases the result without an explicit `release_points` call. `points.complete` is `False` if a node could not be read or did not arrive within 2 minutes.
+`Points` exposes those properties, except `classification_flags`, as read-only `numpy` columns. `len(points)` returns the count and `points[i]` returns a `Point`. Columns share result memory without copying and retain it while any column or the `Points` object exists. Python releases the result without an explicit `release_points` call. `points.complete` is `False` if loading has not finished completely, for example if a node could not be read or did not arrive within 2 minutes.
 
-`Cloud` is a copy with `cloud_id`, `name`, `original_path`, `visible`, `remote`, `editable`, `has_original_point_indices`, `extra_fields`, `box_min` and `box_max`. Bounds are three-coordinate tuples. The copy remains valid after another `clouds` call, although cloud state can change.
+`Cloud` is a copy with `cloud_id`, `name`, `original_path`, `visible`, `remote`, `editable`, `has_original_point_indices`, `extra_fields`, `box_min`, `box_max`, `original_to_world_transform`, `original_point_count` and `added_point_count`. Bounds are three-coordinate tuples. The copy remains valid after another `clouds` call, although cloud state can change.
 
 | Additional field | Contents |
 |---|---|
@@ -286,24 +343,24 @@ lop.TileOptions(tile_core_side_length_cloud_units=0.0,
 
 Core side must be greater than 0 and at most 10,000,000 cloud units. Overlap accepts 0 to 10,000,000 cloud units inclusive. Replace the default side of 0 before running `process_tiles`.
 
-`required_extra_fields` combines `lop.FIELD_GPS_TIME` and `lop.FIELD_POINT_SOURCE_ID`: Global Positioning System (GPS) time and flight line identifier. `point_order` accepts `lop.ORDER_ORIGINAL_POINT_INDEX` and `lop.ORDER_SOURCE_AND_GPS_TIME`; the latter requires both additional attributes.
+`required_extra_fields` combines `lop.FIELD_GPS_TIME` (Global Positioning System, GPS, time), `lop.FIELD_POINT_SOURCE_ID` (flight line identifier) and `lop.FIELD_CLASSIFICATION_FLAGS`. `point_order` accepts `lop.ORDER_ORIGINAL_POINT_INDEX` and `lop.ORDER_SOURCE_AND_GPS_TIME`; the latter requires the first two attributes.
 
-The command passes identifiers chosen from `clouds()` to `process_tiles`, including hidden clouds. Every cloud must be open and provide requested attributes. Modifying points requires an edit log and original indices for every cloud. With `read_only=True`, neither is required and `result=None` is supplied.
+The task passes identifiers chosen from `clouds()` to `process_tiles`, including hidden clouds. Every cloud must be open and provide requested attributes. Modifying points requires an edit log and original indices for every cloud. With `read_only=True`, neither is required and `result=None` is supplied.
 
 `process_tile(tile, result, host)` receives a `Tile`, `TileResult` and `TileHost`. It returns no status code. An exception causes processing to fail; `KeyboardInterrupt` or host cancellation cancels the tile.
 
 `concurrent=True` permits tiles on different threads, taking turns executing Python under the Global Interpreter Lock (GIL). `estimated_peak_bytes_per_point` estimates peak memory allocated by the calculation per point. The value 0 applies `lop.DEFAULT_PEAK_BYTES_PER_POINT`, which is 1024 bytes per point.
 
-Results appear during processing. A call committing point changes adds one history event. History shows the current command name if available, otherwise the code. `TilesSummary` contains `reclassified_point_count`, `deleted_point_count` and `changed_cloud_count`. Cancellation discards that call's results. A saving failure can leave committed changes in some clouds.
+Results appear during processing. A call that commits changes adds one history event, unless the task has an event open with `start_editing_event`. History shows the command name, or the task name if no command started it. `TilesSummary` contains `reclassified_point_count`, `deleted_point_count`, `changed_cloud_count`, `added_point_count` and `discarded_added_point_count`. Cancellation discards that call's results. A saving failure can leave committed changes in some clouds.
 
-During the call, the user cannot close reserved clouds; others can be opened and unreserved clouds closed. When closing Lot Of Points, the program requests cancellation and waits up to 3 seconds for command threads to end.
+During the call, the user cannot close reserved clouds; others can be opened and unreserved clouds closed. When closing Lot Of Points with tasks running, the program asks for confirmation; if the user confirms the close, it requests cancellation of the tasks and waits up to 3 seconds for the extension tasks to end.
 
 ### Tile, TileResult and TileHost
 
-`Tile` contains point columns, without a `cloud_id` column, and adds `in_core`, `gps_time` and `point_source_id`. Additional attributes are `None` unless requested in options. `point_count`, `core_min`, `core_max`, `tile_index`, `tile_count` and `cloud_id` identify the tile. `len(tile)` returns `point_count`.
+`Tile` contains point columns, without a `cloud_id` column, and adds `in_core`, `gps_time`, `point_source_id` and `classification_flags`. The last three columns are `None` unless requested in options. `point_count`, `core_min`, `core_max`, `tile_index`, `tile_count` and `cloud_id` identify the tile. `len(tile)` returns `point_count`.
 
-Each `Tile` column is a read-only copy created on first access. A copy already read remains valid when the tile function ends. First reading an existing column of a nonempty tile after the function ends throws `RuntimeError`.
+Each `Tile` column is a read-only copy created on first access. A copy already read remains valid when the tile function ends. First reading an existing column of a nonempty tile after the function ends raises `RuntimeError`.
 
-`TileResult.classification` starts with tile classes and `deleted` starts with zeros. The function can modify arrays or replace them with arrays of the same length. Classes must be integers from 0 to 255; a nonzero `deleted` value marks a point for deletion. On normal completion, the program validates and copies read or assigned columns into the native result. Only core-point results are saved.
+`TileResult.classification` starts with tile classes and `deleted` starts with zeros. The function can modify arrays or replace them with arrays of the same length. Classes must be integers from 0 to 255; a nonzero `deleted` value marks a point for deletion. On normal completion, the program validates and copies read or assigned columns into the native result. Only core-point results are saved. `result.add_points(x, y, z, ...)` adds new points; the program keeps those that fall in the core of the tile.
 
-`TileHost` provides `report_tile_progress(fraction)`, `cancelled()`, `log(message)` and `max_worker_thread_count()`. `report_tile_progress` accepts a progress fraction from 0 to 1 inclusive. After the tile function ends, `cancelled()` returns `True`, progress and logging methods do nothing, and `max_worker_thread_count()` retains its value.
+`TileHost` provides `report_tile_progress(fraction)`, `cancelled()`, `log(message)`, `log_error(message)` and `max_worker_thread_count()`. `report_tile_progress` accepts a progress fraction from 0 to 1 inclusive. After the tile function ends, `cancelled()` returns `True`, `report_tile_progress`, `log` and `log_error` do nothing, and `max_worker_thread_count()` retains its value.

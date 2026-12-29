@@ -1,12 +1,12 @@
 # Programming
 <!-- id: lot-of-points-programacion -->
-<!-- origen: 9eb004fd77f4f4184af5dfc894ca887513575be8 -->
+<!-- origen: 7559c2c76161665bb2f2c40076c80eb7c573e5d5 -->
 
-Lot Of Points lets you add C, C++ and Python commands through its software development kit (SDK). Each command can query open clouds, ask the user for a point, select points, process clouds by tiles and load a GeoPackage as layers. Each command runs on its own thread, with navigation remaining available while it waits for a response.
+Lot Of Points lets you add C, C++ and Python commands through its software development kit (SDK). Each command can query open clouds, ask the user for a point, select points, process clouds by tiles and load a GeoPackage as layers. The program calls commands on the interface thread. Requests to the user are asynchronous and calculations run in background tasks.
 
 The [C and C++](c-cpp/README.md) SDK distributes commands as 64-bit Windows dynamic-link libraries (DLLs). The C header is `lop_sdk.h`; `lop/sdk.hpp` provides the C++ classes.
 
-[Python](python/README.md) offers the same host operations through `lop.Host` and declares buttons with `@lop.command`. Command files are installed in `%AppData%\lop\commands`.
+[Python](python/README.md) offers the same host operations through `lop.Host` and `lop.TaskHost`, and declares buttons with `@lop.command`. Command files are installed in `%AppData%\lop\commands`.
 
 To distribute commands to other users, publish them in the lotofpoints.xyz [extension store](publicar-en-la-tienda.md). Users install extensions from the **Store** panel. For commands declaring a module, Lot Of Points checks that a license activated on the computer includes that module.
 

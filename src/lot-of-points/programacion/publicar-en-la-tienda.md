@@ -71,7 +71,7 @@ Los comandos sin módulo no necesitan licencia.
 
 Cada versión es un ZIP con los archivos que Lot Of Points instala en la carpeta de la versión:
 
-- Las bibliotecas `.dll` nativas que exportan `lop_register_commands` y los ensamblados .NET van en la raíz del ZIP.
+- Las bibliotecas `.dll` nativas que exportan `lop_register_extension` y los ensamblados .NET van en la raíz del ZIP.
   Las dependencias de una biblioteca nativa también pueden ir en la raíz.
 - Cada archivo `.py` de la raíz es un guion de comandos. Pon los módulos auxiliares de Python en una subcarpeta con
   un nombre propio de tu extensión, porque todas las extensiones comparten `sys.path` y los nombres de módulo.

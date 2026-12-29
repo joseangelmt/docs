@@ -1,6 +1,6 @@
 # Publish in the extension store
 <!-- id: lot-of-points-publicar-en-la-tienda -->
-<!-- origen: e5d9c9ccb08ea26fd6ba9f7c9c0d0d7ae1e7e4af -->
+<!-- origen: e9b4231beb7732b6f791cc4e041881c979428d78 -->
 
 The lotofpoints.xyz extension store distributes Lot Of Points commands written in C, C++, Python or .NET. Users install extensions from the **Store** panel of Lot Of Points (see the [extension manager](../gestor-de-extensiones.md)). Digi21 approves each developer and reviews each version before publishing, because extension code runs on the user's computer with the same permissions as Lot Of Points.
 
@@ -53,7 +53,7 @@ Commands without a module need no license.
 
 Each version is a ZIP containing the files Lot Of Points installs in that version's folder:
 
-- Native `.dll` libraries exporting `lop_register_commands` and .NET assemblies go at the ZIP root. Native library dependencies can also go at the root.
+- Native `.dll` libraries exporting `lop_register_extension` and .NET assemblies go at the ZIP root. Native library dependencies can also go at the root.
 - Each root `.py` file is a command script. Put Python helper modules in a subfolder named specifically for your extension, because all extensions share `sys.path` and module names.
 - The ZIP cannot contain `__pycache__` folders or a root `manifiesto.jws`, paths with `..`, `\`, `:`, names ending in a dot or space, or Windows device names such as `CON` or `NUL`.
 - ZIP size can be up to 200 mebibytes (MiB), with up to 5,000 total items, counting files and folders. Uncompressed contents can be up to 1 gibibyte (GiB). It must contain at least one `.dll` or `.py` file.

@@ -1,14 +1,15 @@
 # Basic algorithms
 <!-- id: lot-of-points-algoritmos-basicos -->
-<!-- origen: d30c846096c09f96164d11614cfdd9059274f54d -->
+<!-- origen: 2e3bcdcd93fc1adf82a04c435e6c827ff7cd530c -->
 
-The dynamic-link library (DLL) `lop_examples.dll` adds five commands. **Basic algorithms** appears on three tabs, according to each command's task.
+The dynamic-link library (DLL) `lop_examples.dll` adds eight commands: six with a button and two that the controls of the **Points around** pane launch. **Utilities** appears on three tabs, according to each command's task.
 
 | Tab | Button | Operation |
 |---|---|---|
 | Visualization | [Information](informacion.md) | Queries all clouds by tiles and writes statistics to **Output**. |
 | Visualization | Point data | Waits for point clicks and writes their coordinates and attributes to **Output**. |
-| Selection tools | Select object | Selects connected points of the clicked point's class. |
+| Visualization | Points around | Shows the pane that counts the points of the visible clouds around each point you click. |
+| Selection | Select object | Selects connected points of the clicked point's class. |
 | Point classification | [Remove classification](quitar-clasificacion.md) | Assigns class 1 to processed points. |
 | Point classification | [Classify by height](clasificar-por-altura.md) | Assigns classes by height above each cell's lowest point. |
 
@@ -25,7 +26,7 @@ The command writes coordinates, cloud identifier, original-file point index, cla
 
 ## Select object
 
-1. Adjust **Cell side** and **Maximum search radius** in **Settings**, under **Basic algorithms**.
+1. Adjust **Cell side** and **Maximum search radius** in **Settings**, under **Utilities**, **Select object** group.
 2. Click **Select object**.
 3. Click a point on the object.
 4. Apply **Delete**, **Classify** or **Isolate** from **Actions** when selection finishes.
@@ -39,4 +40,4 @@ The command groups points of the same class in cubic cells and connects cells to
 
 The selection remains when the command finishes. **Esc**, when no command is active, clears that selection. Starting another selection tool also clears the previous point selection. **Restore** requires a selected region because point queries do not include deleted points.
 
-The five commands' code is in `Sdk/example`. `Sdk/example/python/point_data.py` and `select_object.py` provide Python versions of the two interactive commands.
+The code of the commands is in `Sdk/example`: `information.cpp`, `point_data.cpp`, `points_panel.cpp`, `select_object.cpp`, `remove_classification.cpp` and `height_classifier.cpp`; `register.cpp` registers them. `Sdk/example/python` contains the Python versions of these commands.

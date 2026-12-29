@@ -394,6 +394,8 @@ Si una nube local carece de ese archivo, cierra la nube, borra únicamente su su
 
 ## Cerrar el programa
 
-Al cerrar Lot Of Points con hilos de comandos de extensiones en ejecución, el programa solicita su
-cancelación, muestra «Cancelando los comandos de las extensiones antes de cerrar Lot Of Points…» y
-espera hasta 3 segundos a que terminen los hilos. El programa no permite iniciar comandos durante esa espera.
+Al cerrar Lot Of Points con tareas en segundo plano en marcha, el programa muestra cuántas hay y pide confirmación.
+Si pulsas **Cerrar y cancelar las tareas**, el programa solicita la cancelación de las tareas, muestra
+«Cancelando las tareas en segundo plano antes de cerrar Lot Of Points…» y no permite iniciar comandos.
+El programa espera sin límite de tiempo a que finalicen las tareas de creación de niveles de detalle y hasta
+3 segundos a que terminen las demás tareas, incluidas las de las extensiones.

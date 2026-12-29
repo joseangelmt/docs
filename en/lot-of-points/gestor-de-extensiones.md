@@ -1,6 +1,6 @@
 # Extension manager
 <!-- id: lot-of-points-gestor-de-extensiones -->
-<!-- origen: 3502821fc679a09553a9a558d9268e6dd7997b11 -->
+<!-- origen: 6a31f7557e1e8669c4e60ee033cac5cd04e171bc -->
 
 Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) or Python files. A command can request points, select points or [process clouds by tiles](algoritmos/README.md). The manager lets you enable or disable each extension and its commands.
 
@@ -22,7 +22,7 @@ To install a DLL:
 3. Copy the DLL and its dependencies into that folder.
 4. Open Lot Of Points.
 
-The program searches that folder first, then `algorithms` in its installation. It loads DLLs alphabetically within each folder. DLLs must export `lop_register_commands`; Lot Of Points does not load extensions that export only `lop_register`. See [Install and check a DLL](programacion/c-cpp/instalar-y-comprobar.md).
+The program searches that folder first, then `algorithms` in its installation. It loads DLLs alphabetically within each folder. DLLs must export `lop_register_extension`; Lot Of Points does not load extensions that export only `lop_register_commands` or `lop_register`. See [Install and check a DLL](programacion/c-cpp/instalar-y-comprobar.md).
 
 To install Python commands:
 
@@ -61,4 +61,4 @@ A command enabled in the manager can have a disabled button if its declared requ
 
 The **Output** panel shows loading problems with the prefix “Extensions:”. Lot Of Points keeps the first valid declaration of each identifier and displays a warning if it finds another declaration with that identifier. Each warning is issued once per session.
 
-When closing Lot Of Points with extension command threads running, the program requests cancellation and waits up to 3 seconds. During this wait it displays “Cancelling the extension commands before closing Lot Of Points…”.
+Extensions run their calculations in background tasks. When closing Lot Of Points with tasks running, the program asks for confirmation. If you click **Close and cancel the tasks**, the program requests their cancellation and displays “Cancelling the background tasks before closing Lot Of Points…”. The program waits up to 3 seconds for the extension tasks to finish.

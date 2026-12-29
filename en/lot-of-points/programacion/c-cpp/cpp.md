@@ -1,95 +1,174 @@
 # C++
 <!-- id: lot-of-points-sdk-cpp -->
-<!-- origen: 3a28b794f69cbf5ff55c1f12883a8110ec699ec9 -->
+<!-- origen: aae3ec08d3d1170d5b8944e0a486e3a1e77356cc -->
 
-`lop/sdk.hpp` provides C++20 classes over `lop_sdk.h`, the software development kit's (SDK) C interface. A dynamic-link library (DLL) can declare commands with `lop::declare` and export them with `LOP_SDK_COMMANDS`. The program creates one `lop::Command` object per run.
+The `lop/sdk.hpp` header provides C++20 classes over `lop_sdk.h`, the C interface of the software development kit (SDK). A command is a class derived from `lop::Command`. The dynamic-link library (DLL) declares each command with `lop::declare` and exports the declarations with `LOP_SDK_EXTENSION`. Lot Of Points creates a command object each time the user launches it.
 
-## Declare a command
+## A complete command
 
-Save this example as `point_data.cpp`:
+The **Cambiar clase** (Change class) command asks for a point and changes to another class the points of the same cloud that have the class of the clicked point. Save this example as `replace_class.cpp`:
 
 ```cpp
 #include <lop/sdk.hpp>
+
+#include <cstdint>
 #include <format>
 #include <string_view>
+#include <utility>
 #include <vector>
 
-class PointData final : public lop::Command
+namespace
 {
-    void run(lop::Host& host) override
+    void replace_class(lop::TaskHost& task, std::uint32_t const cloud_id,
+        std::uint8_t const old_class, std::uint8_t const new_class)
     {
-        while (auto point = host.ask_point(
-            "Pulsa un punto de una nube editable; Esc para terminar",
-            [](lop::Point const&, lop::Cloud const& cloud)
+        task.report_state("Cambiando la clase");
+        std::uint32_t const cloud_ids[]{ cloud_id };
+        auto const summary = task.process_tiles(cloud_ids,
+            { .tile_core_side_length_cloud_units = 1000.0, .concurrent = true,
+              .estimated_peak_bytes_per_point = 1.0 },
+            [old_class, new_class](lop::Tile const& tile, lop::TileResult* const result,
+                lop::TileHost const& host)
+            {
+                auto const classification = result->classification(tile);
+                for (std::uint64_t tile_point_index = 0; tile_point_index < tile.point_count; ++tile_point_index)
+                {
+                    if (0 == (tile_point_index & 0xFFFF))
+                    {
+                        if (host.cancelled())
+                            return;
+                        host.report_tile_progress(
+                            static_cast<double>(tile_point_index) / static_cast<double>(tile.point_count));
+                    }
+                    if (classification[tile_point_index] == old_class)
+                        classification[tile_point_index] = new_class;
+                }
+            });
+        if (summary)
+            task.log(std::format("Cambiar clase: {} puntos pasan a la clase {}.",
+                summary->reclassified_point_count, new_class));
+    }
+
+    class ReplaceClassCommand final : public lop::Command
+    {
+    public:
+        lop::Task<> on_start() override
+        {
+            lop::AcceptPoint accept = [](lop::Point const&, lop::Cloud const& cloud)
             {
                 return cloud.editable && cloud.has_original_point_indices;
-            }))
-        {
-            host.log(std::format("X {:.3f}  Y {:.3f}  Z {:.3f} | nube {}",
-                point->x, point->y, point->z, point->cloud_id));
-        }
-    }
-};
+            };
+            auto const point = co_await host().ask_cloud_point(
+                "Pulsa un punto de la clase que quieres cambiar; Esc para cancelar",
+                std::move(accept));
+            if (!point)
+                co_return;
 
-std::vector<lop::Declaration> commands(std::string_view)
-{
-    return { lop::declare<PointData>({
-        .id = "example.editable_point",
-        .name = "Datos de un punto editable",
-        .existing_tab_id = "lop.tab.view",
-        .ribbon_section = "Mis comandos",
-        .requirements = LOP_REQUIRES_VISIBLE_CLOUD | LOP_REQUIRES_EDITABLE_CLOUD
-    }) };
+            auto const cloud_id = point->cloud_id;
+            auto const old_class = point->classification;
+            auto const new_class = static_cast<std::uint8_t>(host().parameter_value("new_class"));
+            if (old_class == new_class)
+                host().log_error(std::format("Cambiar clase: el punto ya es de la clase {}.", new_class));
+            else
+                host().run_in_background("Cambiar clase",
+                    [cloud_id, old_class, new_class](lop::TaskHost& task)
+                    {
+                        replace_class(task, cloud_id, old_class, new_class);
+                    });
+            finish();
+        }
+    };
+
+    std::vector<lop::Declaration> declare_commands(std::string_view)
+    {
+        return { lop::declare<ReplaceClassCommand>({
+            .id = "example.replace_class",
+            .name = "Cambiar clase",
+            .existing_tab_id = "lop.tab.classification",
+            .ribbon_section = "Mis comandos",
+            .description = "Cambia la clase de los puntos de la nube del punto pulsado que tienen la misma clase que ese punto.",
+            .parameters = { { .id = "new_class", .name = "Clase nueva",
+                              .description = "Clase que reciben los puntos.",
+                              .type = LOP_PARAMETER_INTEGER,
+                              .default_value = 1.0, .minimum = 0.0, .maximum = 255.0 } },
+            .requirements = LOP_REQUIRES_EDITABLE_CLOUD,
+            .cancels_previous = true,
+        }) };
+    }
 }
 
-LOP_SDK_COMMANDS(commands)
+LOP_SDK_EXTENSION(declare_commands)
 ```
 
-The example accepts candidates based on the cloud. To filter by point, use attributes of the acceptance function's first argument, such as `point.classification`. The two button requirements demand a visible cloud and an editable cloud; they can be different clouds. The acceptance function checks each candidate's cloud.
+`LOP_SDK_EXTENSION` exports `lop_register_extension` from a function that receives the interface language code and returns the command declarations (`std::vector<lop::Declaration>`) or a `lop::Extension` with commands, panes, dialog boxes and the cloud notice function. The example declares Spanish text for every language.
 
-`LOP_SDK_COMMANDS` exports `lop_register_commands` with `extern "C"` and `LOP_SDK_EXPORT`. The C++ wrapper catches `run` exceptions, writes the reason to **Output** and returns `LOP_FAILED` to the C interface. An exception in a thread created by the command must be caught in that thread.
+With `.cancels_previous = true`, launching the command first finishes the running commands, except those that have a pane or keep themselves below new commands. With `false`, the initial value, Lot Of Points pushes the new command on top of them.
 
-## Use the host
+## Requests with co_await
 
-| `lop::Host` method | Result |
+`on_start` is a coroutine. Each `co_await` of a request of the host (`lop::Host`) suspends the coroutine without blocking the interface, and Lot Of Points resumes it when it has the response.
+
+| `lop::Host` method | Response |
 |---|---|
-| `ask_point(prompt, accept_point = {})` | `std::optional<lop::Point>`; empty on cancellation. Propagates filter exceptions. |
-| `points_in_sphere(center, radius, cloud_ids = {})` | `std::optional<lop::Points>`; empty on cancellation. An empty identifier set queries visible clouds. |
-| `select_points(points, indices)` | `true` if selection changes; `false` if the user cancels or has closed a cloud containing those points. |
-| `class_name(classification)` | Current class name as `std::string`, or an empty string. |
-| `clouds()` | `std::optional<std::vector<lop::Cloud>>`; empty on cancellation. Each cloud includes the reference system and units described in [lop_cloud](referencia.md#lop_cloud-and-clouds). |
-| `process_tiles(cloud_ids, options, process_tile)` | `std::optional<lop::TilesSummary>`; empty on cancellation, and throws `lop::ProcessTilesFailed` on failure. |
-| `load_geopackage(geopackage_file_path)` | `true` if layers load; `false` on cancellation or failure. |
-| `parameter_value(id)` | Parameter value; throws `std::out_of_range` if undeclared. |
+| `ask_point(prompt, preview = {})` | `std::optional<lop::Point3>`: the coordinates of the click. |
+| `ask_cloud_point(prompt, preview = {})` | `std::optional<lop::Point>`: the point of a visible cloud. |
+| `ask_cloud_point(prompt, accept)` | `std::optional<lop::Point>`: the first point accepted by `accept(point, cloud)`. |
+| `ask_geometry(prompt)` | The clicked vector geometry. |
+| `points_in_sphere(center, radius, cloud_ids)` | `std::optional<lop::Points>`. Without identifiers, it queries the visible clouds. |
+| `clouds()` | `std::optional<std::vector<lop::Cloud>>` with the data of [lop_cloud](referencia.md#lop_cloud-and-clouds). |
+| `ask_file`, `ask_save_file_path`, `ask_crs` | The file path or the reference system chosen by the user. |
+| `show_dialog`, `animate_camera`, `ask_original_to_world_transform_change` | The result of the dialog box, of the animation or of the transformation change. |
 
-`lop::Points` releases memory when destroyed and supports move but not copy. Column methods such as `x()` or `classification()` return read-only `std::span` objects. It must be destroyed before `run` ends, while the host remains valid.
+The response is `std::nullopt` if the user cancels the request or the command finishes before the request completes. If the request fails, the coroutine receives the `lop::RequestFailed` exception. The acceptance function of `ask_cloud_point` receives the points of all open clouds, including hidden ones, within 0.05 cloud units of the clicked point, nearest first.
+
+The command host can only be used from the interface thread. A command has at most one pending request for a point, a cloud point or a geometry.
+
+## Background tasks
+
+`run_in_background(name, work)` runs `work` on a Lot Of Points thread and returns without waiting. The function receives a `lop::TaskHost`, whose functions can wait for data to load. The **Background tasks** pane shows the name, the state (`report_state`) and the progress (`report_progress` or the tile progress), and lets the user cancel the task, which must check `cancelled()`.
+
+The command can call `finish` after starting the task: the task continues and Lot Of Points keeps the command until the task returns. The task function must not use `host()`; it receives by copy the data it needs.
 
 ## Process tiles
 
-The command chooses identifiers from `host.clouds()` and calls `host.process_tiles` with a `lop::TileOptions` and a function with this signature:
+`task.process_tiles(cloud_ids, options, process_tile)` calls `process_tile` with the tiles of the specified clouds:
 
 ```cpp
 void process_tile(lop::Tile const& tile, lop::TileResult* result,
                   lop::TileHost const& host);
 ```
 
-`TileOptions` contains the [lop_tile_options](referencia.md#lop_tile_options) option fields, with Boolean `concurrent` and `read_only`. The processing function is passed separately. With `read_only = true`, `result` is null. With `concurrent = true`, the program can call the function from several threads at once.
+`lop::TileOptions` contains the [lop_tile_options](referencia.md#lop_tile_options) fields, with Boolean `concurrent` and `read_only`. The processing function is passed separately. With `read_only = true`, `result` is null. With `concurrent = true`, the program can call the function from several threads at once.
 
-`lop::TileHost` provides `report_tile_progress(fraction)`, `cancelled()`, `log(message)` and `max_worker_thread_count()`. The calculation must check `cancelled()` and return when cancellation is requested. The C++ wrapper converts this return to `LOP_CANCELLED`. A calculation exception is logged to **Output** and causes `process_tiles` to fail.
+`result->classification(tile)` returns the tile's writable classification column, and `result->deleted(tile)` returns its writable deletion flags column. `result->add_points` adds new points. `lop::TileHost` provides `report_tile_progress(fraction)`, `cancelled()`, `log(message)`, `log_error(message)` and `max_worker_thread_count()`. The calculation must check `cancelled()` and return when cancellation is requested.
+
+`process_tiles` returns an empty `std::optional<lop::TilesSummary>` if the task is cancelled and throws `lop::ProcessTilesFailed` if processing fails. A calculation exception is written to **Output** as an error and causes that failure.
+
+## log and log_error
+
+Use `log_error` when the operation requested by the user has not been completed. Use `log` for results, progress, cancellations and operations completed with limitations.
+
+The command, background task, tile and cloud notice hosts have `log_error`. The C++ layer writes as errors the exceptions that the extension does not catch. If the user has cancelled a background task, the C++ layer writes the exceptions of the task and its tiles as information, and the tab of the **Output** pane does not flash red. `log_error` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
+
+## Memory and exceptions
+
+`lop::Points` releases the point memory when destroyed and supports move but not copy. Its column methods, such as `x()` or `classification()`, return read-only `std::span` objects.
+
+An exception that `on_start` does not catch is written to **Output** and finishes the command. Exceptions of `on_panel_action`, `on_panel_value_changed` and `on_banner_action` are written to **Output** and to the status bar, and the command keeps running. An exception in a thread created by the extension must be caught in that thread.
 
 ## Build with CMake
 
-Save this as `CMakeLists.txt` beside the example:
+Save this file as `CMakeLists.txt` beside the example:
 
 ```cmake
 cmake_minimum_required(VERSION 3.20)
-project(point_data CXX)
+project(replace_class CXX)
 set(LOP_SDK_DIR "" CACHE PATH "Carpeta de lop_sdk.h")
-add_library(point_data SHARED point_data.cpp)
-target_include_directories(point_data PRIVATE ${LOP_SDK_DIR})
-target_compile_features(point_data PRIVATE cxx_std_20)
+add_library(replace_class SHARED replace_class.cpp)
+target_include_directories(replace_class PRIVATE ${LOP_SDK_DIR})
+target_compile_features(replace_class PRIVATE cxx_std_20)
 if (MSVC)
-    target_compile_options(point_data PRIVATE /utf-8 /EHsc)
+    target_compile_options(replace_class PRIVATE /utf-8 /EHsc)
 endif()
 ```
 

@@ -116,7 +116,7 @@ for evento in lop.viewer.EditingHistory:
 
 ## Ejecutar un algoritmo por teselas
 
-Lanza **Clasificar por altura**, de **Algoritmos básicos** en **Clasificación de puntos**.
+Lanza **Clasificar por altura**, de **Utilidades** en **Clasificación de puntos**.
 El identificador de la orden es
 `lop.algorithm.` seguido del identificador del algoritmo. El algoritmo usa los valores de sus parámetros de la
 ventana **Configuración** y sigue ejecutándose cuando el guion termina.
@@ -186,39 +186,42 @@ import numpy as np
 @lop.command("example.select_building", "Seleccionar clase 6",
              existing_tab_id="lop.tab.edit", ribbon_section="Mis comandos",
              requirements=lop.REQUIRES_VISIBLE_CLOUD | lop.REQUIRES_EDITABLE_CLOUD)
-def select_building(host):
-    point = host.ask_point(
-        "Pulsa un punto de clase 6; Esc para cancelar",
-        accept_point=lambda p, cloud: p.classification == 6
-            and cloud.editable and cloud.has_original_point_indices)
-    if point is None:
-        return
-    points = host.points_in_sphere(point, 2.0, cloud_ids=[point.cloud_id])
-    if points is None:
-        return
-    if not points.complete:
-        host.log("La consulta no ha cargado todos los puntos.")
-        return
-    host.select_points(points, np.flatnonzero(points.classification == 6))
+class SelectNearbyClass6PointsCommand(lop.Command):
+    async def on_start(self):
+        point = await self.host.ask_cloud_point(
+            "Pulsa un punto de clase 6; Esc para cancelar",
+            accept=lambda p, cloud: p.classification == 6
+                and cloud.editable and cloud.has_original_point_indices)
+        if point is None:
+            return
+        points = await self.host.points_in_sphere(point, 2.0, cloud_ids=[point.cloud_id])
+        if points is None:
+            return
+        if not points.complete:
+            self.host.log_error("La consulta no ha cargado todos los puntos.")
+        else:
+            self.host.select_points(points, np.flatnonzero(points.classification == 6))
+        self.finish()
 ```
 
 Al terminar el comando, aplica **Borrar**, **Clasificar** o **Aislar** desde **Acciones**.
 El radio de búsqueda es de 2 unidades de la nube.
 
+Si la consulta no carga todos los puntos, el comando no selecciona nada y escribe el motivo con `log_error`.
+`log_error` existe desde el SDK 0.11, incluido en Lot Of Points 1.0.35: al
+[publicar la extensión](../publicar-en-la-tienda.md#publicar-una-versión), declara 1.0.35 como versión mínima de Lot Of Points.
+
 ## Comando que procesa nubes por teselas
 
 Guarda este código como `classify_tiles.py` en la carpeta de comandos y reinicia Lot Of Points.
-El comando elige las nubes editables con índices originales, incluidas las ocultas, y asigna la clase 1
-a sus puntos mediante `process_tiles`.
+El comando inicia una tarea en segundo plano y termina. La tarea elige las nubes editables con índices originales,
+incluidas las ocultas, y asigna la clase 1 a sus puntos mediante `process_tiles`.
 
 ```python
 import lop
 
-@lop.command("example.python.classify_tiles", "Asignar clase 1",
-             existing_tab_id="lop.tab.classification",
-             ribbon_section="Mis comandos", requirements=lop.REQUIRES_EDITABLE_CLOUD)
-def classify_tiles(host):
-    clouds = host.clouds()
+def assign_class_1_to_cloud_points(task):
+    clouds = task.clouds()
     if clouds is None:
         return
     ids = [c.cloud_id for c in clouds
@@ -234,11 +237,19 @@ def classify_tiles(host):
         result.classification[:] = 1
         tile_host.report_tile_progress(1.0)
 
-    summary = host.process_tiles(ids, options, process_tile)
+    summary = task.process_tiles(ids, options, process_tile)
     if summary is not None:
-        host.log(f"{summary.reclassified_point_count} puntos reclasificados")
+        task.log(f"{summary.reclassified_point_count} puntos reclasificados")
+
+@lop.command("example.python.classify_tiles", "Asignar clase 1",
+             existing_tab_id="lop.tab.classification",
+             ribbon_section="Mis comandos", requirements=lop.REQUIRES_EDITABLE_CLOUD)
+class AssignClass1Command(lop.Command):
+    def on_start(self):
+        self.host.run_in_background("Asignar clase 1", assign_class_1_to_cloud_points)
+        self.finish()
 ```
 
 Para consultar puntos sin editarlos, usa `read_only=True` y trata `result` como `None`.
-Para cargar un GeoPackage generado por un comando, llama a `host.load_geopackage(r"C:\datos\resultado.gpkg")`
-antes de terminar la función del comando.
+Para cargar un GeoPackage generado por la tarea, llama a `task.load_geopackage(r"C:\datos\resultado.gpkg")`
+antes de que termine la función de la tarea.

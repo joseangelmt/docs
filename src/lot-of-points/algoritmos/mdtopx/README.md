@@ -2,7 +2,7 @@
 <!-- id: lot-of-points-pestana-mdtopx -->
 
 La biblioteca de enlace dinámico (DLL) `lop_magic_surface.dll` añade dos comandos mediante
-`lop_register_commands`. Los botones aparecen en la sección **MDTopX** de la pestaña **Clasificación de puntos**
+`lop_register_extension`. Los botones aparecen en la sección **MDTopX** de la pestaña **Clasificación de puntos**
 (`lop.tab.classification`). La DLL proporciona textos en español para el idioma `es` y en inglés para los demás idiomas.
 
 | Botón | Operación | Requisito del botón |
