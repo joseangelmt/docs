@@ -383,7 +383,9 @@ instaladas, sin mostrar cuadros, y el archivo declara ese sistema.
 La función devuelve un `ExportSummary` con `written_point_count` (puntos del archivo, incluidos los añadidos),
 `written_added_point_count`, `deleted_point_count` (puntos que las ediciones borran y que el archivo no contiene) y
 `from_level_of_detail` (`True` si lop leyó el nivel de detalle y no el archivo original). Devuelve `None` si se cancela la
-tarea o falla la exportación; el motivo del fallo va al panel **Salida**. Lanza `ValueError` si `format` o `coordinates`
+tarea o falla la exportación; el motivo del fallo va al panel **Salida**. Si el cálculo indica que
+falta espacio para la exportación en el disco del archivo de salida o en el de la carpeta temporal, `export_cloud` escribe
+un aviso en **Salida** y continúa con la exportación. Lanza `ValueError` si `format` o `coordinates`
 tienen otro valor, y `TypeError` si `target_crs_wkt` no es `str` ni `None`.
 Sin la licencia `lop.exportacion`, la función solo exporta una nube si el comando pertenece a una extensión de la tienda
 con el permiso de exportación de nubes y la tarea ha confirmado cambios en esa nube.

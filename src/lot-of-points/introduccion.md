@@ -350,6 +350,20 @@ que el de origen, parte de la escala del original; si usa otra unidad (grados o 
 que no supera la escala del original convertida a esa unidad: 1e-9 grados para una escala de 0,001 m. En los dos casos,
 lop multiplica la escala por 10 hasta que todos los puntos caben en los enteros de 32 bits del formato LAS.
 
+Antes de empezar a escribir, lop calcula el espacio que puede necesitar la exportación en cada disco: el del archivo de
+salida y el de la carpeta temporal del usuario (`%TEMP%`). Si el disco del archivo de salida o el de la carpeta temporal
+no tiene espacio libre suficiente para la exportación, lop muestra el cuadro «Puede que no haya espacio en disco», con
+los gigabytes necesarios, los libres y los que faltan. Pulsa **Cancelar** para no exportar, o **Exportar de todas
+formas** para continuar: el cálculo es aproximado y puede sobreestimar el espacio necesario para la exportación.
+
+Al exportar un archivo E57, PTX, PTS o PCD, lop escribe además un archivo temporal de 40 bytes por punto en `%TEMP%`,
+unos 37 GB por cada 1.000 millones de puntos (1 GB = 1.024³ bytes, como en el Explorador de archivos), y borra el archivo
+temporal al finalizar la exportación. El cálculo no incluye las imágenes de un E57 ni el tamaño de un archivo LAZ de
+salida.
+
+Si el disco del archivo de salida o el de la carpeta temporal se llena durante la exportación, lop detiene la exportación,
+indica el motivo y no modifica el archivo de destino.
+
 Si la exportación se cancela o falla, lop no deja un archivo vacío en la ruta elegida.
 
 Los [comandos por teselas](algoritmos/README.md) también pueden modificar clases y borrar puntos.

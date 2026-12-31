@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: 0e251dc8ee949618e1cbe3a5948e31acfa42a0e2 -->
+<!-- origen: 2c0812429c4c8e8f7ba801673527c8fe01b8f3ca -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -198,6 +198,12 @@ The export does not write the images in these cases:
 If the cloud has spherical images and the export does not write them, the **Output** panel shows a warning with the reason.
 
 When reprojecting to LAS or LAZ, lop automatically chooses the scale of each axis. If the target system uses the same unit as the source system, lop starts from the original's scale; if it uses another unit (degrees or feet), lop starts from the largest power of ten that does not exceed the original's scale converted to that unit: 1e-9 degrees for a scale of 0.001 m. In both cases, lop multiplies the scale by 10 until all points fit in the 32-bit integers of the LAS format.
+
+Before it starts writing, lop calculates the space that the export may need on each disk: the disk of the output file and the disk of the user's temporary folder (`%TEMP%`). If the disk of the output file or the disk of the temporary folder does not have enough free space for the export, lop shows the **There may not be enough disk space** dialog, with the gigabytes needed, the gigabytes free and the gigabytes missing. Click **Cancel** not to export, or **Export anyway** to continue: the calculation is approximate and may overestimate the space needed for the export.
+
+When you export an E57, PTX, PTS or PCD file, lop also writes a temporary file of 40 bytes per point in `%TEMP%`, about 37 GB for every billion points (1 GB = 1,024³ bytes, as in File Explorer), and deletes the temporary file when the export ends. The calculation does not include the images of an E57 file or the size of an output LAZ file.
+
+If the disk of the output file or the disk of the temporary folder becomes full during the export, lop stops the export, states the reason and does not modify the target file.
 
 If the export is cancelled or fails, lop does not leave an empty file at the chosen path.
 
