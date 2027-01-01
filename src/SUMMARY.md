@@ -3047,6 +3047,7 @@
     * [MDTopX](lot-of-points/algoritmos/mdtopx/README.md)
       * [Nube aérea](lot-of-points/algoritmos/mdtopx/nube-aerea.md)
   * [Gestor de extensiones](lot-of-points/gestor-de-extensiones.md)
+  * [Agentes de IA](lot-of-points/agentes-de-ia.md)
   * [Programación](lot-of-points/programacion/README.md)
     * [C y C++](lot-of-points/programacion/c-cpp/README.md)
       * [Referencia de lop_sdk.h](lot-of-points/programacion/c-cpp/referencia.md)

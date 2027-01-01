@@ -20,3 +20,7 @@ un módulo, Lot Of Points comprueba que una licencia activada en el equipo inclu
 El panel **Python** permite ejecutar guiones para controlar el visor mediante `lop.viewer` y lanzar órdenes
 con `lop.run_command`. El panel ejecuta el texto del editor; los comandos instalados se ejecutan desde sus
 botones del ribbon.
+
+Un [agente de inteligencia artificial](../agentes-de-ia.md) externo, como Claude Code, puede escribir e instalar
+extensiones de Python mediante el servidor MCP (*Model Context Protocol*, protocolo de contexto de modelos) de
+Lot Of Points, desde la versión 1.0.36.

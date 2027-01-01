@@ -109,7 +109,7 @@ La sección tiene, por cada proveedor de inteligencia artificial (IA), su **URL*
 | **Confirmar las operaciones peligrosas** | Activado | Pide confirmación antes de borrar o clasificar puntos, escribir o borrar archivos, ejecutar programas o acceder a la red. |
 | **Permitir el acceso a internet** | Activado | Permite al asistente buscar en la web y descargar páginas. |
 | **Consultar los ejemplos del kit de desarrollo de software (SDK)** | Activado | Permite al asistente leer los ejemplos de programación. |
-| **Servidor MCP**: **Activado** | Desactivado | Inicia el servidor MCP (*Model Context Protocol*, protocolo de contexto de modelos) para clientes del equipo. |
+| **Servidor MCP**: **Activado** | Desactivado | Inicia el servidor MCP (*Model Context Protocol*, protocolo de contexto de modelos) para clientes del equipo. Consulta [Agentes de IA](agentes-de-ia.md). |
 | **Puerto** | 4458 | Puerto del servidor, que solo acepta conexiones del propio equipo. |
 | **Token** | | El botón **Regenerar** crea un token nuevo para autenticar a los clientes. |
 | **Claude Code** | | El botón **Copiar** copia la orden que registra el servidor en Claude Code. |

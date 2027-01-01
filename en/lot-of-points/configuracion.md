@@ -1,6 +1,6 @@
 # Settings
 <!-- id: lop.configuration -->
-<!-- origen: b8a8afff135b553e28f6019ac8aad7a75a9532ec -->
+<!-- origen: dc589c9c14c36815a0a3eb0efc3fa89d3a8b786e -->
 
 The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. `F1` in the window opens this page, except in the sections that have their own help page.
 
@@ -110,7 +110,7 @@ For each artificial intelligence (AI) provider, the section has the **URL** (bas
 | **Confirm dangerous operations** | On | Asks for confirmation before deleting or classifying points, writing or deleting files, running programs or accessing the network. |
 | **Allow internet access** | On | Lets the assistant search the web and download pages. |
 | **Consult the software development kit (SDK) examples** | On | Lets the assistant read the programming examples. |
-| **MCP server**: **Enabled** | Off | Starts the MCP (Model Context Protocol) server for clients on the computer. |
+| **MCP server**: **Enabled** | Off | Starts the MCP (Model Context Protocol) server for clients on the computer. See [AI agents](agentes-de-ia.md). |
 | **Port** | 4458 | Port of the server, which only accepts connections from the computer itself. |
 | **Token** | | The **Regenerate** button creates a new token to authenticate clients. |
 | **Claude Code** | | The **Copy** button copies the command that registers the server in Claude Code. |
