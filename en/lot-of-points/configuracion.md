@@ -1,6 +1,6 @@
 # Settings
 <!-- id: lop.configuration -->
-<!-- origen: dc589c9c14c36815a0a3eb0efc3fa89d3a8b786e -->
+<!-- origen: 629da61d1ed6ff8418cddb076874b3773ec6c3b5 -->
 
 The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. `F1` in the window opens this page, except in the sections that have their own help page.
 
@@ -117,7 +117,7 @@ For each artificial intelligence (AI) provider, the section has the **URL** (bas
 
 ## Extensions and algorithm parameters
 
-The **Extensions** section appears when there are commands from installed extensions, and lets you enable or disable each extension and each command. The algorithms and commands that declare parameters add their own sections.
+The **Extensions** section lets you enable or disable each extension and each command and, starting with Lot Of Points 1.0.36, select the [Python packages folder](programacion/python/paquetes.md). In earlier versions, the section appears only when there are commands from installed extensions. The algorithms and commands that declare parameters add their own sections.
 
 ## Layer schemas
 

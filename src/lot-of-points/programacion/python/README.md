@@ -69,6 +69,7 @@ con sus iconos en formato PNG (*Portable Network Graphics*). Los comandos usan *
 Lot Of Points prepara CPython 3.13 de 64 bits y `numpy` 2.5.4 mediante
 `Lop.Scripting/Obtener-Python.ps1`. El entorno no incluye `pip` ni un instalador de paquetes en el panel.
 Si el programa no encuentra el intérprete, **Salida** muestra «No hay python3XX.dll en *carpeta*».
+Para importar paquetes que Lot Of Points no incluye, consulta [Paquetes de Python](paquetes.md).
 
 Desde Lot Of Points 1.0.36, el entorno incluye además estas librerías:
 

@@ -10,7 +10,8 @@ El gestor permite habilitar o deshabilitar cada extensión y sus comandos.
 1. Pulsa **Configuración**, en el engranaje de la barra de título.
 2. Selecciona **Extensiones** en el menú lateral.
 
-La página aparece cuando el programa conoce alguna extensión.
+La página aparece cuando hay comandos de extensiones instaladas y, desde Lot Of Points 1.0.36, también sin extensiones,
+porque contiene el ajuste [Carpeta de paquetes de Python](programacion/python/paquetes.md#elegir-la-carpeta-de-paquetes).
 El gestor agrupa los comandos por archivo y muestra el interruptor **Habilitada** y un interruptor por comando.
 Deshabilitar una extensión retira todos sus botones; deshabilitar un comando retira ese botón.
 Los controles de comandos permanecen desactivados mientras la extensión esté deshabilitada.

@@ -75,6 +75,8 @@ Cada versión es un ZIP con los archivos que Lot Of Points instala en la carpeta
   Las dependencias de una biblioteca nativa también pueden ir en la raíz.
 - Cada archivo `.py` de la raíz es un guion de comandos. Pon los módulos auxiliares de Python en una subcarpeta con
   un nombre propio de tu extensión, porque todas las extensiones comparten `sys.path` y los nombres de módulo.
+  Si un guion necesita paquetes que Lot Of Points no incluye, consulta
+  [Publicar en la tienda con paquetes](python/paquetes.md#publicar-en-la-tienda-con-paquetes).
 - El ZIP no puede contener carpetas `__pycache__` ni un archivo `manifiesto.jws` en la raíz, ni rutas con `..`,
   `\`, `:`, nombres que terminen en punto o espacio, ni nombres de dispositivo de Windows como `CON` o `NUL`.
 - El archivo ZIP puede ocupar hasta 200 mebibytes (MiB) y contener hasta 5.000 elementos en total, contando archivos

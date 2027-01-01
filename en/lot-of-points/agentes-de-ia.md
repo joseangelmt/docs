@@ -1,6 +1,6 @@
 # AI agents
 <!-- id: lot-of-points-agentes-de-ia -->
-<!-- origen: 9e53a92f0d722d05a8a511c7a94665253aac7559 -->
+<!-- origen: d6e69b59235b8682247d29d87a25216e352cef63 -->
 
 An external artificial intelligence (AI) agent, such as Claude Code, can connect to the MCP (Model Context Protocol) server of Lot Of Points. The agent runs Python code to query and change the open clouds, the selection and the view, and to launch commands. Starting with Lot Of Points 1.0.36, the agent can also create and install Python extensions and read the **Output** panel.
 
@@ -62,6 +62,8 @@ Lot Of Points asks for this confirmation on every installation, even if **Confir
 If the extension replaces another one with the same file name, the dialog box says so. If the replaced extension is disabled, the dialog box also warns that the installation enables the new version.
 
 The commands appear on the ribbon without restarting, except those you have disabled in **Extensions**. The panels and dialog boxes of an extension appear or are updated when you restart Lot Of Points.
+
+If the extension needs packages that Lot Of Points does not include, see [Python packages](programacion/python/paquetes.md).
 
 ## Extension file
 

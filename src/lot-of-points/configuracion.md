@@ -116,7 +116,7 @@ La sección tiene, por cada proveedor de inteligencia artificial (IA), su **URL*
 
 ## Extensiones y parámetros de algoritmos
 
-La sección **Extensiones** aparece cuando hay comandos de extensiones instaladas, y permite habilitar o deshabilitar cada extensión y cada comando. Los algoritmos y comandos que declaran parámetros añaden sus propias secciones.
+La sección **Extensiones** permite habilitar o deshabilitar cada extensión y cada comando y, desde Lot Of Points 1.0.36, elegir la [carpeta de paquetes de Python](programacion/python/paquetes.md). En las versiones anteriores, la sección aparece solo cuando hay comandos de extensiones instaladas. Los algoritmos y comandos que declaran parámetros añaden sus propias secciones.
 
 ## Esquemas de capas
 

@@ -3025,6 +3025,7 @@
     * [Python](lot-of-points/programacion/python/README.md)
       * [lop module reference](lot-of-points/programacion/python/referencia.md)
       * [Examples](lot-of-points/programacion/python/ejemplos.md)
+      * [Python packages](lot-of-points/programacion/python/paquetes.md)
     * [Publish in the extension store](lot-of-points/programacion/publicar-en-la-tienda.md)
 * [Lot Of Points Studio](lot-of-points-studio/README.md)
   * [Process locally](lot-of-points-studio/procesar-en-local.md)

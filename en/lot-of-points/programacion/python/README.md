@@ -1,6 +1,6 @@
 # Python
 <!-- id: lot-of-points-python -->
-<!-- origen: 4ed255e466f567c811c5e0d744e648d8dad971b5 -->
+<!-- origen: 1c78d8778798daafcc4a5d794fba6d9ce48703ed -->
 
 The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host` and, in background tasks, `lop.TaskHost`.
 
@@ -50,7 +50,7 @@ Files use `@lop.command` to declare classes derived from `lop.Command` as comman
 
 ## Distributed environment
 
-Lot Of Points prepares 64-bit CPython 3.13 and `numpy` 2.5.4 through `Lop.Scripting/Obtener-Python.ps1`. The environment includes neither `pip` nor a package installer in the panel. If the interpreter cannot be found, **Output** shows “No python3XX.dll in *folder*”.
+Lot Of Points prepares 64-bit CPython 3.13 and `numpy` 2.5.4 through `Lop.Scripting/Obtener-Python.ps1`. The environment includes neither `pip` nor a package installer in the panel. If the interpreter cannot be found, **Output** shows “No python3XX.dll in *folder*”. To import packages that Lot Of Points does not include, see [Python packages](paquetes.md).
 
 Starting with Lot Of Points 1.0.36, the environment also includes these libraries:
 

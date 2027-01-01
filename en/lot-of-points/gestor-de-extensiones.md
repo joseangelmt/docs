@@ -1,6 +1,6 @@
 # Extension manager
 <!-- id: lot-of-points-gestor-de-extensiones -->
-<!-- origen: 6a31f7557e1e8669c4e60ee033cac5cd04e171bc -->
+<!-- origen: 50094f9d8c34f7b270e5896085cf2e43e0961617 -->
 
 Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) or Python files. A command can request points, select points or [process clouds by tiles](algoritmos/README.md). The manager lets you enable or disable each extension and its commands.
 
@@ -9,7 +9,7 @@ Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) o
 1. Click **Settings**, the gear on the title bar.
 2. Select **Extensions** in the side menu.
 
-The page appears when the program knows of an extension. The manager groups commands by file and shows an **Enabled** switch and a switch for each command. Disabling an extension removes all its buttons; disabling a command removes that button. Command controls remain disabled while the extension is disabled.
+The page appears when there are commands from installed extensions and, starting with Lot Of Points 1.0.36, also without extensions, because it contains the [Python packages folder](programacion/python/paquetes.md#choose-the-packages-folder) setting. The manager groups commands by file and shows an **Enabled** switch and a switch for each command. Disabling an extension removes all its buttons; disabling a command removes that button. Command controls remain disabled while the extension is disabled.
 
 The program applies changes without restarting and rebuilds the affected tabs. Lot Of Points keeps a command's DLL loaded while that command runs. A running Python command retains the global variables of its loaded file.
 

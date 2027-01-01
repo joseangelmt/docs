@@ -81,6 +81,9 @@ desactivada, el cuadro avisa además de que la instalación activa la versión n
 Los comandos aparecen en el ribbon sin reiniciar, salvo los que hayas desactivado en **Extensiones**. Los paneles y
 los cuadros de diálogo de una extensión aparecen o se actualizan al reiniciar Lot Of Points.
 
+Si la extensión necesita paquetes que Lot Of Points no incluye, consulta
+[Paquetes de Python](programacion/python/paquetes.md).
+
 ## Fichero de la extensión
 
 Lot Of Points guarda cada extensión que instala un agente en un fichero `.py` de `%AppData%\lop\commands`. El agente
