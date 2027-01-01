@@ -1,9 +1,10 @@
 # Capes de vectors
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat dibuixa sobre el parell estereoscòpic les geometries d'un GeoPackage (fitxer `.gpkg`). StereoSat
-no modifica el fitxer. Cada taula de geometries del fitxer és una capa del [tauler «Capes»](panel-capas.md).
+no modifica el fitxer. Al [tauler «Capes»](panel-capas.md), cada fitxer és un node d'un arbre i cada taula
+de geometries del fitxer és una capa dins d'aquest node. Pots carregar diversos fitxers alhora.
 
 ## Carregar un GeoPackage
 
@@ -12,6 +13,7 @@ no modifica el fitxer. Cada taula de geometries del fitxer és una capa del [tau
    GeoPackage.
 3. Prem «Obre» al selector de fitxers.
 
+StereoSat afegeix al tauler un node tancat amb el nom del fitxer. Per veure'n les capes, prem la fletxa del node.
 StereoSat carrega totes les capes del fitxer, sense preguntar quines. Les 20 primeres es mostren i les altres
 queden amagades; per veure-les, marca'n la casella o prem «Totes» (vegeu
 [Cercar capes i mostrar-les o amagar-les alhora](#cercar-capes-i-mostrar-les-o-amagar-les-alhora)). Un
@@ -68,7 +70,8 @@ Quan una capa fa servir les alçades del terreny, StereoSat calcula l'alçada de
 2. On cap MDS té alçada, calcula l'alçada per correlació, és a dir, buscant el mateix detall del
    terreny a les dues imatges.
 
-La correlació pot trigar uns quants minuts. La capa apareix per parts i la fila mostra el progrés: «calculant les alçades… N %».
+La correlació pot trigar uns quants minuts. La capa apareix per parts i la fila mostra un cercle que s'omple a mesura que
+avança el càlcul. Quan atures el punter sobre el cercle, es veu el percentatge.
 StereoSat calcula les capes d'una en una; les que esperen mostren «a l'espera de calcular les alçades…».
 Per fer servir les alçades d'un MDS sense esperar la correlació, carrega un MDS de la zona: StereoSat fa servir les seves
 alçades. On no aconsegueix cap alçada, la línia queda interrompuda.
@@ -86,9 +89,9 @@ Damunt de la llista de capes hi ha un quadre de cerca i dos botons:
 
 | Element | Acció |
 |---|---|
-| «Cerca capes» | Deixa a la llista només les capes amb un nom que conté el text que escrius, sense distingir majúscules ni accents. No mostra ni amaga cap capa a la imatge |
-| «Totes» | Mostra totes les capes que són a la llista |
-| «Cap» | Amaga totes les capes que són a la llista |
+| «Cerca capes» | Deixa a la llista només les capes amb un nom que conté el text que escrius, sense distingir majúscules ni accents, i obre els nodes dels fitxers que contenen aquestes capes. No mostra ni amaga cap capa a la imatge |
+| «Totes» | Marca totes les capes que són a la llista, també les dels fitxers amb el node tancat, i la casella dels seus fitxers |
+| «Cap» | Desmarca totes les capes que són a la llista. No canvia la casella dels fitxers |
 
 «Totes» i «Cap» no canvien la visibilitat de les capes excloses de la llista per la cerca. Per exemple, per veure
 només les corbes de nivell:
@@ -97,27 +100,74 @@ només les corbes de nivell:
 2. Escriu a «Cerca capes» una part del nom de les capes de corbes de nivell, com ara `corba`.
 3. Prem «Totes».
 
-Per tornar a veure la llista completa, esborra el text del quadre.
+Per tornar a veure la llista completa, esborra el text del quadre. Cada node torna a estar obert o tancat, com
+estava abans de la cerca.
+
+## Fila d'un fitxer
+
+Els fitxers apareixen sota les imatges i damunt dels MDS, en l'ordre de càrrega.
+
+| Element | Acció |
+|---|---|
+| Fletxa | Obre o tanca el node per mostrar o amagar la llista de les seves capes |
+| Casella («Mostra o amaga les capes marcades d'aquest fitxer») | Mostra o amaga a la imatge les capes marcades del fitxer. No canvia les caselles de les capes |
+| Nom | Nom del fitxer. Quan atures el punter sobre el nom, StereoSat mostra el camí del fitxer |
+| Estat | Nombre de capes marcades i, si alguna capa visible no es pot dibuixar, el motiu o el nombre de capes amb avisos |
+| Cercle | Progrés del càlcul de les capes visibles del fitxer. Només apareix durant el càlcul |
+| «×» («Treu el fitxer») | Treu el fitxer del tauler; no l'esborra del disc |
+| Menú contextual: «Zoom extensió» | Ajusta la vista a les capes visibles del fitxer que estan calculades i tenen alguna part dins del parell |
+| Menú contextual: «Mostra totes les capes d'aquest fitxer» | Marca totes les capes del fitxer i la casella del fitxer |
+| Menú contextual: «Amaga totes les capes d'aquest fitxer» | Desmarca totes les capes del fitxer |
+| Menú contextual: «Treu totes les capes d'aquest fitxer» | Treu el fitxer del tauler, com «×» |
+| Menú contextual: «Propietats…» | Obre el quadre de propietats del fitxer (vegeu [Propietats d'un fitxer o d'una capa](#propietats-dun-fitxer-o-duna-capa)) |
+| Doble clic a la fila | Executa «Zoom extensió» |
 
 ## Fila d'una capa
 
-Les capes apareixen sota les imatges i damunt dels MDS, en l'ordre de càrrega. La primera capa de la
-llista es dibuixa damunt de les altres.
+Perquè StereoSat dibuixi una capa, han d'estar marcades la casella de la capa i la del seu fitxer. La primera capa de la llista es dibuixa
+damunt de les altres.
 
 | Element | Acció |
 |---|---|
 | Casella («Mostra o amaga la capa») | Mostra o amaga la capa; la capa continua carregada |
 | Quadre de color («Color de la capa») | Obre el selector de color |
 | Nom | Nom de la taula del GeoPackage. Quan atures el punter sobre el nom, mostra el camí del fitxer, l'SRC, el nombre d'entitats i el de vèrtexs sense alçada. Si StereoSat ha triat entre diverses transformacions de dàtum (sistema geodèsic de referència), mostra també la triada |
-| Estat | Nombre d'entitats, SRC, tipus d'alçades i progrés del càlcul o motiu pel qual la capa no es dibuixa |
+| Estat | Nombre d'entitats, SRC, tipus d'alçades i, si la capa no es dibuixa, el motiu |
+| Cercle | Progrés de la lectura o del càlcul de la capa. Només apareix mentre StereoSat la llegeix o la calcula |
 | «×» («Treu la capa») | Treu la capa; no esborra el fitxer |
 | Menú contextual: «Zoom a la capa» | Ajusta la vista a la capa; està habilitada quan la capa està calculada i té alguna part dins del parell |
+| Menú contextual: «Ves a la primera geometria d'aquesta capa» | Col·loca el cursor a la primera geometria de la capa, en l'ordre del fitxer, que StereoSat dibuixa dins de les dues imatges del parell. No canvia l'escala |
+| Menú contextual: «Ves a l'última geometria d'aquesta capa» | Col·loca el cursor a l'última geometria de la capa, en l'ordre del fitxer, que StereoSat dibuixa dins de les dues imatges del parell. No canvia l'escala |
 | Menú contextual: «Color…» | Obre el selector de color |
 | Menú contextual: «Alçades» | Tria d'on surten les alçades amb què es dibuixa la capa |
-| Menú contextual: «Treu totes les capes d'aquest fitxer» | Treu les capes del mateix GeoPackage |
+| Menú contextual: «Propietats…» | Obre el quadre de propietats de la capa |
 | Doble clic a la fila | Executa «Zoom a la capa» |
 
+«Ves a la primera geometria d'aquesta capa» i «Ves a l'última geometria d'aquesta capa» estan habilitades quan la capa està
+calculada, incloses les alçades per correlació si les necessita, i té alguna part dins del parell. StereoSat omet les geometries que no
+tenen alçada, perquè no les dibuixa.
+
 StereoSat no desa la visibilitat, el color ni l'opció d'alçades triada per a cada capa en tancar el programa.
+
+## Propietats d'un fitxer o d'una capa
+
+1. Fes clic amb el botó dret a la fila del fitxer o de la capa.
+2. Selecciona «Propietats…».
+
+El quadre mostra:
+
+- el camí del fitxer;
+- l'SRC;
+- el nombre d'entitats, i quantes geometries són punts, línies o polígons;
+- el tipus d'alçades que fa servir StereoSat;
+- les coordenades mínimes i màximes de X, Y i Z de les geometries del fitxer o de la capa. Si l'SRC és geogràfic, el quadre mostra
+  la longitud i la latitud en graus.
+
+En un fitxer, el quadre mostra també el nombre de capes i quantes estan marcades. Si les capes fan servir diversos SRC, el quadre
+mostra les coordenades mínimes i màximes de cada SRC per separat.
+
+StereoSat llegeix tot el fitxer per calcular les coordenades mínimes i màximes. Si el fitxer és gran, el quadre
+mostra «Llegint el fitxer…» fins que StereoSat acaba de llegir-lo. Pots tancar el quadre sense esperar.
 
 ## Color i gruix
 
@@ -136,13 +186,13 @@ blau pur, només per al dret. El blanc es dibuixa per als dos ulls.
 
 ## Si la capa no es veu
 
-Comprova que la casella de la capa està marcada i llegeix l'estat de la seva fila. Si la capa no és a la llista,
-esborra el text de «Cerca capes».
+Comprova que estan marcades la casella de la capa i la del seu fitxer, i llegeix l'estat de la fila de la capa. Si la
+capa no és a la llista, obre el node del seu fitxer i esborra el text de «Cerca capes».
 
 | Estat de la fila | Causa | Solució |
 |---|---|---|
 | «cal un parell estereoscòpic» | No hi ha cap parell obert | Obre un parell (vegeu [Tauler «Capes»](panel-capas.md)) |
-| «en espera…», «llegint…», «calculant… N %» o «calculant les alçades… N %» | StereoSat no ha acabat de llegir o de calcular la capa | Espera |
+| «en espera…», «a l'espera de calcular les alçades…» o un cercle de progrés | StereoSat no ha acabat de llegir o de calcular la capa | Espera |
 | «fora del parell» | La capa no té geometries a la zona de les imatges | Obre un parell de la zona de la capa, o comprova l'SRC del fitxer |
 | «sense alçades: carrega un MDS» | La capa necessita alçades del terreny i StereoSat no les pot obtenir | Carrega un MDS de la zona |
 | «alçades no compatibles amb el parell» | StereoSat no pot convertir les alçades al sistema vertical del parell | Tria «Del terreny» a «Alçades» |

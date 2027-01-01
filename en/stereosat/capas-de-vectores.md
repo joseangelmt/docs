@@ -1,9 +1,10 @@
 # Vector layers
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat draws the geometries of a GeoPackage (`.gpkg` file) over the stereo pair. StereoSat does not
-modify the file. Each geometry table of the file is a layer of the [“Layers” panel](panel-capas.md).
+modify the file. In the [“Layers” panel](panel-capas.md), each file is a node in a tree and each geometry
+table in the file is a layer within that node. You can load several files at once.
 
 ## Load a GeoPackage
 
@@ -11,6 +12,7 @@ modify the file. Each geometry table of the file is a layer of the [“Layers”
 2. Select the `.gpkg` file. You can select images, digital surface models, and GeoPackages at the same time.
 3. Click “Open” in the file picker.
 
+StereoSat adds a collapsed node with the file name to the panel. To see its layers, click the node's arrow.
 StereoSat loads all the layers of the file, without asking which ones. The first 20 are shown and the others
 remain hidden; to see them, select their checkbox or click “All” (see
 [Search layers and show or hide them all at once](#search-layers-and-show-or-hide-them-all-at-once)). A file
@@ -69,7 +71,8 @@ When a layer uses terrain heights, StereoSat calculates the height of each point
 2. Where no DSM has a height, StereoSat calculates the height by image matching, that is, by finding the same
    terrain detail in both images.
 
-Image matching can take several minutes. The layer appears in parts and the row shows the progress: “computing heights… N %”.
+Image matching can take several minutes. The layer appears gradually and the row shows a circle that fills as
+the computation progresses. Hover over the circle to see the percentage.
 StereoSat computes the layers one at a time; the waiting layers show “waiting to compute heights…”. To use the
 heights of a DSM without waiting for image matching, load a DSM of the area: StereoSat uses its heights. Where
 StereoSat obtains no height, the line is interrupted.
@@ -87,9 +90,9 @@ Above the list of layers there is a search box and two buttons:
 
 | Item | Action |
 |---|---|
-| “Search layers” | Keeps in the list only the layers whose name contains the text you type, ignoring case and accents. Searching does not show or hide any layer in the image |
-| “All” | Shows all the layers that are in the list |
-| “None” | Hides all the layers that are in the list |
+| “Search layers” | Keeps in the list only the layers whose name contains the text you type, ignoring case and accents, and expands the nodes of the files that contain those layers. Searching does not show or hide any layer in the image |
+| “All” | Selects the checkboxes of all the layers in the list, including those in files whose nodes are collapsed, and the checkboxes of their files |
+| “None” | Clears the checkboxes of all the layers in the list. Does not change the file checkboxes |
 
 “All” and “None” do not change the layers that the search has left out of the list. For example, to see only
 the contour lines:
@@ -98,27 +101,74 @@ the contour lines:
 2. In “Search layers”, type part of the name of the contour layers, such as `contour`.
 3. Click “All”.
 
-To see the complete list again, clear the text in the box.
+To see the complete list again, clear the text in the box. Each node returns to its expanded or collapsed
+state from before the search.
+
+## File row
+
+The files appear below the images and above the DSMs, in the order they were loaded.
+
+| Item | Action |
+|---|---|
+| Arrow | Expands or collapses the node to show or hide its list of layers |
+| Checkbox (“Show or hide the checked layers in this file”) | Shows or hides the file's checked layers in the image. Does not change the layer checkboxes |
+| Name | File name. Hover over the name to see the file path |
+| Status | Number of checked layers and, if any visible layer cannot be drawn, the reason or the number of layers with warnings |
+| Circle | Progress of the computation of the file's visible layers. Appears only during computation |
+| “×” (“Remove file”) | Removes the file from the panel; does not delete it from disk |
+| Context menu: “Zoom extents” | Fits the view to the file's visible layers that are computed and have some part inside the pair |
+| Context menu: “Show all layers of this file” | Selects the checkboxes of all the file's layers and the file checkbox |
+| Context menu: “Hide all layers of this file” | Clears the checkboxes of all the file's layers |
+| Context menu: “Remove all layers of this file” | Removes the file from the panel, like “×” |
+| Context menu: “Properties…” | Opens the file properties dialog (see [File or layer properties](#file-or-layer-properties)) |
+| Double-click on the row | Runs “Zoom extents” |
 
 ## Layer row
 
-The layers appear below the images and above the DSMs, in the order they were loaded. The first layer of the
-list is drawn on top of the others.
+For StereoSat to draw a layer, both the layer's checkbox and its file's checkbox must be selected. The first layer in
+the list is drawn on top of the others.
 
 | Item | Action |
 |---|---|
 | Checkbox (“Show or hide the layer”) | Shows or hides the layer; the layer remains loaded |
 | Color square (“Layer color”) | Opens the color picker |
 | Name | Name of the GeoPackage table. Hover over the name to see the file path, the CRS, the number of features, and the number of vertices without height. If StereoSat chose among several datum (geodetic reference system) transformations, the chosen one is also shown |
-| Status | Number of features, CRS, type of heights, and progress of the computation or reason why the layer is not drawn |
+| Status | Number of features, CRS, height type, and, if the layer is not drawn, the reason |
+| Circle | Progress of reading or computing the layer. Appears only while StereoSat reads or computes it |
 | “×” (“Remove layer”) | Removes the layer; does not delete the file |
 | Context menu: “Zoom to layer” | Fits the view to the layer; enabled when the layer is computed and has some part inside the pair |
+| Context menu: “Go to the first geometry in this layer” | Places the cursor on the first geometry of the layer, in file order, that StereoSat draws inside both images of the pair. Does not change the scale |
+| Context menu: “Go to the last geometry in this layer” | Places the cursor on the last geometry of the layer, in file order, that StereoSat draws inside both images of the pair. Does not change the scale |
 | Context menu: “Color…” | Opens the color picker |
 | Context menu: “Heights” | Chooses where the heights used to draw the layer come from |
-| Context menu: “Remove all layers of this file” | Removes the layers of the same GeoPackage |
+| Context menu: “Properties…” | Opens the layer properties dialog |
 | Double-click on the row | Runs “Zoom to layer” |
 
+“Go to the first geometry in this layer” and “Go to the last geometry in this layer” are enabled when the layer is
+computed, including heights from image matching if needed, and has some part inside the pair. StereoSat skips geometries
+without height because it does not draw them.
+
 StereoSat does not save the visibility, the color, or the chosen heights when you close it.
+
+## File or layer properties
+
+1. Right-click the file or layer row.
+2. Select “Properties…”.
+
+The dialog shows:
+
+- the file path;
+- the CRS;
+- the number of features, and how many geometries are points, lines, or polygons;
+- the height type StereoSat uses;
+- the minimum and maximum X, Y, and Z coordinates of the geometries in the file or layer. If the CRS is geographic, the dialog shows
+  longitude and latitude in degrees.
+
+For a file, the dialog also shows the number of layers and how many are checked. If the layers use several CRSs,
+the dialog shows the minimum and maximum coordinates for each CRS separately.
+
+StereoSat reads the whole file to calculate the minimum and maximum coordinates. If the file is large, the dialog
+shows “Reading the file…” until StereoSat finishes reading it. You can close the dialog without waiting.
 
 ## Color and thickness
 
@@ -137,13 +187,13 @@ for the right eye. White is drawn for both eyes.
 
 ## If the layer is not visible
 
-Make sure the layer checkbox is selected and read the status of its row. If the layer is not in the list,
-clear the text in “Search layers”.
+Make sure both the layer checkbox and its file's checkbox are selected, and read the status in the layer row. If the
+layer is not in the list, expand its file's node and clear the text in “Search layers”.
 
 | Row status | Cause | Solution |
 |---|---|---|
 | “needs a stereo pair” | No pair is open | Open a pair (see [“Layers” panel](panel-capas.md)) |
-| “waiting…”, “reading…”, “computing… N %”, or “computing heights… N %” | StereoSat has not finished reading or computing the layer | Wait |
+| “waiting…”, “waiting to compute heights…”, or a progress circle | StereoSat has not finished reading or computing the layer | Wait |
 | “outside the pair” | The layer has no geometries in the area of the images | Open a pair of the area of the layer, or check the CRS of the file |
 | “no heights: load a DSM” | The layer needs terrain heights and StereoSat cannot obtain them | Load a DSM of the area |
 | “heights not compatible with the pair” | StereoSat cannot convert the heights to the vertical system of the pair | Choose “From the terrain” in “Heights” |

@@ -1,9 +1,10 @@
 # Livelli vettoriali
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat disegna sulla coppia stereoscopica le geometrie di un GeoPackage (file `.gpkg`). StereoSat
-non modifica il file. Ogni tabella di geometrie del file è un livello del [pannello «Livelli»](panel-capas.md).
+non modifica il file. Nel [pannello «Livelli»](panel-capas.md), ogni file è un nodo di un albero e ogni tabella
+di geometrie del file è un livello all'interno di quel nodo. Puoi caricare più file contemporaneamente.
 
 ## Caricare un GeoPackage
 
@@ -12,6 +13,7 @@ non modifica il file. Ogni tabella di geometrie del file è un livello del [pann
    GeoPackage.
 3. Premi «Apri» nella finestra di selezione dei file.
 
+StereoSat aggiunge al pannello un nodo chiuso con il nome del file. Per vedere i suoi livelli, premi la freccia del nodo.
 StereoSat carica tutti i livelli del file, senza chiedere quali. I primi 20 vengono mostrati e gli altri
 rimangono nascosti; per visualizzarli, seleziona la loro casella di controllo o premi «Tutti» (vedi
 [Cercare livelli e mostrarli o nasconderli tutti insieme](#cercare-livelli-e-mostrarli-o-nasconderli-tutti-insieme)). Un
@@ -68,7 +70,8 @@ Quando un livello usa le quote del terreno, StereoSat calcola la quota di ogni p
 2. Dove nessun DSM dispone di una quota, la calcola per correlazione, cioè cercando lo stesso dettaglio del
    terreno nelle due immagini.
 
-La correlazione può richiedere diversi minuti. Il livello compare una parte alla volta e la riga mostra l'avanzamento: «calcolo delle quote… N%».
+La correlazione può richiedere diversi minuti. Il livello compare una parte alla volta e la riga mostra un cerchio che si riempie con
+l'avanzamento. Se lasci fermo il puntatore sul cerchio, viene mostrata la percentuale.
 StereoSat calcola un livello alla volta; quelli in attesa mostrano «in attesa di calcolare le quote…».
 Per usare le quote di un DSM senza attendere la correlazione, carica un DSM della zona: StereoSat usa le sue
 quote. Dove non riesce a ottenere alcuna quota, la linea rimane interrotta.
@@ -86,9 +89,9 @@ Sopra l'elenco dei livelli ci sono una casella di ricerca e due pulsanti:
 
 | Elemento | Azione |
 |---|---|
-| «Cerca livelli» | Lascia nell'elenco solo i livelli il cui nome contiene il testo che scrivi, senza distinguere tra maiuscole e minuscole né tra lettere accentate e non accentate. Non mostra né nasconde alcun livello nell'immagine |
-| «Tutti» | Mostra tutti i livelli presenti nell'elenco |
-| «Nessuno» | Nasconde tutti i livelli presenti nell'elenco |
+| «Cerca livelli» | Lascia nell'elenco solo i livelli il cui nome contiene il testo che scrivi, senza distinguere tra maiuscole e minuscole né tra lettere accentate e non accentate, e apre i nodi dei file che contengono quei livelli. Non mostra né nasconde alcun livello nell'immagine |
+| «Tutti» | Seleziona le caselle di tutti i livelli presenti nell'elenco, anche quelli dei file con il nodo chiuso, e le caselle dei rispettivi file |
+| «Nessuno» | Deseleziona le caselle di tutti i livelli presenti nell'elenco. Non modifica le caselle dei file |
 
 «Tutti» e «Nessuno» non modificano la visibilità dei livelli esclusi dall'elenco dalla ricerca. Ad esempio, per visualizzare
 solo le curve di livello:
@@ -97,27 +100,74 @@ solo le curve di livello:
 2. Scrivi in «Cerca livelli» una parte del nome dei livelli delle curve di livello, come `curva`.
 3. Premi «Tutti».
 
-Per visualizzare di nuovo l'elenco completo, cancella il testo della casella.
+Per visualizzare di nuovo l'elenco completo, cancella il testo della casella. Ogni nodo torna aperto o chiuso, come
+prima della ricerca.
+
+## Riga di un file
+
+I file compaiono sotto le immagini e sopra i DSM, nell'ordine di caricamento.
+
+| Elemento | Azione |
+|---|---|
+| Freccia | Apre o chiude il nodo per mostrare o nascondere l'elenco dei suoi livelli |
+| Casella di controllo («Mostra o nascondi i livelli spuntati di questo file») | Mostra o nasconde nell'immagine i livelli del file che hanno la casella selezionata. Non modifica le caselle dei livelli |
+| Nome | Nome del file. Se lasci fermo il puntatore sul nome, StereoSat mostra il percorso del file |
+| Stato | Numero di livelli con la casella selezionata e, se un livello visibile non può essere disegnato, il motivo o il numero di livelli con avvisi |
+| Cerchio | Avanzamento del calcolo dei livelli visibili del file. Compare solo durante il calcolo |
+| «×» («Rimuovi file») | Rimuove il file dal pannello; non lo elimina dal disco |
+| Menu contestuale: «Zoom estensioni» | Adatta la vista ai livelli visibili del file che sono stati calcolati e hanno almeno una parte all'interno della coppia |
+| Menu contestuale: «Mostra tutti i livelli di questo file» | Seleziona le caselle di tutti i livelli del file e la casella del file |
+| Menu contestuale: «Nascondi tutti i livelli di questo file» | Deseleziona le caselle di tutti i livelli del file |
+| Menu contestuale: «Rimuovi tutti i livelli di questo file» | Rimuove il file dal pannello, come «×» |
+| Menu contestuale: «Proprietà…» | Apre la finestra di dialogo delle proprietà del file (vedi [Proprietà di un file o di un livello](#proprietà-di-un-file-o-di-un-livello)) |
+| Doppio clic sulla riga | Esegue «Zoom estensioni» |
 
 ## Riga di un livello
 
-I livelli compaiono sotto le immagini e sopra i DSM, nell'ordine di caricamento. Il primo livello
-dell'elenco viene disegnato sopra gli altri.
+Perché StereoSat disegni un livello, devono essere selezionate sia la casella del livello sia quella del file. Il primo livello dell'elenco viene disegnato
+sopra gli altri.
 
 | Elemento | Azione |
 |---|---|
 | Casella di controllo («Mostra o nascondi il livello») | Mostra o nasconde il livello; il livello rimane caricato |
 | Riquadro del colore («Colore del livello») | Apre il selettore del colore |
 | Nome | Nome della tabella del GeoPackage. Se lasci fermo il puntatore sul nome, StereoSat mostra il percorso del file, l'SRC, il numero di elementi e quello dei vertici senza quota. Se StereoSat ha scelto tra più trasformazioni di datum (sistema geodetico di riferimento), mostra anche quella scelta |
-| Stato | Numero di elementi, SRC, tipo di quote e avanzamento del calcolo o motivo per cui il livello non viene disegnato |
+| Stato | Numero di elementi, SRC, tipo di quote e, se il livello non viene disegnato, il motivo |
+| Cerchio | Avanzamento della lettura o del calcolo del livello. Compare solo mentre StereoSat lo legge o lo calcola |
 | «×» («Rimuovi livello») | Rimuove il livello; non elimina il file |
 | Menu contestuale: «Zoom al livello» | Adatta la vista al livello; è abilitato quando il livello è stato calcolato e almeno una sua parte si trova all'interno della coppia |
+| Menu contestuale: «Vai alla prima geometria di questo livello» | Posiziona il cursore sulla prima geometria del livello, nell'ordine del file, che StereoSat disegna all'interno di entrambe le immagini della coppia. Non modifica la scala |
+| Menu contestuale: «Vai all'ultima geometria di questo livello» | Posiziona il cursore sull'ultima geometria del livello, nell'ordine del file, che StereoSat disegna all'interno di entrambe le immagini della coppia. Non modifica la scala |
 | Menu contestuale: «Colore…» | Apre il selettore del colore |
 | Menu contestuale: «Quote» | Sceglie da dove provengono le quote usate per disegnare il livello |
-| Menu contestuale: «Rimuovi tutti i livelli di questo file» | Rimuove i livelli dello stesso GeoPackage |
+| Menu contestuale: «Proprietà…» | Apre la finestra di dialogo delle proprietà del livello |
 | Doppio clic sulla riga | Esegue «Zoom al livello» |
 
+«Vai alla prima geometria di questo livello» e «Vai all'ultima geometria di questo livello» sono abilitate quando il livello è stato
+calcolato, comprese le quote per correlazione se necessarie, e almeno una sua parte si trova all'interno della coppia. StereoSat omette le geometrie che non
+hanno quota, perché non le disegna.
+
 Alla chiusura di StereoSat, il programma non salva la visibilità, il colore né l'opzione delle quote scelta per ciascun livello.
+
+## Proprietà di un file o di un livello
+
+1. Fai clic con il pulsante destro sulla riga del file o del livello.
+2. Seleziona «Proprietà…».
+
+La finestra di dialogo mostra:
+
+- il percorso del file;
+- l'SRC;
+- il numero di elementi e quante geometrie sono punti, linee o poligoni;
+- il tipo di quote usate da StereoSat;
+- le coordinate minime e massime di X, Y e Z delle geometrie del file o del livello. Se l'SRC è geografico, la finestra di dialogo mostra
+  la longitudine e la latitudine in gradi.
+
+Per un file, la finestra di dialogo mostra anche il numero di livelli e quanti hanno la casella selezionata. Se i livelli usano più SRC, la finestra di dialogo
+mostra le coordinate minime e massime di ogni SRC separatamente.
+
+StereoSat legge l'intero file per calcolare le coordinate minime e massime. Se il file è grande, la finestra di dialogo
+mostra «Lettura del file…» finché StereoSat non termina di leggerlo. Puoi chiudere la finestra di dialogo senza attendere.
 
 ## Colore e spessore
 
@@ -136,13 +186,13 @@ blu puro solo per il destro. Il bianco viene disegnato per entrambi gli occhi.
 
 ## Se il livello non è visibile
 
-Controlla che la casella del livello sia selezionata e leggi lo stato della sua riga. Se il livello non è nell'elenco,
-cancella il testo di «Cerca livelli».
+Controlla che siano selezionate sia la casella del livello sia quella del file e leggi lo stato della riga del livello. Se il
+livello non è nell'elenco, apri il nodo del file e cancella il testo di «Cerca livelli».
 
 | Stato della riga | Causa | Soluzione |
 |---|---|---|
 | «richiede una coppia stereoscopica» | Non è aperta alcuna coppia | Apri una coppia (vedi [Pannello «Livelli»](panel-capas.md)) |
-| «in attesa…», «lettura…», «calcolo… N%» o «calcolo delle quote… N%» | StereoSat non ha terminato di leggere o calcolare il livello | Attendi |
+| «in attesa…», «in attesa di calcolare le quote…» o un cerchio di avanzamento | StereoSat non ha terminato di leggere o calcolare il livello | Attendi |
 | «fuori dalla coppia» | Il livello non ha geometrie nella zona delle immagini | Apri una coppia della zona del livello, oppure controlla l'SRC del file |
 | «nessuna quota: carica un DSM» | Il livello richiede quote del terreno e StereoSat non riesce a ottenerle | Carica un DSM della zona |
 | «quote incompatibili con la coppia» | StereoSat non riesce a convertire le quote nel sistema verticale della coppia | Scegli «Dal terreno» in «Quote» |

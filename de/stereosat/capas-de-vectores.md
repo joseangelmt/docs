@@ -1,9 +1,10 @@
 # Vektorebenen
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat zeichnet die Geometrien eines GeoPackages (Datei `.gpkg`) über das Stereopaar. StereoSat
-verändert die Datei nicht. Jede Geometrietabelle der Datei ist eine Ebene im [Bereich „Ebenen“](panel-capas.md).
+verändert die Datei nicht. Im [Bereich „Ebenen“](panel-capas.md) ist jede Datei ein Knoten in einer Baumstruktur und jede
+Geometrietabelle der Datei eine Ebene innerhalb dieses Knotens. Sie können mehrere Dateien gleichzeitig laden.
 
 ## Ein GeoPackage laden
 
@@ -12,6 +13,7 @@ verändert die Datei nicht. Jede Geometrietabelle der Datei ist eine Ebene im [B
    GeoPackages gleichzeitig auswählen.
 3. Klicken Sie im Dateiauswahldialog auf „Öffnen“.
 
+StereoSat fügt dem Bereich einen zugeklappten Knoten mit dem Dateinamen hinzu. Klicken Sie auf den Pfeil des Knotens, um seine Ebenen zu sehen.
 StereoSat lädt alle Ebenen der Datei, ohne nach einer Auswahl zu fragen. Die ersten 20 werden angezeigt, die übrigen
 bleiben ausgeblendet. Um ausgeblendete Ebenen anzuzeigen, aktivieren Sie die Kontrollkästchen dieser Ebenen oder klicken Sie auf „Alle“ (siehe
 [Ebenen suchen und gemeinsam ein- oder ausblenden](#ebenen-suchen-und-gemeinsam-ein--oder-ausblenden)). Eine
@@ -68,7 +70,8 @@ Wenn eine Ebene Geländehöhen verwendet, berechnet StereoSat die Höhe jedes Pu
 2. Wo kein DOM einen Höhenwert enthält, berechnet StereoSat die Höhe durch Korrelation, indem es dasselbe Geländedetail
    in beiden Bildern sucht.
 
-Die Korrelation kann mehrere Minuten dauern. Die Ebene erscheint nach und nach, und ihre Zeile zeigt den Fortschritt an: „Höhen werden berechnet… N %“.
+Die Korrelation kann mehrere Minuten dauern. Die Ebene erscheint nach und nach, und ihre Zeile zeigt einen Kreis, der sich mit
+dem Fortschritt füllt. Wenn Sie den Mauszeiger auf dem Kreis verweilen lassen, wird der Prozentsatz angezeigt.
 StereoSat berechnet die Ebenen nacheinander; wartende Ebenen zeigen „wartet auf die Berechnung der Höhen…“ an.
 Um die Höhen eines DOM zu verwenden, ohne auf die Korrelation zu warten, laden Sie ein DOM des Gebiets: StereoSat verwendet dessen
 Höhen. Wo keine Höhe ermittelt werden kann, bleibt die Linie unterbrochen.
@@ -85,9 +88,9 @@ Schließen Sie den Hinweis mit „×“.
 
 | Element | Aktion |
 |---|---|
-| „Ebenen suchen“ | Zeigt in der Liste nur Ebenen an, deren Name den eingegebenen Text enthält, ohne Großschreibung oder Akzente zu berücksichtigen. Blendet keine Ebene im Bild ein oder aus |
-| „Alle“ | Zeigt alle Ebenen an, die in der Liste stehen |
-| „Keine“ | Blendet alle Ebenen aus, die in der Liste stehen |
+| „Ebenen suchen“ | Zeigt in der Liste nur Ebenen an, deren Name den eingegebenen Text enthält, ohne zwischen Groß- und Kleinschreibung oder zwischen Buchstaben mit und ohne Akzent zu unterscheiden, und klappt die Knoten der Dateien auf, die diese Ebenen enthalten. Blendet keine Ebene im Bild ein oder aus |
+| „Alle“ | Aktiviert die Kontrollkästchen aller Ebenen in der Liste, auch der Ebenen in Dateien mit zugeklapptem Knoten, sowie die Kontrollkästchen ihrer Dateien |
+| „Keine“ | Deaktiviert die Kontrollkästchen aller Ebenen in der Liste. Ändert die Kontrollkästchen der Dateien nicht |
 
 „Alle“ und „Keine“ ändern nicht die Sichtbarkeit der Ebenen, die durch die Suche aus der Liste ausgeschlossen wurden. Um zum Beispiel nur
 Höhenlinien anzuzeigen:
@@ -96,27 +99,74 @@ Höhenlinien anzuzeigen:
 2. Geben Sie in „Ebenen suchen“ einen Teil des Namens der Höhenlinienebenen ein, zum Beispiel `Höhenlinie`.
 3. Klicken Sie auf „Alle“.
 
-Um wieder die vollständige Liste anzuzeigen, löschen Sie den Text im Suchfeld.
+Um wieder die vollständige Liste anzuzeigen, löschen Sie den Text im Suchfeld. Jeder Knoten ist dann wieder so auf- oder zugeklappt wie
+vor der Suche.
+
+## Zeile einer Datei
+
+Die Dateien erscheinen unterhalb der Bilder und oberhalb der DOM in der Reihenfolge, in der sie geladen wurden.
+
+| Element | Aktion |
+|---|---|
+| Pfeil | Klappt den Knoten auf oder zu, um die Liste seiner Ebenen ein- oder auszublenden |
+| Kontrollkästchen („Angehakte Ebenen dieser Datei ein- oder ausblenden“) | Zeigt die angehakten Ebenen der Datei im Bild an oder blendet sie aus. Ändert die Kontrollkästchen der Ebenen nicht |
+| Name | Name der Datei. Zeigt beim Verweilen des Mauszeigers auf dem Namen den Dateipfad an |
+| Status | Anzahl der angehakten Ebenen und, wenn eine sichtbare Ebene nicht gezeichnet werden kann, der Grund oder die Anzahl der Ebenen mit Warnungen |
+| Kreis | Berechnungsfortschritt der sichtbaren Ebenen der Datei. Erscheint nur während der Berechnung |
+| „×“ („Datei entfernen“) | Entfernt die Datei aus dem Bereich; die Datei wird nicht vom Datenträger gelöscht |
+| Kontextmenü: „Zoom auf Ausdehnung“ | Passt die Ansicht an die sichtbaren Ebenen der Datei an, die berechnet sind und zumindest teilweise innerhalb des Stereopaars liegen |
+| Kontextmenü: „Alle Ebenen dieser Datei einblenden“ | Aktiviert die Kontrollkästchen aller Ebenen der Datei und das Kontrollkästchen der Datei |
+| Kontextmenü: „Alle Ebenen dieser Datei ausblenden“ | Deaktiviert die Kontrollkästchen aller Ebenen der Datei |
+| Kontextmenü: „Alle Ebenen dieser Datei entfernen“ | Entfernt die Datei aus dem Bereich, wie „×“ |
+| Kontextmenü: „Eigenschaften…“ | Öffnet das Dialogfeld mit den Eigenschaften der Datei (siehe [Eigenschaften einer Datei oder einer Ebene](#eigenschaften-einer-datei-oder-einer-ebene)) |
+| Doppelklick auf die Zeile | Führt „Zoom auf Ausdehnung“ aus |
 
 ## Zeile einer Ebene
 
-Die Ebenen erscheinen unterhalb der Bilder und oberhalb der DOM in der Reihenfolge, in der sie geladen wurden.
-Die erste Ebene in der Liste wird über den übrigen gezeichnet.
+Damit StereoSat eine Ebene zeichnet, müssen das Kontrollkästchen der Ebene und das ihrer Datei aktiviert sein. Die erste Ebene in der Liste wird
+über den übrigen gezeichnet.
 
 | Element | Aktion |
 |---|---|
 | Kontrollkästchen („Ebene ein- oder ausblenden“) | Zeigt die Ebene an oder blendet sie aus; die Ebene bleibt geladen |
 | Farbfeld („Ebenenfarbe“) | Öffnet die Farbauswahl |
 | Name | Name der Tabelle im GeoPackage. Zeigt beim Verweilen des Mauszeigers auf dem Namen den Dateipfad, das KRS, die Anzahl der Objekte und die Anzahl der Stützpunkte ohne Höhe an. Wenn StereoSat zwischen mehreren Datumstransformationen (Wechsel des geodätischen Bezugssystems) gewählt hat, wird auch die gewählte Transformation angezeigt |
-| Status | Anzahl der Objekte, KRS, Art der Höhen und Berechnungsfortschritt oder Grund, warum die Ebene nicht gezeichnet wird |
+| Status | Anzahl der Objekte, KRS, Art der Höhen und, wenn die Ebene nicht gezeichnet wird, der Grund |
+| Kreis | Fortschritt beim Lesen oder Berechnen der Ebene. Erscheint nur, während StereoSat die Ebene liest oder berechnet |
 | „×“ („Ebene entfernen“) | Entfernt die Ebene; die Datei wird nicht gelöscht |
 | Kontextmenü: „Zoom auf Ebene“ | Passt die Ansicht an die Ebene an; ist verfügbar, wenn die Ebene berechnet ist und zumindest teilweise innerhalb des Stereopaars liegt |
+| Kontextmenü: „Zur ersten Geometrie dieser Ebene wechseln“ | Setzt den Cursor auf die in der Dateireihenfolge erste Geometrie der Ebene, die StereoSat innerhalb beider Bilder des Stereopaars zeichnet. Ändert den Maßstab nicht |
+| Kontextmenü: „Zur letzten Geometrie dieser Ebene wechseln“ | Setzt den Cursor auf die in der Dateireihenfolge letzte Geometrie der Ebene, die StereoSat innerhalb beider Bilder des Stereopaars zeichnet. Ändert den Maßstab nicht |
 | Kontextmenü: „Farbe…“ | Öffnet die Farbauswahl |
 | Kontextmenü: „Höhen“ | Legt fest, woher die Höhen zum Zeichnen der Ebene stammen |
-| Kontextmenü: „Alle Ebenen dieser Datei entfernen“ | Entfernt die Ebenen desselben GeoPackages |
+| Kontextmenü: „Eigenschaften…“ | Öffnet das Dialogfeld mit den Eigenschaften der Ebene |
 | Doppelklick auf die Zeile | Führt „Zoom auf Ebene“ aus |
 
+„Zur ersten Geometrie dieser Ebene wechseln“ und „Zur letzten Geometrie dieser Ebene wechseln“ sind verfügbar, wenn die Ebene
+einschließlich der gegebenenfalls durch Korrelation zu ermittelnden Höhen berechnet ist und zumindest teilweise innerhalb des Stereopaars liegt. StereoSat lässt Geometrien ohne
+Höhe aus, da es diese nicht zeichnet.
+
 Beim Schließen von StereoSat speichert das Programm für keine Ebene die Sichtbarkeit, die Farbe oder die gewählte Höhenoption.
+
+## Eigenschaften einer Datei oder einer Ebene
+
+1. Klicken Sie mit der rechten Maustaste auf die Zeile der Datei oder der Ebene.
+2. Wählen Sie „Eigenschaften…“.
+
+Das Dialogfeld zeigt:
+
+- den Dateipfad;
+- das KRS;
+- die Anzahl der Objekte und wie viele Geometrien Punkte, Linien oder Polygone sind;
+- die Art der Höhen, die StereoSat verwendet;
+- die minimalen und maximalen X-, Y- und Z-Koordinaten der Geometrien der Datei oder der Ebene. Wenn das KRS geografisch ist, zeigt das Dialogfeld
+  den Längengrad und den Breitengrad in Grad an.
+
+Bei einer Datei zeigt das Dialogfeld auch die Anzahl der Ebenen und wie viele davon angehakt sind. Wenn die Ebenen mehrere KRS verwenden, zeigt das Dialogfeld
+die minimalen und maximalen Koordinaten für jedes KRS getrennt an.
+
+StereoSat liest die gesamte Datei, um die minimalen und maximalen Koordinaten zu berechnen. Bei einer großen Datei zeigt das Dialogfeld
+„Datei wird gelesen…“ an, bis StereoSat die Datei vollständig gelesen hat. Sie können das Dialogfeld schließen, ohne zu warten.
 
 ## Farbe und Linienstärke
 
@@ -135,13 +185,13 @@ reines Blau nur für das rechte. Weiß wird für beide Augen gezeichnet.
 
 ## Wenn die Ebene nicht sichtbar ist
 
-Prüfen Sie, ob das Kontrollkästchen der Ebene aktiviert ist, und lesen Sie den Status in ihrer Zeile. Wenn die Ebene nicht in der Liste steht,
-löschen Sie den Text in „Ebenen suchen“.
+Prüfen Sie, ob das Kontrollkästchen der Ebene und das ihrer Datei aktiviert sind, und lesen Sie den Status in der Zeile der Ebene. Wenn die
+Ebene nicht in der Liste steht, klappen Sie den Knoten ihrer Datei auf und löschen Sie den Text in „Ebenen suchen“.
 
 | Status der Zeile | Ursache | Lösung |
 |---|---|---|
 | „benötigt ein Stereopaar“ | Es ist kein Stereopaar geöffnet | Öffnen Sie ein Stereopaar (siehe [Bereich „Ebenen“](panel-capas.md)) |
-| „wartet…“, „wird gelesen…“, „wird berechnet… N %“ oder „Höhen werden berechnet… N %“ | StereoSat hat das Lesen oder Berechnen der Ebene noch nicht abgeschlossen | Warten Sie |
+| „wartet…“, „wartet auf die Berechnung der Höhen…“ oder ein Fortschrittskreis | StereoSat hat das Lesen oder Berechnen der Ebene noch nicht abgeschlossen | Warten Sie |
 | „außerhalb des Paares“ | Die Ebene enthält keine Geometrien im Bereich der Bilder | Öffnen Sie ein Stereopaar des Gebiets der Ebene oder prüfen Sie das KRS der Datei |
 | „keine Höhen: DOM laden“ | Die Ebene benötigt Geländehöhen, die StereoSat nicht ermitteln kann | Laden Sie ein DOM des Gebiets |
 | „Höhen nicht mit dem Paar kompatibel“ | StereoSat kann die Höhen nicht in das vertikale System des Stereopaars umrechnen | Wählen Sie unter „Höhen“ die Option „Vom Gelände“ |

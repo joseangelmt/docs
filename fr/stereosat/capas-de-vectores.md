@@ -1,9 +1,10 @@
 # Couches vectorielles
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat dessine sur la paire stéréoscopique les géométries d'un GeoPackage (fichier `.gpkg`). StereoSat
-ne modifie pas le fichier. Chaque table de géométries du fichier constitue une couche du [panneau « Couches »](panel-capas.md).
+ne modifie pas le fichier. Dans le [panneau « Couches »](panel-capas.md), chaque fichier est un nœud d'une arborescence et chaque table
+de géométries du fichier constitue une couche dans ce nœud. Vous pouvez charger plusieurs fichiers à la fois.
 
 ## Charger un GeoPackage
 
@@ -12,6 +13,7 @@ ne modifie pas le fichier. Chaque table de géométries du fichier constitue une
    GeoPackage.
 3. Cliquez sur « Ouvrir » dans le sélecteur de fichiers.
 
+StereoSat ajoute au panneau un nœud replié portant le nom du fichier. Pour voir ses couches, cliquez sur la flèche du nœud.
 StereoSat charge toutes les couches du fichier, sans vous demander lesquelles. Les 20 premières sont affichées et les autres
 restent masquées ; pour les afficher, cochez leur case ou cliquez sur « Toutes » (voir
 [Rechercher des couches et les afficher ou les masquer ensemble](#rechercher-des-couches-et-les-afficher-ou-les-masquer-ensemble)). Un
@@ -68,7 +70,8 @@ Lorsqu'une couche utilise les hauteurs du terrain, StereoSat calcule la hauteur 
 2. Là où aucun MNS ne fournit de hauteur, StereoSat calcule la hauteur par corrélation, c'est-à-dire en recherchant le même détail du
    terrain dans les deux images.
 
-La corrélation peut prendre plusieurs minutes. La couche apparaît progressivement et sa ligne indique la progression : « calcul des hauteurs… N % ».
+La corrélation peut prendre plusieurs minutes. La couche apparaît progressivement et sa ligne affiche un cercle qui se remplit à mesure
+que le calcul avance. Lorsque vous laissez le pointeur sur le cercle, le pourcentage s'affiche.
 StereoSat calcule les couches une par une ; celles qui attendent indiquent « en attente du calcul des hauteurs… ».
 Pour utiliser les hauteurs d'un MNS sans attendre la corrélation, chargez un MNS de la zone : StereoSat utilise ses
 hauteurs. Là où StereoSat n'obtient aucune hauteur, la ligne est interrompue.
@@ -85,9 +88,9 @@ Au-dessus de la liste des couches se trouvent un champ de recherche et deux bout
 
 | Élément | Action |
 |---|---|
-| « Rechercher » | Ne laisse dans la liste que les couches dont le nom contient le texte saisi, sans tenir compte des majuscules ni des accents. N'affiche et ne masque aucune couche sur l'image |
-| « Toutes » | Affiche toutes les couches qui figurent dans la liste |
-| « Aucune » | Masque toutes les couches qui figurent dans la liste |
+| « Rechercher » | Ne laisse dans la liste que les couches dont le nom contient le texte saisi, sans tenir compte des majuscules ni des accents, et déplie les nœuds des fichiers qui contiennent ces couches. N'affiche et ne masque aucune couche sur l'image |
+| « Toutes » | Coche toutes les couches qui figurent dans la liste, y compris celles des fichiers dont le nœud est replié, ainsi que la case de leurs fichiers |
+| « Aucune » | Décoche toutes les couches qui figurent dans la liste. Ne modifie pas la case des fichiers |
 
 « Toutes » et « Aucune » ne modifient pas la visibilité des couches que la recherche a exclues de la liste. Par exemple, pour afficher
 uniquement les courbes de niveau :
@@ -96,27 +99,74 @@ uniquement les courbes de niveau :
 2. Saisissez dans « Rechercher » une partie du nom des couches de courbes de niveau, comme `courbe`.
 3. Cliquez sur « Toutes ».
 
-Pour retrouver la liste complète, effacez le texte du champ.
+Pour retrouver la liste complète, effacez le texte du champ. Chaque nœud retrouve son état déplié ou replié,
+tel qu'il était avant la recherche.
+
+## Ligne d'un fichier
+
+Les fichiers apparaissent sous les images et au-dessus des MNS, dans l'ordre de chargement.
+
+| Élément | Action |
+|---|---|
+| Flèche | Déplie ou replie le nœud pour afficher ou masquer la liste de ses couches |
+| Case à cocher (« Afficher ou masquer les couches cochées de ce fichier ») | Affiche ou masque sur l'image les couches cochées du fichier. Ne modifie pas les cases des couches |
+| Nom | Nom du fichier. Lorsque vous laissez le pointeur sur le nom, StereoSat affiche le chemin du fichier |
+| État | Nombre de couches cochées et, si une couche visible ne peut pas être dessinée, la raison ou le nombre de couches avec avertissements |
+| Cercle | Progression du calcul des couches visibles du fichier. Apparaît uniquement pendant le calcul |
+| « × » (« Retirer le fichier ») | Retire le fichier du panneau ; ne le supprime pas du disque |
+| Menu contextuel : « Zoom étendu » | Ajuste la vue aux couches visibles du fichier qui sont calculées et dont une partie au moins se trouve dans la paire |
+| Menu contextuel : « Afficher toutes les couches de ce fichier » | Coche toutes les couches du fichier ainsi que la case du fichier |
+| Menu contextuel : « Masquer toutes les couches de ce fichier » | Décoche toutes les couches du fichier |
+| Menu contextuel : « Retirer toutes les couches de ce fichier » | Retire le fichier du panneau, comme « × » |
+| Menu contextuel : « Propriétés… » | Ouvre la boîte de dialogue des propriétés du fichier (voir [Propriétés d'un fichier ou d'une couche](#propriétés-dun-fichier-ou-dune-couche)) |
+| Double-clic sur la ligne | Exécute « Zoom étendu » |
 
 ## Ligne d'une couche
 
-Les couches apparaissent sous les images et au-dessus des MNS, dans l'ordre de chargement. La première couche de la
-liste est dessinée au-dessus des autres.
+Pour que StereoSat dessine une couche, la case de la couche et celle de son fichier doivent être cochées. La première couche de la liste est dessinée
+au-dessus des autres.
 
 | Élément | Action |
 |---|---|
 | Case à cocher (« Afficher ou masquer la couche ») | Affiche ou masque la couche ; elle reste chargée |
 | Case de couleur (« Couleur de la couche ») | Ouvre le sélecteur de couleur |
 | Nom | Nom de la table du GeoPackage. Lorsque vous laissez le pointeur sur le nom, StereoSat affiche le chemin du fichier, le SRC, le nombre d'entités et celui des sommets sans hauteur. Si StereoSat a choisi entre plusieurs transformations de datum (système géodésique de référence), il affiche aussi celle retenue |
-| État | Nombre d'entités, SRC, type de hauteurs et progression du calcul ou raison pour laquelle la couche n'est pas dessinée |
+| État | Nombre d'entités, SRC, type de hauteurs et, si la couche n'est pas dessinée, la raison |
+| Cercle | Progression de la lecture ou du calcul de la couche. Apparaît uniquement pendant que StereoSat la lit ou la calcule |
 | « × » (« Retirer la couche ») | Retire la couche ; ne supprime pas le fichier |
 | Menu contextuel : « Zoom sur la couche » | Ajuste la vue à la couche ; cette entrée est activée lorsque la couche est calculée et qu'une partie au moins se trouve dans la paire |
+| Menu contextuel : « Aller à la première géométrie de cette couche » | Place le curseur sur la première géométrie de la couche, dans l'ordre du fichier, que StereoSat dessine à l'intérieur des deux images de la paire. Ne modifie pas l'échelle |
+| Menu contextuel : « Aller à la dernière géométrie de cette couche » | Place le curseur sur la dernière géométrie de la couche, dans l'ordre du fichier, que StereoSat dessine à l'intérieur des deux images de la paire. Ne modifie pas l'échelle |
 | Menu contextuel : « Couleur… » | Ouvre le sélecteur de couleur |
 | Menu contextuel : « Hauteurs » | Permet de choisir la provenance des hauteurs utilisées pour dessiner la couche |
-| Menu contextuel : « Retirer toutes les couches de ce fichier » | Retire les couches du même GeoPackage |
+| Menu contextuel : « Propriétés… » | Ouvre la boîte de dialogue des propriétés de la couche |
 | Double-clic sur la ligne | Exécute « Zoom sur la couche » |
 
+« Aller à la première géométrie de cette couche » et « Aller à la dernière géométrie de cette couche » sont activées lorsque le calcul de la couche est
+terminé, y compris celui des hauteurs par corrélation si elle en a besoin, et qu'une partie au moins de la couche se trouve dans la paire. StereoSat ignore les géométries qui n'ont
+pas de hauteur, car il ne les dessine pas.
+
 À la fermeture de StereoSat, le programme n'enregistre ni la visibilité, ni la couleur, ni l'option de hauteur choisie pour chaque couche.
+
+## Propriétés d'un fichier ou d'une couche
+
+1. Faites un clic droit sur la ligne du fichier ou de la couche.
+2. Sélectionnez « Propriétés… ».
+
+La boîte de dialogue affiche :
+
+- le chemin du fichier ;
+- le SRC ;
+- le nombre d'entités et le nombre de géométries de type point, ligne ou polygone ;
+- le type de hauteurs utilisé par StereoSat ;
+- les coordonnées minimales et maximales de X, Y et Z des géométries du fichier ou de la couche. Si le SRC est géographique, la boîte de dialogue affiche
+  la longitude et la latitude en degrés.
+
+Pour un fichier, la boîte de dialogue affiche aussi le nombre de couches et combien sont cochées. Si les couches utilisent plusieurs SRC, la boîte de dialogue
+affiche séparément les coordonnées minimales et maximales de chaque SRC.
+
+StereoSat lit tout le fichier pour calculer les coordonnées minimales et maximales. Si le fichier est volumineux, la boîte de dialogue
+affiche « Lecture du fichier… » jusqu'à ce que StereoSat ait terminé de le lire. Vous pouvez fermer la boîte de dialogue sans attendre.
 
 ## Couleur et épaisseur
 
@@ -135,13 +185,13 @@ bleu pur, que pour l'œil droit. Le blanc est dessiné pour les deux yeux.
 
 ## Si la couche n'est pas visible
 
-Vérifiez que la case de la couche est cochée et lisez l'état de sa ligne. Si la couche ne figure pas dans la liste,
-effacez le texte de « Rechercher ».
+Vérifiez que la case de la couche et celle de son fichier sont cochées, et lisez l'état de la ligne de la couche. Si la
+couche ne figure pas dans la liste, dépliez le nœud de son fichier et effacez le texte de « Rechercher ».
 
 | État de la ligne | Cause | Solution |
 |---|---|---|
 | « nécessite une paire stéréoscopique » | Aucune paire n'est ouverte | Ouvrez une paire (voir [Panneau « Couches »](panel-capas.md)) |
-| « en attente… », « lecture… », « calcul… N % » ou « calcul des hauteurs… N % » | StereoSat n'a pas terminé de lire ou de calculer la couche | Attendez |
+| « en attente… », « en attente du calcul des hauteurs… » ou un cercle de progression | StereoSat n'a pas terminé de lire ou de calculer la couche | Attendez |
 | « hors de la paire » | La couche ne contient aucune géométrie dans la zone des images | Ouvrez une paire couvrant la zone de la couche, ou vérifiez le SRC du fichier |
 | « aucune hauteur : chargez un MNS » | La couche a besoin des hauteurs du terrain et StereoSat ne peut pas les obtenir | Chargez un MNS de la zone |
 | « hauteurs incompatibles avec la paire » | StereoSat ne peut pas convertir les hauteurs dans le système vertical de la paire | Choisissez « Du terrain » dans « Hauteurs » |

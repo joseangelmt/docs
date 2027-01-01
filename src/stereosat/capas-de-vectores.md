@@ -2,7 +2,8 @@
 <!-- id: stereosat.panel.layers.vectors -->
 
 StereoSat dibuja sobre el par estereoscópico las geometrías de un GeoPackage (fichero `.gpkg`). StereoSat
-no modifica el fichero. Cada tabla de geometrías del fichero es una capa del [panel «Capas»](panel-capas.md).
+no modifica el fichero. En el [panel «Capas»](panel-capas.md), cada fichero es un nodo de un árbol y cada tabla
+de geometrías del fichero es una capa dentro de ese nodo. Puedes cargar varios ficheros a la vez.
 
 ## Cargar un GeoPackage
 
@@ -11,6 +12,7 @@ no modifica el fichero. Cada tabla de geometrías del fichero es una capa del [p
    GeoPackage.
 3. Pulsa «Abrir» en el selector de ficheros.
 
+StereoSat añade al panel un nodo cerrado con el nombre del fichero. Para ver sus capas, pulsa la flecha del nodo.
 StereoSat carga todas las capas del fichero, sin preguntar cuáles. Las 20 primeras se muestran y las demás
 quedan ocultas; para verlas, marca su casilla o pulsa «Todas» (ver
 [Buscar capas y mostrarlas u ocultarlas a la vez](#buscar-capas-y-mostrarlas-u-ocultarlas-a-la-vez)). Un
@@ -67,7 +69,8 @@ Cuando una capa usa las alturas del terreno, StereoSat calcula la altura de cada
 2. Donde ningún MDS tiene altura, calcula la altura por correlación, es decir, buscando el mismo detalle del
    terreno en las dos imágenes.
 
-La correlación puede tardar varios minutos. La capa aparece por partes y la fila muestra el avance: «calculando las alturas… N %».
+La correlación puede tardar varios minutos. La capa aparece por partes y la fila muestra un círculo que se llena con
+el avance. Al detener el puntero sobre el círculo, se ve el porcentaje.
 StereoSat calcula las capas de una en una; las que esperan muestran «a la espera de calcular las alturas…».
 Para usar las alturas de un MDS sin esperar a la correlación, carga un MDS de la zona: StereoSat usa sus
 alturas. Donde no consigue ninguna altura, la línea queda interrumpida.
@@ -85,9 +88,9 @@ Encima de la lista de capas hay un cuadro de búsqueda y dos botones:
 
 | Elemento | Acción |
 |---|---|
-| «Buscar capas» | Deja en la lista solo las capas cuyo nombre contiene el texto que escribes, sin distinguir mayúsculas ni acentos. No muestra ni oculta ninguna capa en la imagen |
-| «Todas» | Muestra todas las capas que están en la lista |
-| «Ninguna» | Oculta todas las capas que están en la lista |
+| «Buscar capas» | Deja en la lista solo las capas cuyo nombre contiene el texto que escribes, sin distinguir mayúsculas ni acentos, y abre los nodos de los ficheros que contienen esas capas. No muestra ni oculta ninguna capa en la imagen |
+| «Todas» | Marca todas las capas que están en la lista, también las de los ficheros cuyo nodo está cerrado, y la casilla de sus ficheros |
+| «Ninguna» | Desmarca todas las capas que están en la lista. No cambia la casilla de los ficheros |
 
 «Todas» y «Ninguna» no cambian las capas que la búsqueda ha dejado fuera de la lista. Por ejemplo, para ver
 solo las curvas de nivel:
@@ -96,27 +99,74 @@ solo las curvas de nivel:
 2. Escribe en «Buscar capas» una parte del nombre de las capas de curvas de nivel, como `curva`.
 3. Pulsa «Todas».
 
-Para volver a ver la lista completa, borra el texto del cuadro.
+Para volver a ver la lista completa, borra el texto del cuadro. Cada nodo vuelve a estar abierto o cerrado, como
+estaba antes de la búsqueda.
+
+## Fila de un fichero
+
+Los ficheros aparecen debajo de las imágenes y encima de los MDS, en el orden de carga.
+
+| Elemento | Acción |
+|---|---|
+| Flecha | Abre o cierra el nodo para mostrar u ocultar la lista de sus capas |
+| Casilla («Mostrar u ocultar las capas marcadas de este fichero») | Muestra u oculta en la imagen las capas marcadas del fichero. No cambia las casillas de las capas |
+| Nombre | Nombre del fichero. Al detener el puntero sobre el nombre, StereoSat muestra la ruta del fichero |
+| Estado | Número de capas marcadas y, si alguna capa visible no se puede dibujar, el motivo o el número de capas con avisos |
+| Círculo | Avance del cálculo de las capas visibles del fichero. Solo aparece durante el cálculo |
+| «×» («Quitar el fichero») | Quita el fichero del panel; no lo borra del disco |
+| Menú contextual: «Zoom extendido» | Ajusta la vista a las capas visibles del fichero que están calculadas y tienen alguna parte dentro del par |
+| Menú contextual: «Mostrar todas las capas de este fichero» | Marca todas las capas del fichero y la casilla del fichero |
+| Menú contextual: «Ocultar todas las capas de este fichero» | Desmarca todas las capas del fichero |
+| Menú contextual: «Quitar todas las capas de este fichero» | Quita el fichero del panel, como «×» |
+| Menú contextual: «Propiedades…» | Abre el cuadro de propiedades del fichero (ver [Propiedades de un fichero o de una capa](#propiedades-de-un-fichero-o-de-una-capa)) |
+| Doble clic en la fila | Ejecuta «Zoom extendido» |
 
 ## Fila de una capa
 
-Las capas aparecen debajo de las imágenes y encima de los MDS, en el orden de carga. La primera capa de la
-lista se dibuja encima de las demás.
+Para que StereoSat dibuje una capa, tienen que estar marcadas la casilla de la capa y la de su fichero. La primera capa de la lista se dibuja
+encima de las demás.
 
 | Elemento | Acción |
 |---|---|
 | Casilla («Mostrar u ocultar la capa») | Muestra u oculta la capa; la capa sigue cargada |
 | Cuadro de color («Color de la capa») | Abre el selector de color |
 | Nombre | Nombre de la tabla del GeoPackage. Al detener el puntero sobre el nombre, muestra la ruta del fichero, el SRC, el número de entidades y el de vértices sin altura. Si StereoSat ha elegido entre varios cambios de datum (sistema geodésico de referencia), muestra también el elegido |
-| Estado | Número de entidades, SRC, tipo de alturas y avance del cálculo o motivo por el que la capa no se dibuja |
+| Estado | Número de entidades, SRC, tipo de alturas y, si la capa no se dibuja, el motivo |
+| Círculo | Avance de la lectura o del cálculo de la capa. Solo aparece mientras StereoSat la lee o la calcula |
 | «×» («Quitar la capa») | Quita la capa; no borra el fichero |
 | Menú contextual: «Zoom a la capa» | Ajusta la vista a la capa; está habilitada cuando la capa está calculada y tiene alguna parte dentro del par |
+| Menú contextual: «Ir a la primera geometría de esta capa» | Coloca el cursor en la primera geometría de la capa, en el orden del fichero, que StereoSat dibuja dentro de las dos imágenes del par. No cambia la escala |
+| Menú contextual: «Ir a la última geometría de esta capa» | Coloca el cursor en la última geometría de la capa, en el orden del fichero, que StereoSat dibuja dentro de las dos imágenes del par. No cambia la escala |
 | Menú contextual: «Color…» | Abre el selector de color |
 | Menú contextual: «Alturas» | Elige de dónde salen las alturas con las que se dibuja la capa |
-| Menú contextual: «Quitar todas las capas de este fichero» | Quita las capas del mismo GeoPackage |
+| Menú contextual: «Propiedades…» | Abre el cuadro de propiedades de la capa |
 | Doble clic en la fila | Ejecuta «Zoom a la capa» |
 
+«Ir a la primera geometría de esta capa» e «Ir a la última geometría de esta capa» están habilitadas cuando la capa está
+calculada, incluidas las alturas por correlación si las necesita, y tiene alguna parte dentro del par. StereoSat omite las geometrías que no
+tienen altura, porque no las dibuja.
+
 StereoSat no guarda la visibilidad, el color ni las alturas elegidas cuando lo cierras.
+
+## Propiedades de un fichero o de una capa
+
+1. Haz clic con el botón derecho en la fila del fichero o de la capa.
+2. Selecciona «Propiedades…».
+
+El cuadro muestra:
+
+- la ruta del fichero;
+- el SRC;
+- el número de entidades, y cuántas geometrías son puntos, líneas o polígonos;
+- el tipo de alturas que usa StereoSat;
+- las coordenadas mínimas y máximas de X, Y y Z de las geometrías del fichero o de la capa. Si el SRC es geográfico, el cuadro muestra
+  la longitud y la latitud en grados.
+
+En un fichero, el cuadro muestra también el número de capas y cuántas están marcadas. Si las capas usan varios SRC, el cuadro
+muestra las coordenadas mínimas y máximas de cada SRC por separado.
+
+StereoSat lee todo el fichero para calcular las coordenadas mínimas y máximas. Si el fichero es grande, el cuadro
+muestra «Leyendo el fichero…» hasta que StereoSat termina de leerlo. Puedes cerrar el cuadro sin esperar.
 
 ## Color y grosor
 
@@ -135,13 +185,13 @@ azul puro, solo para el derecho. El blanco se dibuja para los dos ojos.
 
 ## Si la capa no se ve
 
-Comprueba que la casilla de la capa está marcada y lee el estado de su fila. Si la capa no está en la lista,
-borra el texto de «Buscar capas».
+Comprueba que están marcadas la casilla de la capa y la de su fichero, y lee el estado de la fila de la capa. Si la
+capa no está en la lista, abre el nodo de su fichero y borra el texto de «Buscar capas».
 
 | Estado de la fila | Causa | Solución |
 |---|---|---|
 | «necesita un par estereoscópico» | No hay un par abierto | Abre un par (ver [Panel «Capas»](panel-capas.md)) |
-| «en espera…», «leyendo…», «calculando… N %» o «calculando las alturas… N %» | StereoSat no ha terminado de leer o de calcular la capa | Espera |
+| «en espera…», «a la espera de calcular las alturas…» o un círculo de avance | StereoSat no ha terminado de leer o de calcular la capa | Espera |
 | «fuera del par» | La capa no tiene geometrías en la zona de las imágenes | Abre un par de la zona de la capa, o comprueba el SRC del fichero |
 | «sin alturas: carga un MDS» | La capa necesita alturas del terreno y StereoSat no puede obtenerlas | Carga un MDS de la zona |
 | «alturas no compatibles con el par» | StereoSat no puede convertir las alturas al sistema vertical del par | Elige «Del terreno» en «Alturas» |

@@ -1,9 +1,10 @@
 # Camadas de vetores
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 O StereoSat desenha sobre o par estereoscópico as geometrias de um GeoPackage (ficheiro `.gpkg`). O StereoSat
-não modifica o ficheiro. Cada tabela de geometrias do ficheiro é uma camada do [painel «Camadas»](panel-capas.md).
+não modifica o ficheiro. No [painel «Camadas»](panel-capas.md), cada ficheiro é um nó de uma árvore e cada tabela
+de geometrias do ficheiro é uma camada dentro desse nó. Pode carregar vários ficheiros ao mesmo tempo.
 
 ## Carregar um GeoPackage
 
@@ -12,6 +13,7 @@ não modifica o ficheiro. Cada tabela de geometrias do ficheiro é uma camada do
    GeoPackage.
 3. Prima «Abrir» no seletor de ficheiros.
 
+O StereoSat adiciona ao painel um nó fechado com o nome do ficheiro. Para ver as suas camadas, prima a seta do nó.
 O StereoSat carrega todas as camadas do ficheiro, sem perguntar quais. As 20 primeiras ficam visíveis e as restantes
 ficam ocultas; para as ver, marque a respetiva caixa de verificação ou prima «Todas» (ver
 [Pesquisar camadas e mostrar ou ocultar em conjunto](#pesquisar-camadas-e-mostrar-ou-ocultar-em-conjunto)). Um
@@ -68,7 +70,8 @@ Quando uma camada usa as alturas do terreno, o StereoSat calcula a altura de cad
 2. Onde nenhum MDS tem uma altura, calcula-a por correlação, ou seja, procurando o mesmo pormenor do
    terreno nas duas imagens.
 
-A correlação pode demorar vários minutos. A camada aparece por partes e a linha mostra o progresso: «a calcular as alturas… N %».
+A correlação pode demorar vários minutos. A camada aparece por partes e a linha mostra um círculo que se preenche à medida que
+o cálculo avança. Ao manter o ponteiro sobre o círculo, é apresentada a percentagem.
 O StereoSat calcula as camadas uma de cada vez; as que aguardam mostram «à espera de calcular as alturas…».
 Para usar as alturas de um MDS sem esperar pela correlação, carregue um MDS da zona: o StereoSat usa as suas
 alturas. Onde não consegue obter nenhuma altura, a linha fica interrompida.
@@ -86,9 +89,9 @@ Por cima da lista de camadas há uma caixa de pesquisa e dois botões:
 
 | Elemento | Ação |
 |---|---|
-| «Pesquisar» | Mantém na lista apenas as camadas cujo nome contém o texto que escreve, sem distinguir maiúsculas de minúsculas nem acentos. Não mostra nem oculta nenhuma camada na imagem |
-| «Todas» | Mostra todas as camadas que estão na lista |
-| «Nenhuma» | Oculta todas as camadas que estão na lista |
+| «Pesquisar» | Mantém na lista apenas as camadas cujo nome contém o texto que escreve, sem distinguir maiúsculas de minúsculas nem acentos, e abre os nós dos ficheiros que contêm essas camadas. Não mostra nem oculta nenhuma camada na imagem |
+| «Todas» | Marca todas as camadas que estão na lista, incluindo as dos ficheiros cujo nó está fechado, e a caixa de verificação dos respetivos ficheiros |
+| «Nenhuma» | Desmarca todas as camadas que estão na lista. Não altera a caixa de verificação dos ficheiros |
 
 «Todas» e «Nenhuma» não alteram a visibilidade das camadas que a pesquisa deixou de fora da lista. Por exemplo, para ver
 apenas as curvas de nível:
@@ -97,27 +100,74 @@ apenas as curvas de nível:
 2. Escreva em «Pesquisar» uma parte do nome das camadas de curvas de nível, como `curva`.
 3. Prima «Todas».
 
-Para voltar a ver a lista completa, apague o texto da caixa.
+Para voltar a ver a lista completa, apague o texto da caixa. Cada nó volta a ficar aberto ou fechado, conforme
+estava antes da pesquisa.
+
+## Linha de um ficheiro
+
+Os ficheiros aparecem por baixo das imagens e por cima dos MDS, pela ordem de carregamento.
+
+| Elemento | Ação |
+|---|---|
+| Seta | Abre ou fecha o nó para mostrar ou ocultar a lista das suas camadas |
+| Caixa de verificação («Mostrar ou ocultar as camadas marcadas deste ficheiro») | Mostra ou oculta na imagem as camadas marcadas do ficheiro. Não altera as caixas de verificação das camadas |
+| Nome | Nome do ficheiro. Ao manter o ponteiro sobre o nome, o StereoSat apresenta o caminho do ficheiro |
+| Estado | Número de camadas marcadas e, se alguma camada visível não puder ser desenhada, o motivo ou o número de camadas com avisos |
+| Círculo | Progresso do cálculo das camadas visíveis do ficheiro. Só aparece durante o cálculo |
+| «×» («Remover o ficheiro») | Remove o ficheiro do painel; não o elimina do disco |
+| Menu de contexto: «Zoom à extensão» | Ajusta a vista às camadas visíveis do ficheiro que estão calculadas e têm alguma parte dentro do par |
+| Menu de contexto: «Mostrar todas as camadas deste ficheiro» | Marca todas as camadas do ficheiro e a caixa de verificação do ficheiro |
+| Menu de contexto: «Ocultar todas as camadas deste ficheiro» | Desmarca todas as camadas do ficheiro |
+| Menu de contexto: «Remover todas as camadas deste ficheiro» | Remove o ficheiro do painel, como «×» |
+| Menu de contexto: «Propriedades…» | Abre a caixa de propriedades do ficheiro (ver [Propriedades de um ficheiro ou de uma camada](#propriedades-de-um-ficheiro-ou-de-uma-camada)) |
+| Duplo clique na linha | Executa «Zoom à extensão» |
 
 ## Linha de uma camada
 
-As camadas aparecem por baixo das imagens e por cima dos MDS, pela ordem de carregamento. A primeira camada da
-lista é desenhada por cima das restantes.
+Para que o StereoSat desenhe uma camada, devem estar marcadas a caixa de verificação da camada e a do respetivo ficheiro. A primeira camada da lista é desenhada
+por cima das restantes.
 
 | Elemento | Ação |
 |---|---|
 | Caixa de verificação («Mostrar ou ocultar a camada») | Mostra ou oculta a camada; a camada continua carregada |
 | Caixa de cor («Cor da camada») | Abre o seletor de cor |
 | Nome | Nome da tabela do GeoPackage. Ao manter o ponteiro sobre o nome, mostra o caminho do ficheiro, o SRC, o número de elementos e o de vértices sem altura. Se o StereoSat tiver escolhido entre várias transformações de datum (sistema geodésico de referência), mostra também a escolhida |
-| Estado | Número de elementos, SRC, tipo de alturas e progresso do cálculo ou motivo pelo qual a camada não é desenhada |
+| Estado | Número de elementos, SRC, tipo de alturas e, se a camada não for desenhada, o motivo |
+| Círculo | Progresso da leitura ou do cálculo da camada. Só aparece enquanto o StereoSat a lê ou calcula |
 | «×» («Remover a camada») | Remove a camada; não elimina o ficheiro |
 | Menu de contexto: «Zoom à camada» | Ajusta a vista à camada; está ativada quando a camada está calculada e tem alguma parte dentro do par |
+| Menu de contexto: «Ir para a primeira geometria desta camada» | Coloca o cursor na primeira geometria da camada, pela ordem do ficheiro, que o StereoSat desenha dentro das duas imagens do par. Não altera a escala |
+| Menu de contexto: «Ir para a última geometria desta camada» | Coloca o cursor na última geometria da camada, pela ordem do ficheiro, que o StereoSat desenha dentro das duas imagens do par. Não altera a escala |
 | Menu de contexto: «Cor…» | Abre o seletor de cor |
 | Menu de contexto: «Alturas» | Escolhe de onde vêm as alturas usadas para desenhar a camada |
-| Menu de contexto: «Remover todas as camadas deste ficheiro» | Remove as camadas do mesmo GeoPackage |
+| Menu de contexto: «Propriedades…» | Abre a caixa de propriedades da camada |
 | Duplo clique na linha | Executa «Zoom à camada» |
 
+«Ir para a primeira geometria desta camada» e «Ir para a última geometria desta camada» estão ativadas quando a camada está
+calculada, incluindo as alturas por correlação se forem necessárias, e tem alguma parte dentro do par. O StereoSat omite as geometrias que não
+têm altura, porque não as desenha.
+
 Ao fechar o StereoSat, o programa não guarda a visibilidade, a cor nem a opção de alturas escolhida para cada camada.
+
+## Propriedades de um ficheiro ou de uma camada
+
+1. Clique com o botão direito na linha do ficheiro ou da camada.
+2. Selecione «Propriedades…».
+
+A caixa mostra:
+
+- o caminho do ficheiro;
+- o SRC;
+- o número de elementos e quantas geometrias são pontos, linhas ou polígonos;
+- o tipo de alturas que o StereoSat usa;
+- as coordenadas mínimas e máximas de X, Y e Z das geometrias do ficheiro ou da camada. Se o SRC for geográfico, a caixa mostra
+  a longitude e a latitude em graus.
+
+No caso de um ficheiro, a caixa mostra também o número de camadas e quantas estão marcadas. Se as camadas usarem vários SRC, a caixa
+mostra as coordenadas mínimas e máximas de cada SRC em separado.
+
+O StereoSat lê todo o ficheiro para calcular as coordenadas mínimas e máximas. Se o ficheiro for grande, a caixa
+mostra «A ler o ficheiro…» até o StereoSat terminar a leitura. Pode fechar a caixa sem esperar.
 
 ## Cor e espessura
 
@@ -136,13 +186,13 @@ azul puro, só para o direito. O branco é desenhado para os dois olhos.
 
 ## Se a camada não estiver visível
 
-Verifique se a caixa de verificação da camada está marcada e leia o estado da respetiva linha. Se a camada não estiver na lista,
-apague o texto de «Pesquisar».
+Verifique se estão marcadas a caixa de verificação da camada e a do respetivo ficheiro, e leia o estado da linha da camada. Se a
+camada não estiver na lista, abra o nó do respetivo ficheiro e apague o texto de «Pesquisar».
 
 | Estado da linha | Causa | Solução |
 |---|---|---|
 | «necessita de um par estereoscópico» | Não há um par aberto | Abra um par (ver [Painel «Camadas»](panel-capas.md)) |
-| «em espera…», «a ler…», «a calcular… N %» ou «a calcular as alturas… N %» | O StereoSat ainda não terminou de ler ou de calcular a camada | Aguarde |
+| «em espera…», «à espera de calcular as alturas…» ou um círculo de progresso | O StereoSat ainda não terminou de ler ou de calcular a camada | Aguarde |
 | «fora do par» | A camada não tem geometrias na zona das imagens | Abra um par da zona da camada, ou verifique o SRC do ficheiro |
 | «sem alturas: carregue um MDS» | A camada precisa de alturas do terreno e o StereoSat não consegue obtê-las | Carregue um MDS da zona |
 | «alturas não compatíveis com o par» | O StereoSat não consegue converter as alturas para o sistema vertical do par | Escolha «Do terreno» em «Alturas» |

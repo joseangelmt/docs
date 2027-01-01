@@ -1,9 +1,10 @@
 # Vektoritasot
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat piirtää GeoPackage-tiedoston (`.gpkg`) geometriat stereokuvaparin päälle. StereoSat
-ei muuta tiedostoa. Tiedoston jokainen geometriataulu on oma tasonsa [paneelissa ”Tasot”](panel-capas.md).
+ei muuta tiedostoa. [Paneelissa ”Tasot”](panel-capas.md) jokainen tiedosto on puun solmu ja tiedoston jokainen
+geometriataulu on taso kyseisen solmun sisällä. Voit ladata useita tiedostoja kerralla.
 
 ## GeoPackage-tiedoston lataaminen
 
@@ -12,6 +13,7 @@ ei muuta tiedostoa. Tiedoston jokainen geometriataulu on oma tasonsa [paneelissa
    GeoPackage-tiedostoja.
 3. Paina tiedostonvalitsimessa ”Avaa”.
 
+StereoSat lisää paneeliin suljetun solmun, jonka nimenä on tiedoston nimi. Näet sen tasot painamalla solmun nuolta.
 StereoSat lataa tiedoston kaikki tasot kysymättä, mitkä ladataan. Ensimmäiset 20 näkyvät ja muut
 jäävät piiloon. Saat piilotetut tasot näkyviin merkitsemällä piilotettujen tasojen valintaruudut tai painamalla ”Kaikki” (katso
 [Tasojen hakeminen ja näyttäminen tai piilottaminen kerralla](#tasojen-hakeminen-ja-näyttäminen-tai-piilottaminen-kerralla)). Jos
@@ -68,7 +70,8 @@ Kun taso käyttää maastokorkeuksia, StereoSat laskee kunkin pisteen korkeuden 
 2. Jos yhdessäkään DSM:ssä ei ole korkeustietoa, StereoSat laskee korkeuden kuvasovituksella eli etsimällä saman maaston
    yksityiskohdan molemmista kuvista.
 
-Kuvasovitus voi kestää useita minuutteja. Taso tulee näkyviin osissa, ja rivillä näkyy edistyminen: ”lasketaan korkeuksia… N %”.
+Kuvasovitus voi kestää useita minuutteja. Taso tulee näkyviin osissa, ja rivillä näkyy ympyrä, joka täyttyy
+laskennan edetessä. Kun osoitin pysäytetään ympyrän kohdalle, näkyviin tulee prosenttiluku.
 StereoSat laskee tasot yksi kerrallaan. Vuoroaan odottavilla tasoilla näkyy ”odotetaan korkeuksien laskemista…”.
 Jos haluat käyttää DSM:n korkeuksia odottamatta kuvasovitusta, lataa alueen DSM: StereoSat käyttää sen
 korkeuksia. Kohdissa, joihin korkeutta ei saada, viiva katkeaa.
@@ -86,9 +89,9 @@ Tasoluettelon yläpuolella on hakukenttä ja kaksi painiketta:
 
 | Osa | Toiminto |
 |---|---|
-| ”Hae tasoja” | Jättää luetteloon vain tasot, joiden nimi sisältää kirjoitetun tekstin. Kirjainkokoa tai tarkkeita ei huomioida. Ei näytä eikä piilota tasoja kuvassa |
-| ”Kaikki” | Näyttää kaikki luettelossa olevat tasot |
-| ”Ei yhtään” | Piilottaa kaikki luettelossa olevat tasot |
+| ”Hae tasoja” | Jättää luetteloon vain tasot, joiden nimi sisältää kirjoitetun tekstin, ja avaa näitä tasoja sisältävien tiedostojen solmut. Kirjainkokoa tai tarkkeita ei huomioida. Ei näytä eikä piilota tasoja kuvassa |
+| ”Kaikki” | Merkitsee kaikkien luettelossa olevien tasojen valintaruudut, myös niiden, joiden tiedoston solmu on suljettu, sekä niiden tiedostojen valintaruudut |
+| ”Ei yhtään” | Poistaa valinnan kaikilta luettelossa olevilta tasoilta. Ei muuta tiedostojen valintaruutuja |
 
 ”Kaikki” ja ”Ei yhtään” eivät muuta niiden tasojen näkyvyyttä, jotka haku on jättänyt luettelon ulkopuolelle. Jos haluat esimerkiksi nähdä
 vain korkeuskäyrät:
@@ -97,11 +100,31 @@ vain korkeuskäyrät:
 2. Kirjoita kenttään ”Hae tasoja” osa korkeuskäyrätasojen nimestä, esimerkiksi `käyrä`.
 3. Paina ”Kaikki”.
 
-Saat koko luettelon takaisin näkyviin tyhjentämällä kentän.
+Saat koko luettelon takaisin näkyviin tyhjentämällä kentän. Kukin solmu palautuu avoimeksi tai suljetuksi sen mukaan,
+missä tilassa se oli ennen hakua.
+
+## Tiedoston rivi
+
+Tiedostot näkyvät kuvien alapuolella ja DSM:ien yläpuolella latausjärjestyksessä.
+
+| Osa | Toiminto |
+|---|---|
+| Nuoli | Avaa tai sulkee solmun ja näyttää tai piilottaa sen tasoluettelon |
+| Valintaruutu (”Näytä tai piilota tämän tiedoston valitut tasot”) | Näyttää tai piilottaa kuvassa tiedoston valitut tasot. Ei muuta tasojen valintaruutuja |
+| Nimi | Tiedoston nimi. Kun osoitin pysäytetään nimen kohdalle, näkyviin tulee tiedoston polku |
+| Tila | Valittujen tasojen määrä ja, jos jotakin näkyvää tasoa ei voi piirtää, syy tai varoituksia sisältävien tasojen määrä |
+| Ympyrä | Tiedoston näkyvien tasojen laskennan edistyminen. Näkyy vain laskennan aikana |
+| ”×” (”Poista tiedosto”) | Poistaa tiedoston paneelista; ei poista sitä levyltä |
+| Pikavalikko: ”Näytä koko tiedosto” | Sovittaa näkymän tiedoston näkyviin tasoihin, jotka on laskettu ja joista jokin osa on kuvaparin alueella |
+| Pikavalikko: ”Näytä tämän tiedoston kaikki tasot” | Merkitsee tiedoston kaikkien tasojen valintaruudut ja tiedoston valintaruudun |
+| Pikavalikko: ”Piilota tämän tiedoston kaikki tasot” | Poistaa valinnan tiedoston kaikilta tasoilta |
+| Pikavalikko: ”Poista tämän tiedoston kaikki tasot” | Poistaa tiedoston paneelista kuten ”×” |
+| Pikavalikko: ”Ominaisuudet…” | Avaa tiedoston ominaisuuksien valintaikkunan (katso [Tiedoston tai tason ominaisuudet](#tiedoston-tai-tason-ominaisuudet)) |
+| Rivin kaksoisnapsautus | Suorittaa toiminnon ”Näytä koko tiedosto” |
 
 ## Tason rivi
 
-Tasot näkyvät kuvien alapuolella ja DSM:ien yläpuolella latausjärjestyksessä. Luettelon ensimmäinen taso
+Jotta StereoSat piirtää tason, sekä tason että sen tiedoston valintaruudun on oltava merkittynä. Luettelon ensimmäinen taso
 piirretään muiden päälle.
 
 | Osa | Toiminto |
@@ -109,15 +132,42 @@ piirretään muiden päälle.
 | Valintaruutu (”Näytä tai piilota taso”) | Näyttää tai piilottaa tason; taso pysyy ladattuna |
 | Väriruutu (”Tason väri”) | Avaa värinvalitsimen |
 | Nimi | GeoPackage-tiedoston taulun nimi. Kun osoitin pysäytetään nimen kohdalle, näkyviin tulevat tiedoston polku, koordinaattijärjestelmä, kohteiden määrä ja ilman korkeutta olevien taitepisteiden määrä. Jos StereoSat on valinnut yhden useista datummuunnoksista (geodeettisen vertausjärjestelmän muunnoksista), myös valittu muunnos näkyy |
-| Tila | Kohteiden määrä, koordinaattijärjestelmä, korkeuksien tyyppi ja laskennan edistyminen tai syy siihen, miksi tasoa ei piirretä |
+| Tila | Kohteiden määrä, koordinaattijärjestelmä, korkeuksien tyyppi ja, jos tasoa ei piirretä, syy siihen |
+| Ympyrä | Tason lukemisen tai laskennan edistyminen. Näkyy vain, kun StereoSat lukee tai laskee tasoa |
 | ”×” (”Poista taso”) | Poistaa tason; ei poista tiedostoa |
 | Pikavalikko: ”Näytä koko taso” | Sovittaa näkymän tasoon; käytettävissä, kun taso on laskettu ja jokin osa siitä on kuvaparin alueella |
+| Pikavalikko: ”Siirry tämän tason ensimmäiseen geometriaan” | Siirtää kohdistimen tiedoston järjestyksessä tason ensimmäiseen geometriaan, jonka StereoSat piirtää kuvaparin kummankin kuvan sisälle. Ei muuta mittakaavaa |
+| Pikavalikko: ”Siirry tämän tason viimeiseen geometriaan” | Siirtää kohdistimen tiedoston järjestyksessä tason viimeiseen geometriaan, jonka StereoSat piirtää kuvaparin kummankin kuvan sisälle. Ei muuta mittakaavaa |
 | Pikavalikko: ”Väri…” | Avaa värinvalitsimen |
 | Pikavalikko: ”Korkeudet” | Valitsee, mistä tason piirtämiseen käytettävät korkeudet saadaan |
-| Pikavalikko: ”Poista tämän tiedoston kaikki tasot” | Poistaa saman GeoPackage-tiedoston tasot |
+| Pikavalikko: ”Ominaisuudet…” | Avaa tason ominaisuuksien valintaikkunan |
 | Rivin kaksoisnapsautus | Suorittaa toiminnon ”Näytä koko taso” |
 
+”Siirry tämän tason ensimmäiseen geometriaan” ja ”Siirry tämän tason viimeiseen geometriaan” ovat käytettävissä, kun taso on
+laskettu, myös mahdollisesti tarvittavat kuvasovituksella saatavat korkeudet on laskettu ja jokin osa tasosta on kuvaparin alueella. StereoSat ohittaa geometriat, joilla ei
+ole korkeutta, koska niitä ei piirretä.
+
 Kun StereoSat suljetaan, ohjelma ei tallenna tasojen näkyvyyttä, väriä eikä valittua korkeusvaihtoehtoa.
+
+## Tiedoston tai tason ominaisuudet
+
+1. Napsauta tiedoston tai tason riviä hiiren oikealla painikkeella.
+2. Valitse ”Ominaisuudet…”.
+
+Valintaikkunassa näkyvät:
+
+- tiedoston polku;
+- koordinaattijärjestelmä;
+- kohteiden määrä ja se, kuinka moni geometria on piste, viiva tai monikulmio;
+- StereoSatin käyttämien korkeuksien tyyppi;
+- tiedoston tai tason geometrioiden X-, Y- ja Z-koordinaattien pienimmät ja suurimmat arvot. Jos koordinaattijärjestelmä on maantieteellinen, valintaikkunassa näkyvät
+  pituusaste ja leveysaste asteina.
+
+Tiedoston valintaikkunassa näkyvät myös tasojen määrä ja valittujen tasojen määrä. Jos tasoilla on useita koordinaattijärjestelmiä, valintaikkunassa
+näkyvät kunkin koordinaattijärjestelmän pienimmät ja suurimmat koordinaattiarvot erikseen.
+
+StereoSat lukee koko tiedoston laskeakseen pienimmät ja suurimmat koordinaattiarvot. Jos tiedosto on suuri, valintaikkunassa
+näkyy ”Luetaan tiedostoa…”, kunnes StereoSat on lukenut sen loppuun. Voit sulkea valintaikkunan odottamatta.
 
 ## Väri ja paksuus
 
@@ -136,13 +186,13 @@ puhdas sininen vain oikealle. Valkoinen piirretään molemmille silmille.
 
 ## Jos taso ei näy
 
-Tarkista, että tason valintaruutu on merkitty, ja lue rivin tila. Jos taso ei ole luettelossa,
-tyhjennä kenttä ”Hae tasoja”.
+Tarkista, että sekä tason että sen tiedoston valintaruutu on merkitty, ja lue tason rivin tila. Jos taso ei ole luettelossa,
+avaa sen tiedoston solmu ja tyhjennä kenttä ”Hae tasoja”.
 
 | Rivin tila | Syy | Toimi näin |
 |---|---|---|
 | ”vaatii stereokuvaparin” | Kuvaparia ei ole avoinna | Avaa kuvapari (katso [Paneeli ”Tasot”](panel-capas.md)) |
-| ”odotetaan…”, ”luetaan…”, ”lasketaan… N %” tai ”lasketaan korkeuksia… N %” | StereoSat ei ole vielä lukenut tai laskenut tasoa valmiiksi | Odota |
+| ”odotetaan…”, ”odotetaan korkeuksien laskemista…” tai edistymistä näyttävä ympyrä | StereoSat ei ole vielä lukenut tai laskenut tasoa valmiiksi | Odota |
 | ”stereokuvaparin ulkopuolella” | Tasolla ei ole geometrioita kuvien alueella | Avaa tason alueen kuvapari tai tarkista tiedoston koordinaattijärjestelmä |
 | ”ei korkeuksia: lataa DSM” | Taso tarvitsee maastokorkeuksia, eikä StereoSat saa niitä | Lataa alueen DSM |
 | ”korkeudet eivät sovi stereokuvapariin” | StereoSat ei voi muuntaa korkeuksia kuvaparin korkeusjärjestelmään | Valitse kohdasta ”Korkeudet” vaihtoehto ”Maastosta” |

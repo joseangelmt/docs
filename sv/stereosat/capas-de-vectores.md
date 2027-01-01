@@ -1,9 +1,10 @@
 # Vektorlager
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: 81ab7dd507e1be24d28ceed33dc443eaca3ee8c0 -->
+<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
 
 StereoSat ritar geometrierna i ett GeoPackage (en `.gpkg`-fil) ovanpå stereoparet. StereoSat
-ändrar inte filen. Varje geometritabell i filen är ett lager i [panelen ”Lager”](panel-capas.md).
+ändrar inte filen. I [panelen ”Lager”](panel-capas.md) är varje fil en nod i ett träd och varje geometritabell
+i filen är ett lager under den noden. Du kan läsa in flera filer samtidigt.
 
 ## Läs in ett GeoPackage
 
@@ -12,6 +13,7 @@ StereoSat ritar geometrierna i ett GeoPackage (en `.gpkg`-fil) ovanpå stereopar
    GeoPackage samtidigt.
 3. Klicka på ”Öppna” i filväljaren.
 
+StereoSat lägger till en stängd nod med filens namn i panelen. Klicka på nodens pil för att visa dess lager.
 StereoSat läser in alla lager i filen utan att fråga vilka. De 20 första visas och de övriga
 döljs. Om du vill visa dolda lager markerar du kryssrutorna för dessa lager eller klickar på ”Alla” (se
 [Sök lager och visa eller dölj dem samtidigt](#sök-lager-och-visa-eller-dölj-dem-samtidigt)). En
@@ -68,7 +70,8 @@ När ett lager använder terränghöjder beräknar StereoSat varje punkts höjd 
 2. Där ingen DSM har ett höjdvärde beräknas höjden genom bildmatchning, det vill säga genom att söka efter samma detalj i
    terrängen i båda bilderna.
 
-Bildmatchningen kan ta flera minuter. Lagret visas i delar och raden visar förloppet: ”beräknar höjderna… N %”.
+Bildmatchningen kan ta flera minuter. Lagret visas i delar och raden visar en cirkel som fylls allteftersom
+beräkningen fortskrider. När du håller pekaren över cirkeln visas procentandelen.
 StereoSat beräknar ett lager i taget. Lager som väntar visar ”väntar på att beräkna höjderna…”.
 Om du vill använda höjder från en DSM utan att vänta på bildmatchningen läser du in en DSM för området. StereoSat använder höjderna från den inlästa
 digitala ytmodellen. Där ingen höjd kan bestämmas blir det ett avbrott i linjen.
@@ -86,9 +89,9 @@ Ovanför lagerlistan finns ett sökfält och två knappar:
 
 | Element | Åtgärd |
 |---|---|
-| ”Sök lager” | Visar bara lager vars namn innehåller texten du skriver, utan hänsyn till stora och små bokstäver eller accenter. Visar eller döljer inga lager i bilden |
-| ”Alla” | Visar alla lager som finns i listan |
-| ”Inga” | Döljer alla lager som finns i listan |
+| ”Sök lager” | Visar bara lager vars namn innehåller texten du skriver, utan hänsyn till stora och små bokstäver eller accenter, och öppnar noderna för de filer som innehåller dessa lager. Visar eller döljer inga lager i bilden |
+| ”Alla” | Markerar kryssrutorna för alla lager som finns i listan, även i filer vars noder är stängda, och kryssrutorna för deras filer |
+| ”Inga” | Avmarkerar kryssrutorna för alla lager som finns i listan. Ändrar inte filernas kryssrutor |
 
 ”Alla” och ”Inga” ändrar inte synligheten för lager som sökningen har filtrerat bort från listan. Om du till exempel vill visa
 bara höjdkurvor:
@@ -97,27 +100,74 @@ bara höjdkurvor:
 2. Skriv en del av namnet på lagren med höjdkurvor i ”Sök lager”, till exempel `höjdkurva`.
 3. Klicka på ”Alla”.
 
-Radera texten i fältet för att visa hela listan igen.
+Radera texten i fältet för att visa hela listan igen. Varje nod återgår till att vara öppen eller stängd, som
+den var före sökningen.
+
+## En fils rad
+
+Filerna visas under bilderna och ovanför de digitala ytmodellerna i den ordning de lästes in.
+
+| Element | Åtgärd |
+|---|---|
+| Pil | Öppnar eller stänger noden för att visa eller dölja listan över dess lager |
+| Kryssruta (”Visa eller dölj de ikryssade lagren i denna fil”) | Visar eller döljer filens markerade lager i bilden. Ändrar inte lagrens kryssrutor |
+| Namn | Filens namn. När du håller pekaren över namnet visar StereoSat filens sökväg |
+| Status | Antal markerade lager och, om något synligt lager inte kan ritas, orsaken eller antalet lager med varningar |
+| Cirkel | Beräkningsförloppet för filens synliga lager. Visas bara under beräkningen |
+| ”×” (”Ta bort filen”) | Tar bort filen från panelen; filen raderas inte från disken |
+| Snabbmeny: ”Visa hela filen” | Anpassar vyn till filens synliga lager som är beräknade och har någon del inom stereoparet |
+| Snabbmeny: ”Visa alla lager från denna fil” | Markerar kryssrutorna för alla lager i filen och filens kryssruta |
+| Snabbmeny: ”Dölj alla lager från denna fil” | Avmarkerar kryssrutorna för alla lager i filen |
+| Snabbmeny: ”Ta bort alla lager från denna fil” | Tar bort filen från panelen, som ”×” |
+| Snabbmeny: ”Egenskaper…” | Öppnar dialogrutan med filens egenskaper (se [Egenskaper för en fil eller ett lager](#egenskaper-för-en-fil-eller-ett-lager)) |
+| Dubbelklick på raden | Kör ”Visa hela filen” |
 
 ## Ett lagers rad
 
-Lagren visas under bilderna och ovanför de digitala ytmodellerna i den ordning de lästes in. Det första lagret i
-listan ritas ovanpå de övriga.
+För att StereoSat ska rita ett lager måste både lagrets och filens kryssruta vara markerade. Det första lagret i listan ritas
+ovanpå de övriga.
 
 | Element | Åtgärd |
 |---|---|
 | Kryssruta (”Visa eller dölj lagret”) | Visar eller döljer lagret; lagret är fortfarande inläst |
 | Färgruta (”Lagerfärg”) | Öppnar färgväljaren |
 | Namn | Namnet på tabellen i GeoPackage-filen. När du håller pekaren över namnet visas filens sökväg, CRS, antalet objekt och antalet brytpunkter utan höjd. Om StereoSat har valt mellan flera datumtransformationer (transformationer mellan geodetiska referenssystem) visas också den valda transformationen |
-| Status | Antal objekt, CRS, typ av höjder och beräkningsförlopp eller orsaken till att lagret inte ritas |
+| Status | Antal objekt, CRS, typ av höjder och, om lagret inte ritas, orsaken |
+| Cirkel | Förloppet för inläsningen eller beräkningen av lagret. Visas bara medan StereoSat läser in eller beräknar lagret |
 | ”×” (”Ta bort lagret”) | Tar bort lagret; filen raderas inte |
 | Snabbmeny: ”Visa hela lagret” | Anpassar vyn till lagret; är tillgängligt när lagret är beräknat och någon del av det ligger inom stereoparet |
+| Snabbmeny: ”Gå till den första geometrin i detta lager” | Placerar markören på den första geometrin i lagret, i filens ordning, som StereoSat ritar inom båda bilderna i stereoparet. Ändrar inte skalan |
+| Snabbmeny: ”Gå till den sista geometrin i detta lager” | Placerar markören på den sista geometrin i lagret, i filens ordning, som StereoSat ritar inom båda bilderna i stereoparet. Ändrar inte skalan |
 | Snabbmeny: ”Färg…” | Öppnar färgväljaren |
 | Snabbmeny: ”Höjder” | Väljer varifrån höjderna som används för att rita lagret hämtas |
-| Snabbmeny: ”Ta bort alla lager från denna fil” | Tar bort lagren från samma GeoPackage |
+| Snabbmeny: ”Egenskaper…” | Öppnar dialogrutan med lagrets egenskaper |
 | Dubbelklick på raden | Kör ”Visa hela lagret” |
 
+”Gå till den första geometrin i detta lager” och ”Gå till den sista geometrin i detta lager” är tillgängliga när lagret är
+beräknat, inklusive eventuella höjder som behöver beräknas genom bildmatchning, och någon del av det ligger inom stereoparet. StereoSat utelämnar geometrier som
+saknar höjd, eftersom de inte ritas.
+
 StereoSat sparar inte synligheten, färgen eller det valda höjdalternativet för något lager när programmet stängs.
+
+## Egenskaper för en fil eller ett lager
+
+1. Högerklicka på filens eller lagrets rad.
+2. Välj ”Egenskaper…”.
+
+Dialogrutan visar:
+
+- filens sökväg;
+- CRS;
+- antalet objekt och hur många geometrier som är punkter, linjer eller polygoner;
+- typen av höjder som StereoSat använder;
+- de minsta och största X-, Y- och Z-koordinaterna för geometrierna i filen eller lagret. Om CRS är geografiskt visar dialogrutan
+  longitud och latitud i grader.
+
+För en fil visar dialogrutan också antalet lager och hur många som är markerade. Om lagren använder flera CRS visar dialogrutan
+de minsta och största koordinaterna för varje CRS separat.
+
+StereoSat läser hela filen för att beräkna de minsta och största koordinaterna. Om filen är stor visar dialogrutan
+”Läser filen…” tills StereoSat har läst färdigt. Du kan stänga dialogrutan utan att vänta.
 
 ## Färg och tjocklek
 
@@ -136,13 +186,13 @@ rent blå färg bara för höger öga. Vitt ritas för båda ögonen.
 
 ## Om lagret inte syns
 
-Kontrollera att lagrets kryssruta är markerad och läs statusen på dess rad. Om lagret inte finns i listan
-raderar du texten i ”Sök lager”.
+Kontrollera att både lagrets och filens kryssruta är markerade och läs statusen på lagrets rad. Om lagret
+inte finns i listan öppnar du filens nod och raderar texten i ”Sök lager”.
 
 | Status på raden | Orsak | Åtgärd |
 |---|---|---|
 | ”kräver ett stereopar” | Inget stereopar är öppet | Öppna ett stereopar (se [Panelen ”Lager”](panel-capas.md)) |
-| ”väntar…”, ”läser…”, ”beräknar… N %” eller ”beräknar höjderna… N %” | StereoSat har inte läst in eller beräknat lagret färdigt | Vänta |
+| ”väntar…”, ”väntar på att beräkna höjderna…” eller en cirkel som visar förloppet | StereoSat har inte läst in eller beräknat lagret färdigt | Vänta |
 | ”utanför stereoparet” | Lagret saknar geometrier inom bildernas område | Öppna ett stereopar för lagrets område eller kontrollera filens CRS |
 | ”inga höjder: läs in en digital ytmodell” | Lagret behöver terränghöjder som StereoSat inte kan hämta eller beräkna | Läs in en DSM för området |
 | ”höjderna är inte kompatibla med stereoparet” | StereoSat kan inte omvandla höjderna till stereoparets vertikala system | Välj ”Från terrängen” under ”Höjder” |
