@@ -1,6 +1,6 @@
 # Ajuste em bloco de RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 A extensão «Ajuste em bloco de RPC» corrige os coeficientes polinomiais racionais (RPC, o modelo que
 relaciona cada píxel com um ponto do terreno) das duas imagens do par para que coincidam com pontos
@@ -44,6 +44,7 @@ tabulações, vírgulas, pontos e vírgulas ou pelo sinal de igual, e os número
 | «Guardar relatório…» | Guarda um relatório de texto (nome proposto: `informe-ajuste-en-bloque-de-rpc.txt`) |
 | «Aplicar» | Grava as correções, volta a mostrar o par e termina o comando |
 | «Selecionar automaticamente o ponto de apoio seguinte e pedir a sua medição» | Ativada por predefinição |
+| «Mostrar os pontos calculados» | Mostra ou oculta a cruz amarela e o nome do ponto selecionado, desenhados na sua posição calculada. Ativada por predefinição |
 
 A tabela mostra o «Nome», o «Tipo» («Apoio» ou «Ligação»), se está «Medido», a posição em píxeis em cada
 imagem («Linha E (px)», «Col. E (px)», «Linha D (px)» e «Col. D (px)»; E corresponde à esquerda e D à direita) e as

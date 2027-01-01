@@ -1,6 +1,6 @@
 # RPC bloke-doikuntza
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 «RPC bloke-doikuntza» luzapenak bikoteko bi irudien koefiziente polinomiko arrazionalak (RPC, pixel bakoitza
 lurzoruko puntu batekin erlazionatzen duen eredua) zuzentzen ditu, puntu ezagunekin bat etor daitezen.
@@ -46,6 +46,7 @@ kodeketan. Ezin dira izen bereko bi puntu egon.
 | «Gorde txostena…» | Testu-txosten bat gordetzen du (`informe-ajuste-en-bloque-de-rpc.txt` proposatzen da) |
 | «Aplikatu» | Zuzenketak idazten ditu, bikotea berriro erakusten du eta komandoa amaitzen du |
 | «Hautatu automatikoki hurrengo kontrol-puntua eta eskatu haren neurketa» | Lehenespenez aktibatuta |
+| «Erakutsi kalkulatutako puntuak» | Hautatutako puntuaren gurutze horia eta izena erakusten edo ezkutatzen ditu, kalkulatutako kokapenean marraztuta. Lehenespenez aktibatuta |
 
 Taulak «Izena», «Mota» («Kontrola» edo «Lotura»), «Neurtua» dagoen, irudi bakoitzeko kokapena pixeletan
 («Ezk. lerr. (px)», «Ezk. zut. (px)», «Esk. lerr. (px)» eta «Esk. zut. (px)»; Ezk. ezkerrekoa da eta Esk.

@@ -1,6 +1,6 @@
 # RPC-Blockausgleichung
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 Die Erweiterung „RPC-Blockausgleichung“ korrigiert die rationalen Polynomkoeffizienten (RPC, das Modell,
 das jedes Pixel mit einem Geländepunkt verknüpft) beider Bilder des Paares, damit sie mit bekannten Punkten
@@ -48,6 +48,7 @@ dürfen nicht denselben Namen haben.
 | „Bericht speichern…“ | Speichert einen Textbericht (vorgeschlagen wird `informe-ajuste-en-bloque-de-rpc.txt`) |
 | „Anwenden“ | Schreibt die Korrekturen, zeigt das Bildpaar erneut an und beendet den Befehl |
 | „Den nächsten Passpunkt automatisch auswählen und seine Messung anfordern“ | Standardmäßig aktiviert |
+| „Berechnete Punkte anzeigen“ | Blendet das gelbe Kreuz und den Namen des ausgewählten Punkts an seiner berechneten Position ein oder aus. Standardmäßig aktiviert |
 
 Die Tabelle zeigt den „Name“, den „Typ“ („Passpunkt“ oder „Verknüpfung“), ob der Punkt „Gemessen“ ist,
 die Pixelposition in jedem Bild („Zeile L (px)“, „Sp. L (px)“, „Zeile R (px)“ und „Sp. R (px)“; L steht

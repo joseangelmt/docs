@@ -1,6 +1,6 @@
 # Ajust en bloc d'RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 L'extensió «Ajust en bloc d'RPC» corregeix els coeficients polinòmics racionals (RPC, el model que
 relaciona cada píxel amb un punt del terreny) de les dues imatges del parell perquè coincideixin amb punts
@@ -44,6 +44,7 @@ tabuladors, comes, punts i coma o el signe igual, i els nombres fan servir el pu
 | «Desa l'informe…» | Desa un informe de text (`informe-ajuste-en-bloque-de-rpc.txt` proposat) |
 | «Aplica» | Escriu les correccions, torna a mostrar el parell i acaba l'ordre |
 | «Selecciona automàticament el punt de suport següent i sol·licita'n la mesura» | Activada per defecte |
+| «Mostra els punts calculats» | Mostra o amaga la creu groga i el nom del punt seleccionat, dibuixats a la seva posició calculada. Activada per defecte |
 
 La taula mostra el «Nom», el «Tipus» («Suport» o «Pas»), si està «Mesurat», la posició en píxels en cada
 imatge («Fila E (px)», «Col. E (px)», «Fila D (px)» i «Col. D (px)»; E és l'esquerra i D la dreta) i les

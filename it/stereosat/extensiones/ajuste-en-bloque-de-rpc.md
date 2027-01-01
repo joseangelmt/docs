@@ -1,6 +1,6 @@
 # Compensazione a blocchi RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 L'estensione «Compensazione a blocchi RPC» corregge i coefficienti polinomiali razionali (RPC, il modello che
 collega ogni pixel a un punto del terreno) delle due immagini della coppia per farle coincidere con punti
@@ -44,6 +44,7 @@ tabulazioni, virgole, punti e virgola o dal segno uguale, e i numeri usano il pu
 | «Salva report…» | Salva un report di testo (nome proposto: `informe-ajuste-en-bloque-de-rpc.txt`) |
 | «Applica» | Scrive le correzioni, mostra di nuovo la coppia e termina il comando |
 | «Seleziona automaticamente il punto di appoggio successivo e richiedine la misura» | Attiva per impostazione predefinita |
+| «Mostra i punti calcolati» | Mostra o nasconde la croce gialla e il nome del punto selezionato, disegnati nella sua posizione calcolata. Attiva per impostazione predefinita |
 
 La tabella mostra il «Nome», il «Tipo» («Appoggio» o «Legame»), se è «Misurato», la posizione in pixel in ogni
 immagine («Riga S (px)», «Col. S (px)», «Riga D (px)» e «Col. D (px)»; S indica la sinistra e D la destra) e le

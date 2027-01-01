@@ -1,6 +1,6 @@
 # RPC block adjustment
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 The "RPC block adjustment" extension corrects the rational polynomial coefficients (RPC, the model that
 relates each pixel to a ground point) of both images in the pair to align them with known
@@ -44,6 +44,7 @@ tabs, commas, semicolons, or equals signs, and numbers use a decimal point. File
 | "Save report…" | Saves a text report (`informe-ajuste-en-bloque-de-rpc.txt` is suggested) |
 | "Apply" | Writes the corrections, displays the pair again, and ends the command |
 | "Automatically select the next control point and request its measurement" | Enabled by default |
+| "Show calculated points" | Shows or hides the yellow cross and the name of the selected point, drawn at its calculated position. Enabled by default |
 
 The table shows the "Name", "Type" ("Control" or "Tie"), whether the point is "Measured", the pixel position in each
 image ("Row L (px)", "Col. L (px)", "Row R (px)", and "Col. R (px)"; L is left and R is right), and the

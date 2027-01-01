@@ -43,6 +43,7 @@ tabuladores, comas, puntos y coma o el signo igual, y los números usan punto de
 | «Guardar informe…» | Guarda un informe de texto (`informe-ajuste-en-bloque-de-rpc.txt` propuesto) |
 | «Aplicar» | Escribe las correcciones, vuelve a mostrar el par y termina el comando |
 | «Seleccionar el siguiente punto de apoyo y solicitar su medida automáticamente» | Activada por defecto |
+| «Mostrar los puntos calculados» | Muestra u oculta la cruz amarilla y el nombre del punto seleccionado, dibujados en su posición calculada. Activada por defecto |
 
 La tabla muestra el «Nombre», el «Tipo» («Apoyo» o «Paso»), si está «Medido», la posición en píxeles en cada
 imagen («Fila I (px)», «Col. I (px)», «Fila D (px)» y «Col. D (px)»; I es la izquierda y D la derecha) y las

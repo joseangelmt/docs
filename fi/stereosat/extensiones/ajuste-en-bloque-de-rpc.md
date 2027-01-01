@@ -1,6 +1,6 @@
 # RPC-blokkitasoitus
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 ”RPC-blokkitasoitus”-laajennus korjaa stereokuvaparin molempien kuvien rationaalisten polynomien kertoimia
 (RPC, malli, joka yhdistää kunkin pikselin maastopisteeseen), jotta kuvat vastaavat tunnettuja pisteitä.
@@ -45,6 +45,7 @@ Kahdella pisteellä ei saa olla samaa nimeä.
 | ”Tallenna raportti…” | Tallentaa tekstiraportin (ehdotettu nimi `informe-ajuste-en-bloque-de-rpc.txt`) |
 | ”Käytä” | Kirjoittaa korjaukset, näyttää stereokuvaparin uudelleen ja päättää komennon |
 | ”Valitse seuraava tukipiste ja pyydä sen mittausta automaattisesti” | Oletusarvoisesti käytössä |
+| ”Näytä lasketut pisteet” | Näyttää tai piilottaa valitun pisteen keltaisen ristin ja nimen, jotka piirretään pisteen laskettuun sijaintiin. Oletusarvoisesti käytössä |
 
 Taulukossa näkyvät ”Nimi”, ”Tyyppi” (”Tukipiste” tai ”Liitospiste”), onko piste ”Mitattu”, sijainti pikseleinä
 kummassakin kuvassa (”Rivi vas. (px)”, ”Sar. vas. (px)”, ”Rivi oik. (px)” ja ”Sar. oik. (px)”;

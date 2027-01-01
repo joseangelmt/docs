@@ -1,6 +1,6 @@
 # Axuste en bloque de RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 A extensión «Axuste en bloque de RPC» corrixe os coeficientes polinómicos racionais (RPC, o modelo que
 relaciona cada píxel cun punto do terreo) das dúas imaxes da parella para que coincidan con puntos
@@ -44,6 +44,7 @@ tabuladores, comas, puntos e coma ou o signo igual, e os números usan punto dec
 | «Gardar informe…» | Garda un informe de texto (`informe-ajuste-en-bloque-de-rpc.txt` proposto) |
 | «Aplicar» | Escribe as correccións, volve mostrar a parella e remata o comando |
 | «Seleccionar automaticamente o seguinte punto de apoio e pedir a súa medida» | Activada de xeito predeterminado |
+| «Mostrar os puntos calculados» | Mostra ou oculta a cruz amarela e o nome do punto seleccionado, debuxados na súa posición calculada. Activada de xeito predeterminado |
 
 A táboa mostra o «Nome», o «Tipo» («Apoio» ou «Paso»), se está «Medido», a posición en píxeles en cada
 imaxe («Fila E (px)», «Col. E (px)», «Fila D (px)» e «Col. D (px)»; E é a esquerda e D a dereita) e as

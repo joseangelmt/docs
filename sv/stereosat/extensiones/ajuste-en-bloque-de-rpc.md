@@ -1,6 +1,6 @@
 # Blockutjämning av RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 8f389071d6373a413f22c1ee8298fbd50c1f199a -->
+<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
 
 Tillägget ”Blockutjämning av RPC” korrigerar de rationella polynomkoefficienterna (RPC, modellen som
 kopplar varje pixel till en terrängpunkt) för stereoparets två bilder så att de stämmer överens med
@@ -45,6 +45,7 @@ tabbar, kommatecken, semikolon eller likhetstecken, och talen använder decimalp
 | ”Spara rapport…” | Sparar en textrapport (`informe-ajuste-en-bloque-de-rpc.txt` föreslås) |
 | ”Verkställ” | Skriver korrigeringarna, visar stereoparet igen och avslutar kommandot |
 | ”Välj automatiskt nästa stödpunkt och begär mätning av den” | På som standard |
+| ”Visa beräknade punkter” | Visar eller döljer det gula krysset och namnet på den valda punkten, ritade på dess beräknade position. På som standard |
 
 Tabellen visar ”Namn”, ”Typ” (”Stödpunkt” eller ”Konnektion”), om punkten är ”Mätt”, positionen i pixlar
 i varje bild (”Rad V (px)”, ”Kol. V (px)”, ”Rad H (px)” och ”Kol. H (px)”; V står för vänster och H för
