@@ -1,6 +1,6 @@
 # Python
 <!-- id: lot-of-points-python -->
-<!-- origen: 1c328b1276f4179e7b9b3dcf821ea7d7256bc4cf -->
+<!-- origen: 4ed255e466f567c811c5e0d744e648d8dad971b5 -->
 
 The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host` and, in background tasks, `lop.TaskHost`.
 
@@ -51,5 +51,15 @@ Files use `@lop.command` to declare classes derived from `lop.Command` as comman
 ## Distributed environment
 
 Lot Of Points prepares 64-bit CPython 3.13 and `numpy` 2.5.4 through `Lop.Scripting/Obtener-Python.ps1`. The environment includes neither `pip` nor a package installer in the panel. If the interpreter cannot be found, **Output** shows “No python3XX.dll in *folder*”.
+
+Starting with Lot Of Points 1.0.36, the environment also includes these libraries:
+
+| Library | Version | Import name |
+|---|---|---|
+| SciPy | 1.18.1 | `scipy` |
+| scikit-learn | 1.10.0 | `sklearn` |
+| ONNX Runtime, to run on the processor neural networks in the ONNX (*Open Neural Network Exchange*) format | 1.32.0 | `onnxruntime` |
+
+The methods of a command, such as `on_start`, run on the user interface thread. Run calculations that could block that thread with [`self.host.run_in_background(name, work)`](referencia.md), which calls `work(task)` on a background thread.
 
 Members of `lop.viewer` retain .NET names, such as `PointSizeScale`. `lop.Host` and `lop.TaskHost` methods use SDK names, such as `ask_point` and `process_tiles`. See the [examples](ejemplos.md) and [module reference](referencia.md) for contracts and conversions.

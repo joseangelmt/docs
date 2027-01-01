@@ -70,6 +70,18 @@ Lot Of Points prepara CPython 3.13 de 64 bits y `numpy` 2.5.4 mediante
 `Lop.Scripting/Obtener-Python.ps1`. El entorno no incluye `pip` ni un instalador de paquetes en el panel.
 Si el programa no encuentra el intérprete, **Salida** muestra «No hay python3XX.dll en *carpeta*».
 
+Desde Lot Of Points 1.0.36, el entorno incluye además estas librerías:
+
+| Librería | Versión | Nombre de importación |
+|---|---|---|
+| SciPy | 1.18.1 | `scipy` |
+| scikit-learn | 1.10.0 | `sklearn` |
+| ONNX Runtime, para ejecutar en el procesador redes neuronales en formato ONNX (*Open Neural Network Exchange*) | 1.32.0 | `onnxruntime` |
+
+Los métodos de un comando, como `on_start`, se ejecutan en el hilo de la interfaz. Ejecuta los cálculos que puedan
+bloquear ese hilo con [`self.host.run_in_background(name, work)`](referencia.md), que llama a `work(task)` en un hilo
+de fondo.
+
 Los miembros de `lop.viewer` conservan los nombres de .NET, como `PointSizeScale`.
 Los métodos de `lop.Host` y `lop.TaskHost` usan los nombres del SDK, como `ask_point` y `process_tiles`.
 Consulta los [ejemplos](ejemplos.md) y la [referencia del módulo](referencia.md) para los contratos y conversiones.
