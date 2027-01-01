@@ -1,6 +1,6 @@
 # lop_sdk.h reference
 <!-- id: lot-of-points-sdk-referencia -->
-<!-- origen: f41e3e977d0796cc41180cfa78bc80e9a80f6a6d -->
+<!-- origen: 52fa8157c1c81eb86e36de06d5d9ac0bc3ede99c -->
 
 `Sdk/include/lop_sdk.h` defines the application binary interface (ABI) between Lot Of Points and extension dynamic-link libraries (DLLs), in version 0.11 of the software development kit (SDK). All strings use UTF-8 Unicode encoding. No C++ exception may cross the interface.
 
@@ -164,7 +164,7 @@ Each request function returns a nonzero `request_id`, or 0 if the arguments are 
 | `show_dialog(context, dialog_id)`, `show_dialog_with_acceptance_check(context, dialog_id)` | `accepted` |
 | `request_original_to_world_transform_change(context, cloud_id, original_to_world_transform, crs_wkt)` | `accepted`; if any transformation changes, the command finishes. |
 | `request_camera_animation(context, pose)` | The camera has reached the requested pose. |
-| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_is_complete`; the PNG (*Portable Network Graphics*) file is written. |
+| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_has_all_required_data`; the PNG (*Portable Network Graphics*) file is written. |
 
 A command has at most one pending request among `request_point`, `request_cloud_point` and `request_geometry`: a second one completes with `LOP_FAILED`. `cancel_point_or_geometry_request` cancels the pending one without finishing the command.
 
@@ -182,12 +182,12 @@ Lot Of Points captures the first frame, drawn after the call, in which the requi
 
 #### Result
 
-`view_capture_is_complete` is valid only in `LOP_EVENT_REQUEST_COMPLETED` with `result` equal to `LOP_OK`:
+`view_capture_has_all_required_data` is valid only in `LOP_EVENT_REQUEST_COMPLETED` with `result` equal to `LOP_OK`:
 
 - It is nonzero if the required points and the requested spherical photo had finished loading.
 - It is 0 if some of that data was still loading when the wait expired, if some points of a visible cloud could not be read or if the spherical photo could not be downloaded. The file is written anyway.
 
-After editing points, Lot Of Points draws the previous classes until it reloads the points. `view_capture_is_complete` does not indicate whether the drawn tiles contain edits that are still waiting to be reloaded.
+After editing points, Lot Of Points draws the previous classes until it reloads the points. `view_capture_has_all_required_data` does not indicate whether Lot Of Points has reloaded the edited points before drawing the captured frame.
 
 #### File and pending captures
 

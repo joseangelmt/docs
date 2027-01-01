@@ -190,7 +190,7 @@ terminado. La respuesta llega en `LOP_EVENT_REQUEST_COMPLETED`, con `result` igu
 | `show_dialog(context, dialog_id)`, `show_dialog_with_acceptance_check(context, dialog_id)` | `accepted` |
 | `request_original_to_world_transform_change(context, cloud_id, original_to_world_transform, crs_wkt)` | `accepted`; si cambia alguna transformación, el comando termina. |
 | `request_camera_animation(context, pose)` | La cámara ha llegado a la posición pedida. |
-| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_is_complete`; el archivo PNG (*Portable Network Graphics*) está escrito. |
+| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_has_all_required_data`; el archivo PNG (*Portable Network Graphics*) está escrito. |
 
 Un comando tiene como máximo una petición pendiente entre `request_point`, `request_cloud_point` y `request_geometry`:
 una segunda se completa con `LOP_FAILED`. `cancel_point_or_geometry_request` cancela la pendiente sin terminar el comando.
@@ -215,14 +215,14 @@ ese documento.
 
 #### Resultado
 
-`view_capture_is_complete` solo es válido en `LOP_EVENT_REQUEST_COMPLETED` con `result` igual a `LOP_OK`:
+`view_capture_has_all_required_data` solo es válido en `LOP_EVENT_REQUEST_COMPLETED` con `result` igual a `LOP_OK`:
 
 - Es distinto de 0 si los puntos necesarios y la foto esférica solicitada habían terminado de cargarse.
 - Es 0 si alguno de esos datos seguía cargándose al vencer la espera, si no se pudo leer parte de los puntos de una nube
   visible o si no se pudo descargar la foto esférica. El archivo se escribe igualmente.
 
 Después de editar puntos, Lot Of Points dibuja las clases anteriores hasta que recarga los puntos.
-`view_capture_is_complete` no indica si las teselas dibujadas contienen ediciones pendientes de recargar.
+`view_capture_has_all_required_data` no indica si Lot Of Points ha recargado los puntos editados antes de dibujar el fotograma capturado.
 
 #### Archivo y capturas pendientes
 
