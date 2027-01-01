@@ -1,6 +1,6 @@
 # Examples
 <!-- id: lot-of-points-python-ejemplos -->
-<!-- origen: 0a540f5158afe4287c367c7ba3fa59902ec17bb6 -->
+<!-- origen: fc764bb6d37810291682aa206bb7bcdcbe865581 -->
 
 These scripts use the application programming interface (API) in the [lop module reference](referencia.md). To run one, copy it into the **Python** panel editor and click **Run**.
 
@@ -195,6 +195,64 @@ class SelectNearbyClass6PointsCommand(lop.Command):
 When finished, apply **Delete**, **Classify** or **Isolate** from **Actions**. Search radius is 2 cloud units.
 
 If the query does not load all the points, the command selects nothing and writes the reason with `log_error`. `log_error` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
+
+## Command saving images of the view
+
+Save this as `save_views.py` in the commands folder and restart Lot Of Points. The command asks for the path of a PNG file, places the camera south, east, north and west of the document, tilted 30 degrees downwards, and saves an image from each position. If `get_camera_pose()` returned a pose and no capture returned `None`, the command attempts to restore the position and orientation saved before the captures. Do not move the camera while the command saves the images.
+
+```python
+import math
+import os
+
+import lop
+
+@lop.command("example.python.save_views", "Guardar cuatro vistas",
+             existing_tab_id="lop.tab.view", ribbon_section="Mis comandos",
+             requirements=lop.REQUIRES_OPEN_CLOUD)
+class SaveFourViewsCommand(lop.Command):
+    async def on_start(self):
+        png_file_path = await self.host.ask_save_file_path("vista.png", "Imagen PNG", ".png")
+        if png_file_path is None:
+            self.finish()
+            return
+
+        domain = self.host.document_domain()
+        low, high = domain.minimum, domain.maximum
+        center = ((low.x + high.x) / 2, (low.y + high.y) / 2, (low.z + high.z) / 2)
+        distance = 1.2 * math.dist((low.x, low.y, low.z), (high.x, high.y, high.z))
+        png_file_path_without_extension = os.path.splitext(png_file_path)[0]
+        # Ruta del archivo y dirección horizontal (X, Y) en la que mira la cámara.
+        views = [(png_file_path, 0.0, 1.0),
+                 (f"{png_file_path_without_extension}-este.png", -1.0, 0.0),
+                 (f"{png_file_path_without_extension}-norte.png", 0.0, -1.0),
+                 (f"{png_file_path_without_extension}-oeste.png", 1.0, 0.0)]
+        tilt = math.radians(30)
+        initial_pose = self.host.get_camera_pose()
+
+        for file_path, x, y in views:
+            camera_direction = (x * math.cos(tilt), y * math.cos(tilt), -math.sin(tilt))
+            position = tuple(c - distance * d for c, d in zip(center, camera_direction))
+            if not self.host.set_camera_pose(lop.CameraPose(position, camera_direction, (0, 0, 1))):
+                self.host.log_error("No se ha podido colocar la cámara.")
+                break
+            try:
+                points_and_spherical_photo_loaded = await self.host.capture_view(file_path, 30)
+            except lop.RequestFailed:
+                self.host.log_error(f"No se ha guardado {file_path}.")
+                break
+            if points_and_spherical_photo_loaded is None:
+                return
+            missing_points_or_photo_message_suffix = (
+                "" if points_and_spherical_photo_loaded else " (faltan puntos o la foto esférica)")
+            self.host.log(f"Guardado {file_path}{missing_points_or_photo_message_suffix}")
+        if initial_pose is not None:
+            self.host.set_camera_pose(initial_pose)
+        self.finish()
+```
+
+The image taken from the south is written to the chosen path. The other three are written to the same folder, with `-este`, `-norte` and `-oeste` added to the name, and replace without asking the files that have those names. In the image taken from the south, the camera looks north, that is, towards increasing Y.
+
+`capture_view` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
 
 ## Command processing clouds by tiles
 

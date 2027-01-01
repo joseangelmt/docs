@@ -1,6 +1,6 @@
 # lop_sdk.h reference
 <!-- id: lot-of-points-sdk-referencia -->
-<!-- origen: b2b4a65e5e7f79e5572f09b8cad0aeeb71aa9fe7 -->
+<!-- origen: f41e3e977d0796cc41180cfa78bc80e9a80f6a6d -->
 
 `Sdk/include/lop_sdk.h` defines the application binary interface (ABI) between Lot Of Points and extension dynamic-link libraries (DLLs), in version 0.11 of the software development kit (SDK). All strings use UTF-8 Unicode encoding. No C++ exception may cross the interface.
 
@@ -164,9 +164,52 @@ Each request function returns a nonzero `request_id`, or 0 if the arguments are 
 | `show_dialog(context, dialog_id)`, `show_dialog_with_acceptance_check(context, dialog_id)` | `accepted` |
 | `request_original_to_world_transform_change(context, cloud_id, original_to_world_transform, crs_wkt)` | `accepted`; if any transformation changes, the command finishes. |
 | `request_camera_animation(context, pose)` | The camera has reached the requested pose. |
+| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_is_complete`; the PNG (*Portable Network Graphics*) file is written. |
 
 A command has at most one pending request among `request_point`, `request_cloud_point` and `request_geometry`: a second one completes with `LOP_FAILED`. `cancel_point_or_geometry_request` cancels the pending one without finishing the command.
 
+### Capture the view
+
+```c
+uint64_t request_view_capture(void* context, char const* png_file_path, double maximum_wait_seconds);
+```
+
+The request, of type `LOP_REQUEST_VIEW_CAPTURE`, writes to `png_file_path` an opaque PNG image of the 3D view. The image has the size of the view in physical pixels and contains everything that Lot Of Points draws in it: clouds, background, spherical photo, orthophotos, models, vectors, measurements and temporary geometries. The panes do not appear.
+
+#### When the view is captured
+
+Lot Of Points captures the first frame, drawn after the call, in which the required points and the requested spherical photo have finished loading or can no longer be loaded. If `maximum_wait_seconds` seconds (from 0 to 60, both included) elapse first, it captures the next frame. A `set_camera_pose` made before the call applies to the captured frame. While a document is being opened, the capture waits until Lot Of Points has placed the camera for that document.
+
+#### Result
+
+`view_capture_is_complete` is valid only in `LOP_EVENT_REQUEST_COMPLETED` with `result` equal to `LOP_OK`:
+
+- It is nonzero if the required points and the requested spherical photo had finished loading.
+- It is 0 if some of that data was still loading when the wait expired, if some points of a visible cloud could not be read or if the spherical photo could not be downloaded. The file is written anyway.
+
+After editing points, Lot Of Points draws the previous classes until it reloads the points. `view_capture_is_complete` does not indicate whether the drawn tiles contain edits that are still waiting to be reloaded.
+
+#### File and pending captures
+
+`png_file_path` is an absolute UTF-8 path, with a drive or a network share, and with the `.png` extension in upper or lower case. The folder must exist. Lot Of Points replaces an existing file after writing the whole image and leaves it unchanged if the request completes with `LOP_FAILED`.
+
+Each command can have at most 4 captures pending, counted from the call until Lot Of Points delivers the response. Each capture request completes separately. To save a sequence of images, submit each capture request after the previous capture request has completed.
+
+#### Failures and cancellation
+
+The request completes with `LOP_FAILED`, and the reason appears in **Output**, in these cases:
+
+- The command already has 4 pending captures. The reason for this limit is written only once until the command has fewer than 4 pending captures.
+- No document is open, or another document replaces the open one while the command keeps running.
+- The view is shown in a virtual reality headset or in side-by-side glasses.
+- No frame completes the capture within 5 seconds after the `maximum_wait_seconds` timeout expires, measured from the call to `request_view_capture`.
+- The file cannot be written.
+
+If the command finishes before the capture request completes, the request completes with `LOP_CANCELLED` and Lot Of Points discards the capture, unless it has already written the file. Lot Of Points finishes the running commands before it closes the document or removes a cloud from it, so those two actions cancel the request.
+
+The function returns 0, without starting the request and without writing a message, if an argument is not valid.
+
+`request_view_capture` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version.
 ### Other command functions
 
 | Group | Functions |
@@ -344,7 +387,7 @@ Cancellation returns `LOP_CANCELLED` and discards the results of that call. An e
 
 Use `log_error` when the operation requested by the user has not been completed. Use `log` for results, progress, cancellations and operations completed with limitations.
 
-`lop_command_host`, `lop_task_host` (background tasks), `lop_tile_host` (tiles) and `lop_extension_host` (cloud notices) declare `log_error` as the last field, with this signature:
+`lop_command_host`, `lop_task_host` (background tasks), `lop_tile_host` (tiles) and `lop_extension_host` (cloud notices) declare `log_error`, with this signature:
 
 ```c
 void (*log_error)(void* context, char const* message);

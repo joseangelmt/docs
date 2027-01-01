@@ -190,10 +190,70 @@ terminado. La respuesta llega en `LOP_EVENT_REQUEST_COMPLETED`, con `result` igu
 | `show_dialog(context, dialog_id)`, `show_dialog_with_acceptance_check(context, dialog_id)` | `accepted` |
 | `request_original_to_world_transform_change(context, cloud_id, original_to_world_transform, crs_wkt)` | `accepted`; si cambia alguna transformación, el comando termina. |
 | `request_camera_animation(context, pose)` | La cámara ha llegado a la posición pedida. |
+| `request_view_capture(context, png_file_path, maximum_wait_seconds)` | `view_capture_is_complete`; el archivo PNG (*Portable Network Graphics*) está escrito. |
 
 Un comando tiene como máximo una petición pendiente entre `request_point`, `request_cloud_point` y `request_geometry`:
 una segunda se completa con `LOP_FAILED`. `cancel_point_or_geometry_request` cancela la pendiente sin terminar el comando.
 
+### Capturar la vista
+
+```c
+uint64_t request_view_capture(void* context, char const* png_file_path, double maximum_wait_seconds);
+```
+
+La petición, de tipo `LOP_REQUEST_VIEW_CAPTURE`, escribe en `png_file_path` una imagen PNG opaca de la vista 3D. La
+imagen tiene el tamaño de la vista en píxeles físicos y contiene todo lo que Lot Of Points dibuja en ella: nubes, fondo,
+foto esférica, ortofotos, modelos, vectores, mediciones y geometrías temporales. Los paneles no aparecen.
+
+#### Momento de la captura
+
+Lot Of Points captura el primer fotograma, dibujado después de la llamada, en el que los puntos necesarios y la foto
+esférica solicitada han terminado de cargarse o ya no se pueden cargar. Si antes transcurren `maximum_wait_seconds`
+segundos (de 0 a 60, ambos incluidos), captura el fotograma siguiente. Un `set_camera_pose` anterior a la llamada se
+aplica al fotograma capturado. Mientras se abre un documento, la captura espera a que Lot Of Points coloque la cámara de
+ese documento.
+
+#### Resultado
+
+`view_capture_is_complete` solo es válido en `LOP_EVENT_REQUEST_COMPLETED` con `result` igual a `LOP_OK`:
+
+- Es distinto de 0 si los puntos necesarios y la foto esférica solicitada habían terminado de cargarse.
+- Es 0 si alguno de esos datos seguía cargándose al vencer la espera, si no se pudo leer parte de los puntos de una nube
+  visible o si no se pudo descargar la foto esférica. El archivo se escribe igualmente.
+
+Después de editar puntos, Lot Of Points dibuja las clases anteriores hasta que recarga los puntos.
+`view_capture_is_complete` no indica si las teselas dibujadas contienen ediciones pendientes de recargar.
+
+#### Archivo y capturas pendientes
+
+`png_file_path` es una ruta absoluta en UTF-8, con unidad de disco o recurso compartido de red, y con la extensión
+`.png` en mayúsculas o minúsculas. La carpeta tiene que existir. Lot Of Points sustituye un archivo existente después de
+escribir la imagen completa y lo deja sin cambios si la petición termina con `LOP_FAILED`.
+
+Cada comando puede tener como máximo 4 capturas pendientes, contadas desde la llamada hasta que Lot Of Points entrega la
+respuesta. Cada petición de captura se completa por separado. Para guardar una secuencia de imágenes, solicita cada
+captura cuando se haya completado la petición de captura anterior.
+
+#### Fallos y cancelación
+
+La petición termina con `LOP_FAILED`, y el motivo aparece en **Salida**, en estos casos:
+
+- El comando ya tiene 4 capturas pendientes. El motivo de este límite se escribe una sola vez hasta que el comando tiene
+  menos de 4 capturas pendientes.
+- No hay un documento abierto, u otro documento sustituye al abierto mientras el comando sigue en marcha.
+- La vista se muestra en un casco de realidad virtual o en gafas lado a lado.
+- Ningún fotograma completa la captura durante los 5 segundos posteriores al vencimiento del plazo de
+  `maximum_wait_seconds`, contado desde la llamada a `request_view_capture`.
+- El archivo no se puede escribir.
+
+Si el comando termina antes de que se complete la petición de captura, la petición se completa con `LOP_CANCELLED` y
+Lot Of Points descarta la captura, salvo que ya haya escrito el archivo. Lot Of Points finaliza los comandos en marcha antes de cerrar el documento o de quitar una
+nube del documento, por lo que esas dos acciones cancelan la petición.
+
+La función devuelve 0, sin iniciar la petición y sin escribir ningún mensaje, si un argumento no es válido.
+
+`request_view_capture` existe desde el SDK 0.11, incluido en Lot Of Points 1.0.35: al
+[publicar la extensión](../publicar-en-la-tienda.md#publicar-una-versión), declara 1.0.35 como versión mínima de Lot Of Points.
 ### Otras funciones del comando
 
 | Grupo | Funciones |
@@ -431,7 +491,7 @@ Usa `log_error` cuando la operación que ha pedido el usuario no se ha completad
 avances, cancelaciones y operaciones completadas con limitaciones.
 
 `lop_command_host`, `lop_task_host` (tareas en segundo plano), `lop_tile_host` (teselas) y
-`lop_extension_host` (avisos de nube) declaran `log_error` como último campo, con esta firma:
+`lop_extension_host` (avisos de nube) declaran `log_error`, con esta firma:
 
 ```c
 void (*log_error)(void* context, char const* message);

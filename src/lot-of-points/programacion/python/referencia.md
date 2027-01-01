@@ -306,6 +306,7 @@ El comando recibe otros eventos mientras espera la respuesta.
 | `ask_crs(prompt, initial_crs_wkt="")` | Sistema de referencia en WKT (*Well-Known Text*). |
 | `show_dialog(dialog_id, check_acceptance=None)` | `True` si el usuario pulsa el botón principal. |
 | `ask_original_to_world_transform_change(cloud_id, original_to_world_transform, crs_wkt="")`, `animate_camera(pose)` | `True` si el usuario acepta el cambio o la cámara llega a la posición. |
+| `capture_view(png_file_path, maximum_wait_seconds=10)` | `True` si los puntos necesarios y la foto esférica solicitada habían terminado de cargarse; `False` si la imagen se ha guardado sin que se cumpla esa condición. |
 
 | Método | Resultado y condiciones |
 |---|---|
@@ -323,6 +324,23 @@ El comando recibe otros eventos mientras espera la respuesta.
 banner y las carpetas de datos de la extensión, como `show_temporary_geometries`, `show_panel`, `set_camera_pose`,
 `show_banner` y `get_extension_data_directory_path`.
 
+`capture_view` escribe en `png_file_path` una imagen PNG (*Portable Network Graphics*) de la vista 3D, sin los paneles.
+Espera a que se carguen los puntos y la foto esférica como máximo `maximum_wait_seconds` segundos (de 0 a 60, ambos
+incluidos). [Capturar la vista](../c-cpp/referencia.md#capturar-la-vista), en la referencia de C, describe el contenido de
+la imagen, el momento de la captura, el resultado, las condiciones de fallo y el efecto de las ediciones pendientes de
+recargar. En Python:
+
+- `png_file_path` es un `str` o un objeto de ruta con una ruta absoluta terminada en `.png`, en una carpeta existente.
+- La petición devuelve `None` si el comando termina antes de que se complete la petición de captura, por ejemplo porque
+  se cierra el documento o se quita una nube.
+- La petición lanza `lop.RequestFailed` si falla, y el motivo aparece en **Salida**. Cada comando puede tener como máximo
+  4 capturas pendientes: para guardar una secuencia, espera cada petición con `await` antes de iniciar la siguiente.
+- `capture_view` lanza `TypeError` o `ValueError` al llamarlo, antes de esperar la petición, si un argumento no es válido,
+  como una ruta con sustitutos (*surrogates*, de `0xD800` a `0xDFFF`) sueltos.
+
+`capture_view` existe desde el SDK 0.11, incluido en Lot Of Points 1.0.35: al
+[publicar la extensión](../publicar-en-la-tienda.md#publicar-una-versión), declara 1.0.35 como versión mínima de Lot Of Points.
+El ejemplo [Comando que guarda imágenes de la vista](ejemplos.md#comando-que-guarda-imágenes-de-la-vista) usa este método.
 Usa `log_error` cuando la operación que ha pedido el usuario no se ha completado. Usa `log` para resultados,
 avances, cancelaciones y operaciones completadas con limitaciones.
 Los anfitriones de las tareas en segundo plano, de las teselas y de los avisos de nube también tienen

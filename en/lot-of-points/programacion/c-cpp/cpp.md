@@ -1,6 +1,6 @@
 # C++
 <!-- id: lot-of-points-sdk-cpp -->
-<!-- origen: aae3ec08d3d1170d5b8944e0a486e3a1e77356cc -->
+<!-- origen: 0857020311bb713c2701f3f2c02cff561c126469 -->
 
 The `lop/sdk.hpp` header provides C++20 classes over `lop_sdk.h`, the C interface of the software development kit (SDK). A command is a class derived from `lop::Command`. The dynamic-link library (DLL) declares each command with `lop::declare` and exports the declarations with `LOP_SDK_EXTENSION`. Lot Of Points creates a command object each time the user launches it.
 
@@ -118,11 +118,21 @@ With `.cancels_previous = true`, launching the command first finishes the runnin
 | `clouds()` | `std::optional<std::vector<lop::Cloud>>` with the data of [lop_cloud](referencia.md#lop_cloud-and-clouds). |
 | `ask_file`, `ask_save_file_path`, `ask_crs` | The file path or the reference system chosen by the user. |
 | `show_dialog`, `animate_camera`, `ask_original_to_world_transform_change` | The result of the dialog box, of the animation or of the transformation change. |
+| `capture_view(png_file_path, maximum_wait_seconds = 10.0)` | `std::optional<bool>`: `true` if the required points and the requested spherical photo had finished loading; `false` if the image has been saved without meeting that condition. |
 
 The response is `std::nullopt` if the user cancels the request or the command finishes before the request completes. If the request fails, the coroutine receives the `lop::RequestFailed` exception. The acceptance function of `ask_cloud_point` receives the points of all open clouds, including hidden ones, within 0.05 cloud units of the clicked point, nearest first.
 
 The command host can only be used from the interface thread. A command has at most one pending request for a point, a cloud point or a geometry.
 
+`capture_view` saves the 3D view to a PNG file. This fragment of `on_start` writes an image and waits at most 30 seconds for the points and the spherical photo to load:
+
+```cpp
+auto const points_and_spherical_photo_loaded = co_await host().capture_view("C:\\informe\\frontal.png", 30.0);
+if (points_and_spherical_photo_loaded && !*points_and_spherical_photo_loaded)
+    host().log("La imagen se ha guardado sin todos los puntos o sin la foto esférica.");
+```
+
+The `C:\informe` folder must exist. The path is in UTF-8: on Windows, `std::filesystem::path::string()` returns the path in the active code page and `u8string()` returns it in UTF-8. If the path is not UTF-8 or another argument is not valid, `capture_view` throws `std::invalid_argument`. If the request fails, the coroutine receives `lop::RequestFailed`. [Capture the view](referencia.md#capture-the-view) describes the image contents, the limit of 4 pending captures per command and the failure conditions. `capture_view` is available from Lot Of Points 1.0.35.
 ## Background tasks
 
 `run_in_background(name, work)` runs `work` on a Lot Of Points thread and returns without waiting. The function receives a `lop::TaskHost`, whose functions can wait for data to load. The **Background tasks** pane shows the name, the state (`report_state`) and the progress (`report_progress` or the tile progress), and lets the user cancel the task, which must check `cancelled()`.

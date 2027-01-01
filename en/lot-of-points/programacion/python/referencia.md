@@ -1,6 +1,6 @@
 # lop module reference
 <!-- id: lot-of-points-python-referencia -->
-<!-- origen: 4c6ee6f49ee50f057ef04da1087800a3b314d6c0 -->
+<!-- origen: 1280f97d18310f8decb37c0a50112d4f84aae2f6 -->
 
 The `lop` module provides the Python application programming interface (API) for the viewer and software development kit (SDK) commands. A script imports it with:
 
@@ -267,6 +267,7 @@ The program supplies the host in `self.host`. None of its methods waits. Request
 | `ask_crs(prompt, initial_crs_wkt="")` | Reference system in WKT (*Well-Known Text*). |
 | `show_dialog(dialog_id, check_acceptance=None)` | `True` if the user presses the primary button. |
 | `ask_original_to_world_transform_change(cloud_id, original_to_world_transform, crs_wkt="")`, `animate_camera(pose)` | `True` if the user accepts the change or the camera reaches the position. |
+| `capture_view(png_file_path, maximum_wait_seconds=10)` | `True` if the required points and the requested spherical photo had finished loading; `False` if the image has been saved without meeting that condition. |
 
 | Method | Result and conditions |
 |---|---|
@@ -282,6 +283,14 @@ The program supplies the host in `self.host`. None of its methods waits. Request
 
 `lop.Host` also offers methods for temporary geometries, panes and dialog boxes, the camera, the banner and the extension data folders, such as `show_temporary_geometries`, `show_panel`, `set_camera_pose`, `show_banner` and `get_extension_data_directory_path`.
 
+`capture_view` writes to `png_file_path` a PNG (*Portable Network Graphics*) image of the 3D view, without the panes. It waits for the points and the spherical photo to load at most `maximum_wait_seconds` seconds (from 0 to 60, both included). [Capture the view](../c-cpp/referencia.md#capture-the-view), in the C reference, describes the image contents, when the view is captured, the result, the failure conditions and the effect of edits waiting to be reloaded. In Python:
+
+- `png_file_path` is a `str` or a path object with an absolute path ending in `.png`, in an existing folder.
+- The request returns `None` if the command finishes before the capture request completes, for example because the document is closed or a cloud is removed.
+- The request raises `lop.RequestFailed` if it fails, and the reason appears in **Output**. Each command can have at most 4 captures pending: to save a sequence, `await` each request before starting the next one.
+- `capture_view` raises `TypeError` or `ValueError` when it is called, before the request is awaited, if an argument is not valid, such as a path with lone surrogates (`0xD800` to `0xDFFF`).
+
+`capture_view` is available from SDK 0.11, included in Lot Of Points 1.0.35: when you [publish the extension](../publicar-en-la-tienda.md#publish-a-version), declare 1.0.35 as the minimum Lot Of Points version. The [Command saving images of the view](ejemplos.md#command-saving-images-of-the-view) example uses this method.
 Use `log_error` when the operation requested by the user has not been completed. Use `log` for results, progress, cancellations and operations completed with limitations. The background task, tile and cloud notice hosts also have `log_error(message)`.
 
 Lot Of Points writes as an error the traceback of an exception that the extension does not catch in a command, a background task, a tile or a cloud notice. If the user has cancelled the task, the program writes the tracebacks of the task and its tiles as information, and the tab of the **Output** pane does not flash red.

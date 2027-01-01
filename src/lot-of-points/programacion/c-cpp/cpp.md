@@ -126,6 +126,7 @@ bloquear la interfaz, y Lot Of Points la reanuda cuando tiene la respuesta.
 | `clouds()` | `std::optional<std::vector<lop::Cloud>>` con los datos de [lop_cloud](referencia.md#lop_cloud-y-clouds). |
 | `ask_file`, `ask_save_file_path`, `ask_crs` | La ruta del archivo o el sistema de referencia que elige el usuario. |
 | `show_dialog`, `animate_camera`, `ask_original_to_world_transform_change` | El resultado del cuadro de diálogo, de la animación o del cambio de transformación. |
+| `capture_view(png_file_path, maximum_wait_seconds = 10.0)` | `std::optional<bool>`: `true` si los puntos necesarios y la foto esférica solicitada habían terminado de cargarse; `false` si la imagen se ha guardado sin que se cumpla esa condición. |
 
 La respuesta es `std::nullopt` si el usuario cancela la petición o el comando termina antes de que se complete la
 petición. Si la petición falla, la corrutina recibe la excepción `lop::RequestFailed`. La función de aceptación de
@@ -135,6 +136,20 @@ incluidas las ocultas, que estén a 0,05 unidades de la nube o menos del punto p
 El anfitrión del comando solo se puede usar desde el hilo de la interfaz. Un comando tiene como máximo una petición
 pendiente de punto, de punto de nube o de geometría.
 
+`capture_view` guarda la vista 3D en un archivo PNG. Este fragmento de `on_start` escribe una imagen y espera como máximo
+30 segundos a que se carguen los puntos y la foto esférica:
+
+```cpp
+auto const points_and_spherical_photo_loaded = co_await host().capture_view("C:\\informe\\frontal.png", 30.0);
+if (points_and_spherical_photo_loaded && !*points_and_spherical_photo_loaded)
+    host().log("La imagen se ha guardado sin todos los puntos o sin la foto esférica.");
+```
+
+La carpeta `C:\informe` tiene que existir. La ruta va en UTF-8: en Windows, `std::filesystem::path::string()` devuelve la
+ruta en la página de códigos activa y `u8string()` la devuelve en UTF-8. Si la ruta no es UTF-8 u otro argumento no es
+válido, `capture_view` lanza `std::invalid_argument`. Si la petición falla, la corrutina recibe `lop::RequestFailed`. El
+contenido de la imagen, el límite de 4 capturas pendientes por comando y las condiciones de fallo están en
+[Capturar la vista](referencia.md#capturar-la-vista). `capture_view` existe desde Lot Of Points 1.0.35.
 ## Tareas en segundo plano
 
 `run_in_background(name, work)` ejecuta `work` en un hilo de Lot Of Points y retorna sin esperar. La función recibe un
