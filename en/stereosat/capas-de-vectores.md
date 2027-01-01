@@ -1,6 +1,6 @@
 # Vector layers
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat draws the geometries of a GeoPackage (`.gpkg` file) over the stereo pair. StereoSat does not
 modify the file. In the [“Layers” panel](panel-capas.md), each file is a node in a tree and each geometry
@@ -114,7 +114,7 @@ The files appear below the images and above the DSMs, in the order they were loa
 | Checkbox (“Show or hide the checked layers in this file”) | Shows or hides the file's checked layers in the image. Does not change the layer checkboxes |
 | Name | File name. Hover over the name to see the file path |
 | Status | Number of checked layers and, if any visible layer cannot be drawn, the reason or the number of layers with warnings |
-| Circle | Progress of the computation of the file's visible layers. Appears only during computation |
+| Circle | Progress of the computation of the file's visible layers. Spins while progress is at 0% and fills from 1% onwards. Disappears when computation is complete |
 | “×” (“Remove file”) | Removes the file from the panel; does not delete it from disk |
 | Context menu: “Zoom extents” | Fits the view to the file's visible layers that are computed and have some part inside the pair |
 | Context menu: “Show all layers of this file” | Selects the checkboxes of all the file's layers and the file checkbox |
@@ -134,7 +134,7 @@ the list is drawn on top of the others.
 | Color square (“Layer color”) | Opens the color picker |
 | Name | Name of the GeoPackage table. Hover over the name to see the file path, the CRS, the number of features, and the number of vertices without height. If StereoSat chose among several datum (geodetic reference system) transformations, the chosen one is also shown |
 | Status | Number of features, CRS, height type, and, if the layer is not drawn, the reason |
-| Circle | Progress of reading or computing the layer. Appears only while StereoSat reads or computes it |
+| Circle | Spins while reading or computation of the layer is pending or StereoSat is reading it, and fills as computation progresses. Disappears when StereoSat finishes computing the layer. An unchecked layer with pending reading or computation has no circle |
 | “×” (“Remove layer”) | Removes the layer; does not delete the file |
 | Context menu: “Zoom to layer” | Fits the view to the layer; enabled when the layer is computed and has some part inside the pair |
 | Context menu: “Go to the first geometry in this layer” | Places the cursor on the first geometry of the layer, in file order, that StereoSat draws inside both images of the pair. Does not change the scale |

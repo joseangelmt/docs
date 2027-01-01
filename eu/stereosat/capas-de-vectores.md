@@ -1,6 +1,6 @@
 # Geruza bektorialak
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat-ek GeoPackage bateko (`.gpkg` fitxategia) geometriak marrazten ditu bikote estereoskopikoaren gainean. StereoSat-ek
 ez du fitxategia aldatzen. [«Geruzak» panelean](panel-capas.md), fitxategi bakoitza zuhaitz bateko nodo bat da, eta fitxategiko
@@ -113,7 +113,7 @@ Fitxategiak irudien azpian eta GEDen gainean agertzen dira, kargatu diren ordena
 | Kontrol-laukia («Erakutsi edo ezkutatu fitxategi honetako markatutako geruzak») | Fitxategiko markatutako geruzak irudian erakutsi edo ezkutatzen ditu. Ez ditu geruzen kontrol-laukiak aldatzen |
 | Izena | Fitxategiaren izena. Erakuslea izenaren gainean gelditzean, StereoSat-ek fitxategiaren bidea erakusten du |
 | Egoera | Markatutako geruza kopurua eta, ikusgai dagoen geruzaren bat ezin bada marraztu, arrazoia edo abisuak dituzten geruzen kopurua |
-| Zirkulua | Fitxategiko ikusgai dauden geruzen kalkuluaren aurrerapena. Kalkulatzen ari den bitartean bakarrik agertzen da |
+| Zirkulua | Fitxategiko ikusgai dauden geruzen kalkuluaren aurrerapena. Biraka dabil aurrerapena % 0 den bitartean, eta % 1etik aurrera betetzen da. Kalkulua amaitzean desagertzen da |
 | «×» («Kendu fitxategia») | Fitxategia paneletik kentzen du; ez du diskotik ezabatzen |
 | Laster-menua: «Zoom hedadura» | Ikuspegia fitxategiko ikusgai dauden geruzen artean kalkulatuta dauden eta zatiren bat bikotearen barruan dutenetara egokitzen du |
 | Laster-menua: «Erakutsi fitxategi honetako geruza guztiak» | Fitxategiko geruza guztiak eta fitxategiaren kontrol-laukia markatzen ditu |
@@ -133,7 +133,7 @@ gainerakoen gainean marrazten da.
 | Kolore-koadroa («Geruzaren kolorea») | Kolore-hautatzailea irekitzen du |
 | Izena | GeoPackage-ko taularen izena. Erakuslea izenaren gainean gelditzean, fitxategiaren bidea, KESa, entitate kopurua eta altuerarik gabeko erpin kopurua erakusten ditu. StereoSat-ek hainbat datum-eraldaketaren artean aukeratu badu (erreferentzia-sistema geodesikoa), aukeratutakoa ere erakusten du |
 | Egoera | Entitate kopurua, KESa, altuera mota eta, geruza marrazten ez bada, arrazoia |
-| Zirkulua | Geruzaren irakurketaren edo kalkuluaren aurrerapena. StereoSat-ek geruza irakurtzen edo kalkulatzen duen bitartean bakarrik agertzen da |
+| Zirkulua | Biraka dabil geruzaren irakurketa edo kalkulua egiteke dagoen bitartean edo StereoSat-ek geruza irakurtzen duen bitartean, eta kalkuluak aurrera egin ahala betetzen da. StereoSat-ek geruza kalkulatzen amaitzean desagertzen da. Markatu gabeko geruza batek ez du zirkulurik haren irakurketa edo kalkulua egiteke dagoen bitartean |
 | «×» («Kendu geruza») | Geruza kentzen du; ez du fitxategia ezabatzen |
 | Laster-menua: «Zoom geruzara» | Ikuspegia geruzara egokitzen du; gaituta dago geruza kalkulatuta badago eta zatiren bat bikotearen barruan badu |
 | Laster-menua: «Joan geruza honetako lehen geometriara» | StereoSat-ek bikoteko bi irudien barruan marrazten dituen geruzako geometrien artean, fitxategiko ordenaren arabera lehenengoa den horretan jartzen du kurtsorea. Ez du eskala aldatzen |

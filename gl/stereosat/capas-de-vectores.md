@@ -1,6 +1,6 @@
 # Capas de vectores
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat debuxa sobre a parella estereoscópica as xeometrías dun GeoPackage (ficheiro `.gpkg`). StereoSat
 non modifica o ficheiro. No [panel «Capas»](panel-capas.md), cada ficheiro é un nodo dunha árbore e cada táboa
@@ -113,7 +113,7 @@ Os ficheiros aparecen debaixo das imaxes e enriba dos MDS, na orde de carga.
 | Caixa de verificación («Mostrar ou ocultar as capas marcadas deste ficheiro») | Mostra ou oculta na imaxe as capas marcadas do ficheiro. Non cambia as caixas de verificación das capas |
 | Nome | Nome do ficheiro. Ao deter o punteiro sobre o nome, StereoSat mostra a ruta do ficheiro |
 | Estado | Número de capas marcadas e, se algunha capa visible non se pode debuxar, o motivo ou o número de capas con avisos |
-| Círculo | Progreso do cálculo das capas visibles do ficheiro. Só aparece durante o cálculo |
+| Círculo | Progreso do cálculo das capas visibles do ficheiro. Xira mentres o progreso é do 0 % e énchese a partir do 1 %. Desaparece cando remata o cálculo |
 | «×» («Quitar o ficheiro») | Quita o ficheiro do panel; non o borra do disco |
 | Menú contextual: «Zoom extensión» | Axusta a vista ás capas visibles do ficheiro que están calculadas e teñen algunha parte dentro da parella |
 | Menú contextual: «Mostrar todas as capas deste ficheiro» | Marca todas as capas do ficheiro e a caixa de verificación do ficheiro |
@@ -133,7 +133,7 @@ enriba das demais.
 | Cadro de cor («Cor da capa») | Abre o selector de cor |
 | Nome | Nome da táboa do GeoPackage. Ao deter o punteiro sobre o nome, mostra a ruta do ficheiro, o SRC, o número de entidades e o de vértices sen altura. Se StereoSat escolleu entre varias transformacións de datum (sistema xeodésico de referencia), mostra tamén a escollida |
 | Estado | Número de entidades, SRC, tipo de alturas e, se a capa non se debuxa, o motivo |
-| Círculo | Progreso da lectura ou do cálculo da capa. Só aparece mentres StereoSat a le ou a calcula |
+| Círculo | Xira mentres a capa está pendente de lectura ou de cálculo ou StereoSat a le, e énchese co progreso do cálculo. Desaparece cando StereoSat remata de calcular a capa. Unha capa desmarcada pendente de lectura ou de cálculo non ten círculo |
 | «×» («Quitar a capa») | Quita a capa; non borra o ficheiro |
 | Menú contextual: «Zoom á capa» | Axusta a vista á capa; está activada cando a capa está calculada e ten algunha parte dentro da parella |
 | Menú contextual: «Ir á primeira xeometría desta capa» | Coloca o cursor na primeira xeometría da capa, na orde do ficheiro, que StereoSat debuxa dentro das dúas imaxes da parella. Non cambia a escala |

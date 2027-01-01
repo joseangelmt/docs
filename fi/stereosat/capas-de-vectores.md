@@ -1,6 +1,6 @@
 # Vektoritasot
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat piirtää GeoPackage-tiedoston (`.gpkg`) geometriat stereokuvaparin päälle. StereoSat
 ei muuta tiedostoa. [Paneelissa ”Tasot”](panel-capas.md) jokainen tiedosto on puun solmu ja tiedoston jokainen
@@ -113,7 +113,7 @@ Tiedostot näkyvät kuvien alapuolella ja DSM:ien yläpuolella latausjärjestyks
 | Valintaruutu (”Näytä tai piilota tämän tiedoston valitut tasot”) | Näyttää tai piilottaa kuvassa tiedoston valitut tasot. Ei muuta tasojen valintaruutuja |
 | Nimi | Tiedoston nimi. Kun osoitin pysäytetään nimen kohdalle, näkyviin tulee tiedoston polku |
 | Tila | Valittujen tasojen määrä ja, jos jotakin näkyvää tasoa ei voi piirtää, syy tai varoituksia sisältävien tasojen määrä |
-| Ympyrä | Tiedoston näkyvien tasojen laskennan edistyminen. Näkyy vain laskennan aikana |
+| Ympyrä | Tiedoston näkyvien tasojen laskennan edistyminen. Pyörii, kun edistyminen on 0 %, ja alkaa täyttyä 1 %:sta alkaen. Katoaa, kun laskenta valmistuu |
 | ”×” (”Poista tiedosto”) | Poistaa tiedoston paneelista; ei poista sitä levyltä |
 | Pikavalikko: ”Näytä koko tiedosto” | Sovittaa näkymän tiedoston näkyviin tasoihin, jotka on laskettu ja joista jokin osa on kuvaparin alueella |
 | Pikavalikko: ”Näytä tämän tiedoston kaikki tasot” | Merkitsee tiedoston kaikkien tasojen valintaruudut ja tiedoston valintaruudun |
@@ -133,7 +133,7 @@ piirretään muiden päälle.
 | Väriruutu (”Tason väri”) | Avaa värinvalitsimen |
 | Nimi | GeoPackage-tiedoston taulun nimi. Kun osoitin pysäytetään nimen kohdalle, näkyviin tulevat tiedoston polku, koordinaattijärjestelmä, kohteiden määrä ja ilman korkeutta olevien taitepisteiden määrä. Jos StereoSat on valinnut yhden useista datummuunnoksista (geodeettisen vertausjärjestelmän muunnoksista), myös valittu muunnos näkyy |
 | Tila | Kohteiden määrä, koordinaattijärjestelmä, korkeuksien tyyppi ja, jos tasoa ei piirretä, syy siihen |
-| Ympyrä | Tason lukemisen tai laskennan edistyminen. Näkyy vain, kun StereoSat lukee tai laskee tasoa |
+| Ympyrä | Pyörii, kun tason lukeminen tai laskenta on vielä aloittamatta tai StereoSat lukee tasoa, ja täyttyy laskennan edetessä. Katoaa, kun StereoSat saa tason laskennan valmiiksi. Valitsemattomalla tasolla ei ole ympyrää, kun sen lukeminen tai laskenta on vielä aloittamatta |
 | ”×” (”Poista taso”) | Poistaa tason; ei poista tiedostoa |
 | Pikavalikko: ”Näytä koko taso” | Sovittaa näkymän tasoon; käytettävissä, kun taso on laskettu ja jokin osa siitä on kuvaparin alueella |
 | Pikavalikko: ”Siirry tämän tason ensimmäiseen geometriaan” | Siirtää kohdistimen tiedoston järjestyksessä tason ensimmäiseen geometriaan, jonka StereoSat piirtää kuvaparin kummankin kuvan sisälle. Ei muuta mittakaavaa |

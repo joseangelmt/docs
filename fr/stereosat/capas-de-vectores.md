@@ -1,6 +1,6 @@
 # Couches vectorielles
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat dessine sur la paire stéréoscopique les géométries d'un GeoPackage (fichier `.gpkg`). StereoSat
 ne modifie pas le fichier. Dans le [panneau « Couches »](panel-capas.md), chaque fichier est un nœud d'une arborescence et chaque table
@@ -112,7 +112,7 @@ Les fichiers apparaissent sous les images et au-dessus des MNS, dans l'ordre de 
 | Case à cocher (« Afficher ou masquer les couches cochées de ce fichier ») | Affiche ou masque sur l'image les couches cochées du fichier. Ne modifie pas les cases des couches |
 | Nom | Nom du fichier. Lorsque vous laissez le pointeur sur le nom, StereoSat affiche le chemin du fichier |
 | État | Nombre de couches cochées et, si une couche visible ne peut pas être dessinée, la raison ou le nombre de couches avec avertissements |
-| Cercle | Progression du calcul des couches visibles du fichier. Apparaît uniquement pendant le calcul |
+| Cercle | Progression du calcul des couches visibles du fichier. Tourne tant que la progression est à 0 % et se remplit à partir de 1 %. Disparaît lorsque le calcul est terminé |
 | « × » (« Retirer le fichier ») | Retire le fichier du panneau ; ne le supprime pas du disque |
 | Menu contextuel : « Zoom étendu » | Ajuste la vue aux couches visibles du fichier qui sont calculées et dont une partie au moins se trouve dans la paire |
 | Menu contextuel : « Afficher toutes les couches de ce fichier » | Coche toutes les couches du fichier ainsi que la case du fichier |
@@ -132,7 +132,7 @@ au-dessus des autres.
 | Case de couleur (« Couleur de la couche ») | Ouvre le sélecteur de couleur |
 | Nom | Nom de la table du GeoPackage. Lorsque vous laissez le pointeur sur le nom, StereoSat affiche le chemin du fichier, le SRC, le nombre d'entités et celui des sommets sans hauteur. Si StereoSat a choisi entre plusieurs transformations de datum (système géodésique de référence), il affiche aussi celle retenue |
 | État | Nombre d'entités, SRC, type de hauteurs et, si la couche n'est pas dessinée, la raison |
-| Cercle | Progression de la lecture ou du calcul de la couche. Apparaît uniquement pendant que StereoSat la lit ou la calcule |
+| Cercle | Tourne tant que la lecture ou le calcul de la couche est en attente ou que StereoSat la lit, et se remplit à mesure que le calcul progresse. Disparaît lorsque StereoSat termine le calcul de la couche. Une couche décochée dont la lecture ou le calcul est en attente n'a pas de cercle |
 | « × » (« Retirer la couche ») | Retire la couche ; ne supprime pas le fichier |
 | Menu contextuel : « Zoom sur la couche » | Ajuste la vue à la couche ; cette entrée est activée lorsque la couche est calculée et qu'une partie au moins se trouve dans la paire |
 | Menu contextuel : « Aller à la première géométrie de cette couche » | Place le curseur sur la première géométrie de la couche, dans l'ordre du fichier, que StereoSat dessine à l'intérieur des deux images de la paire. Ne modifie pas l'échelle |

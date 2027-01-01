@@ -1,6 +1,6 @@
 # Vektorlager
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat ritar geometrierna i ett GeoPackage (en `.gpkg`-fil) ovanpå stereoparet. StereoSat
 ändrar inte filen. I [panelen ”Lager”](panel-capas.md) är varje fil en nod i ett träd och varje geometritabell
@@ -113,7 +113,7 @@ Filerna visas under bilderna och ovanför de digitala ytmodellerna i den ordning
 | Kryssruta (”Visa eller dölj de ikryssade lagren i denna fil”) | Visar eller döljer filens markerade lager i bilden. Ändrar inte lagrens kryssrutor |
 | Namn | Filens namn. När du håller pekaren över namnet visar StereoSat filens sökväg |
 | Status | Antal markerade lager och, om något synligt lager inte kan ritas, orsaken eller antalet lager med varningar |
-| Cirkel | Beräkningsförloppet för filens synliga lager. Visas bara under beräkningen |
+| Cirkel | Beräkningsförloppet för filens synliga lager. Snurrar så länge förloppet är på 0 % och fylls från 1 %. Försvinner när beräkningen är klar |
 | ”×” (”Ta bort filen”) | Tar bort filen från panelen; filen raderas inte från disken |
 | Snabbmeny: ”Visa hela filen” | Anpassar vyn till filens synliga lager som är beräknade och har någon del inom stereoparet |
 | Snabbmeny: ”Visa alla lager från denna fil” | Markerar kryssrutorna för alla lager i filen och filens kryssruta |
@@ -133,7 +133,7 @@ ovanpå de övriga.
 | Färgruta (”Lagerfärg”) | Öppnar färgväljaren |
 | Namn | Namnet på tabellen i GeoPackage-filen. När du håller pekaren över namnet visas filens sökväg, CRS, antalet objekt och antalet brytpunkter utan höjd. Om StereoSat har valt mellan flera datumtransformationer (transformationer mellan geodetiska referenssystem) visas också den valda transformationen |
 | Status | Antal objekt, CRS, typ av höjder och, om lagret inte ritas, orsaken |
-| Cirkel | Förloppet för inläsningen eller beräkningen av lagret. Visas bara medan StereoSat läser in eller beräknar lagret |
+| Cirkel | Snurrar medan inläsningen eller beräkningen av lagret ännu inte har påbörjats eller StereoSat läser in det, och fylls allteftersom beräkningen fortskrider. Försvinner när StereoSat har beräknat lagret färdigt. Ett avmarkerat lager vars inläsning eller beräkning ännu inte har påbörjats har ingen cirkel |
 | ”×” (”Ta bort lagret”) | Tar bort lagret; filen raderas inte |
 | Snabbmeny: ”Visa hela lagret” | Anpassar vyn till lagret; är tillgängligt när lagret är beräknat och någon del av det ligger inom stereoparet |
 | Snabbmeny: ”Gå till den första geometrin i detta lager” | Placerar markören på den första geometrin i lagret, i filens ordning, som StereoSat ritar inom båda bilderna i stereoparet. Ändrar inte skalan |

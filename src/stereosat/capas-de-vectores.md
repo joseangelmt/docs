@@ -112,7 +112,7 @@ Los ficheros aparecen debajo de las imágenes y encima de los MDS, en el orden d
 | Casilla («Mostrar u ocultar las capas marcadas de este fichero») | Muestra u oculta en la imagen las capas marcadas del fichero. No cambia las casillas de las capas |
 | Nombre | Nombre del fichero. Al detener el puntero sobre el nombre, StereoSat muestra la ruta del fichero |
 | Estado | Número de capas marcadas y, si alguna capa visible no se puede dibujar, el motivo o el número de capas con avisos |
-| Círculo | Avance del cálculo de las capas visibles del fichero. Solo aparece durante el cálculo |
+| Círculo | Avance del cálculo de las capas visibles del fichero. Gira mientras el avance es del 0 % y se llena desde el 1 %. Desaparece cuando termina el cálculo |
 | «×» («Quitar el fichero») | Quita el fichero del panel; no lo borra del disco |
 | Menú contextual: «Zoom extendido» | Ajusta la vista a las capas visibles del fichero que están calculadas y tienen alguna parte dentro del par |
 | Menú contextual: «Mostrar todas las capas de este fichero» | Marca todas las capas del fichero y la casilla del fichero |
@@ -132,7 +132,7 @@ encima de las demás.
 | Cuadro de color («Color de la capa») | Abre el selector de color |
 | Nombre | Nombre de la tabla del GeoPackage. Al detener el puntero sobre el nombre, muestra la ruta del fichero, el SRC, el número de entidades y el de vértices sin altura. Si StereoSat ha elegido entre varios cambios de datum (sistema geodésico de referencia), muestra también el elegido |
 | Estado | Número de entidades, SRC, tipo de alturas y, si la capa no se dibuja, el motivo |
-| Círculo | Avance de la lectura o del cálculo de la capa. Solo aparece mientras StereoSat la lee o la calcula |
+| Círculo | Gira mientras la capa está pendiente de lectura o de cálculo o StereoSat la lee, y se llena con el avance del cálculo. Desaparece cuando StereoSat termina de calcular la capa. Una capa desmarcada pendiente de lectura o de cálculo no tiene círculo |
 | «×» («Quitar la capa») | Quita la capa; no borra el fichero |
 | Menú contextual: «Zoom a la capa» | Ajusta la vista a la capa; está habilitada cuando la capa está calculada y tiene alguna parte dentro del par |
 | Menú contextual: «Ir a la primera geometría de esta capa» | Coloca el cursor en la primera geometría de la capa, en el orden del fichero, que StereoSat dibuja dentro de las dos imágenes del par. No cambia la escala |

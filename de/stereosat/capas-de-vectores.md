@@ -1,6 +1,6 @@
 # Vektorebenen
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat zeichnet die Geometrien eines GeoPackages (Datei `.gpkg`) über das Stereopaar. StereoSat
 verändert die Datei nicht. Im [Bereich „Ebenen“](panel-capas.md) ist jede Datei ein Knoten in einer Baumstruktur und jede
@@ -112,7 +112,7 @@ Die Dateien erscheinen unterhalb der Bilder und oberhalb der DOM in der Reihenfo
 | Kontrollkästchen („Angehakte Ebenen dieser Datei ein- oder ausblenden“) | Zeigt die angehakten Ebenen der Datei im Bild an oder blendet sie aus. Ändert die Kontrollkästchen der Ebenen nicht |
 | Name | Name der Datei. Zeigt beim Verweilen des Mauszeigers auf dem Namen den Dateipfad an |
 | Status | Anzahl der angehakten Ebenen und, wenn eine sichtbare Ebene nicht gezeichnet werden kann, der Grund oder die Anzahl der Ebenen mit Warnungen |
-| Kreis | Berechnungsfortschritt der sichtbaren Ebenen der Datei. Erscheint nur während der Berechnung |
+| Kreis | Berechnungsfortschritt der sichtbaren Ebenen der Datei. Dreht sich, solange der Fortschritt bei 0 % liegt, und füllt sich ab 1 %. Verschwindet, wenn die Berechnung abgeschlossen ist |
 | „×“ („Datei entfernen“) | Entfernt die Datei aus dem Bereich; die Datei wird nicht vom Datenträger gelöscht |
 | Kontextmenü: „Zoom auf Ausdehnung“ | Passt die Ansicht an die sichtbaren Ebenen der Datei an, die berechnet sind und zumindest teilweise innerhalb des Stereopaars liegen |
 | Kontextmenü: „Alle Ebenen dieser Datei einblenden“ | Aktiviert die Kontrollkästchen aller Ebenen der Datei und das Kontrollkästchen der Datei |
@@ -132,7 +132,7 @@ Damit StereoSat eine Ebene zeichnet, müssen das Kontrollkästchen der Ebene und
 | Farbfeld („Ebenenfarbe“) | Öffnet die Farbauswahl |
 | Name | Name der Tabelle im GeoPackage. Zeigt beim Verweilen des Mauszeigers auf dem Namen den Dateipfad, das KRS, die Anzahl der Objekte und die Anzahl der Stützpunkte ohne Höhe an. Wenn StereoSat zwischen mehreren Datumstransformationen (Wechsel des geodätischen Bezugssystems) gewählt hat, wird auch die gewählte Transformation angezeigt |
 | Status | Anzahl der Objekte, KRS, Art der Höhen und, wenn die Ebene nicht gezeichnet wird, der Grund |
-| Kreis | Fortschritt beim Lesen oder Berechnen der Ebene. Erscheint nur, während StereoSat die Ebene liest oder berechnet |
+| Kreis | Dreht sich, während das Lesen oder Berechnen der Ebene noch aussteht oder StereoSat sie liest, und füllt sich mit dem Berechnungsfortschritt. Verschwindet, wenn StereoSat die Berechnung der Ebene abgeschlossen hat. Eine nicht angehakte Ebene, deren Lesen oder Berechnen noch aussteht, hat keinen Kreis |
 | „×“ („Ebene entfernen“) | Entfernt die Ebene; die Datei wird nicht gelöscht |
 | Kontextmenü: „Zoom auf Ebene“ | Passt die Ansicht an die Ebene an; ist verfügbar, wenn die Ebene berechnet ist und zumindest teilweise innerhalb des Stereopaars liegt |
 | Kontextmenü: „Zur ersten Geometrie dieser Ebene wechseln“ | Setzt den Cursor auf die in der Dateireihenfolge erste Geometrie der Ebene, die StereoSat innerhalb beider Bilder des Stereopaars zeichnet. Ändert den Maßstab nicht |

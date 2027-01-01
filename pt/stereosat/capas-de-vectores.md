@@ -1,6 +1,6 @@
 # Camadas de vetores
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 O StereoSat desenha sobre o par estereoscópico as geometrias de um GeoPackage (ficheiro `.gpkg`). O StereoSat
 não modifica o ficheiro. No [painel «Camadas»](panel-capas.md), cada ficheiro é um nó de uma árvore e cada tabela
@@ -113,7 +113,7 @@ Os ficheiros aparecem por baixo das imagens e por cima dos MDS, pela ordem de ca
 | Caixa de verificação («Mostrar ou ocultar as camadas marcadas deste ficheiro») | Mostra ou oculta na imagem as camadas marcadas do ficheiro. Não altera as caixas de verificação das camadas |
 | Nome | Nome do ficheiro. Ao manter o ponteiro sobre o nome, o StereoSat apresenta o caminho do ficheiro |
 | Estado | Número de camadas marcadas e, se alguma camada visível não puder ser desenhada, o motivo ou o número de camadas com avisos |
-| Círculo | Progresso do cálculo das camadas visíveis do ficheiro. Só aparece durante o cálculo |
+| Círculo | Progresso do cálculo das camadas visíveis do ficheiro. Gira enquanto o progresso está nos 0 % e preenche-se a partir de 1 %. Desaparece quando o cálculo termina |
 | «×» («Remover o ficheiro») | Remove o ficheiro do painel; não o elimina do disco |
 | Menu de contexto: «Zoom à extensão» | Ajusta a vista às camadas visíveis do ficheiro que estão calculadas e têm alguma parte dentro do par |
 | Menu de contexto: «Mostrar todas as camadas deste ficheiro» | Marca todas as camadas do ficheiro e a caixa de verificação do ficheiro |
@@ -133,7 +133,7 @@ por cima das restantes.
 | Caixa de cor («Cor da camada») | Abre o seletor de cor |
 | Nome | Nome da tabela do GeoPackage. Ao manter o ponteiro sobre o nome, mostra o caminho do ficheiro, o SRC, o número de elementos e o de vértices sem altura. Se o StereoSat tiver escolhido entre várias transformações de datum (sistema geodésico de referência), mostra também a escolhida |
 | Estado | Número de elementos, SRC, tipo de alturas e, se a camada não for desenhada, o motivo |
-| Círculo | Progresso da leitura ou do cálculo da camada. Só aparece enquanto o StereoSat a lê ou calcula |
+| Círculo | Gira enquanto a camada está pendente de leitura ou de cálculo ou o StereoSat a lê, e preenche-se com o progresso do cálculo. Desaparece quando o StereoSat termina de calcular a camada. Uma camada desmarcada pendente de leitura ou de cálculo não tem círculo |
 | «×» («Remover a camada») | Remove a camada; não elimina o ficheiro |
 | Menu de contexto: «Zoom à camada» | Ajusta a vista à camada; está ativada quando a camada está calculada e tem alguma parte dentro do par |
 | Menu de contexto: «Ir para a primeira geometria desta camada» | Coloca o cursor na primeira geometria da camada, pela ordem do ficheiro, que o StereoSat desenha dentro das duas imagens do par. Não altera a escala |

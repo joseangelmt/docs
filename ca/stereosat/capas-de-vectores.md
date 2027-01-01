@@ -1,6 +1,6 @@
 # Capes de vectors
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat dibuixa sobre el parell estereoscòpic les geometries d'un GeoPackage (fitxer `.gpkg`). StereoSat
 no modifica el fitxer. Al [tauler «Capes»](panel-capas.md), cada fitxer és un node d'un arbre i cada taula
@@ -113,7 +113,7 @@ Els fitxers apareixen sota les imatges i damunt dels MDS, en l'ordre de càrrega
 | Casella («Mostra o amaga les capes marcades d'aquest fitxer») | Mostra o amaga a la imatge les capes marcades del fitxer. No canvia les caselles de les capes |
 | Nom | Nom del fitxer. Quan atures el punter sobre el nom, StereoSat mostra el camí del fitxer |
 | Estat | Nombre de capes marcades i, si alguna capa visible no es pot dibuixar, el motiu o el nombre de capes amb avisos |
-| Cercle | Progrés del càlcul de les capes visibles del fitxer. Només apareix durant el càlcul |
+| Cercle | Progrés del càlcul de les capes visibles del fitxer. Gira mentre el progrés és del 0 % i s'omple a partir de l'1 %. Desapareix quan acaba el càlcul |
 | «×» («Treu el fitxer») | Treu el fitxer del tauler; no l'esborra del disc |
 | Menú contextual: «Zoom extensió» | Ajusta la vista a les capes visibles del fitxer que estan calculades i tenen alguna part dins del parell |
 | Menú contextual: «Mostra totes les capes d'aquest fitxer» | Marca totes les capes del fitxer i la casella del fitxer |
@@ -133,7 +133,7 @@ damunt de les altres.
 | Quadre de color («Color de la capa») | Obre el selector de color |
 | Nom | Nom de la taula del GeoPackage. Quan atures el punter sobre el nom, mostra el camí del fitxer, l'SRC, el nombre d'entitats i el de vèrtexs sense alçada. Si StereoSat ha triat entre diverses transformacions de dàtum (sistema geodèsic de referència), mostra també la triada |
 | Estat | Nombre d'entitats, SRC, tipus d'alçades i, si la capa no es dibuixa, el motiu |
-| Cercle | Progrés de la lectura o del càlcul de la capa. Només apareix mentre StereoSat la llegeix o la calcula |
+| Cercle | Gira mentre la capa està pendent de lectura o de càlcul o StereoSat la llegeix, i s'omple amb el progrés del càlcul. Desapareix quan StereoSat acaba de calcular la capa. Una capa desmarcada pendent de lectura o de càlcul no té cercle |
 | «×» («Treu la capa») | Treu la capa; no esborra el fitxer |
 | Menú contextual: «Zoom a la capa» | Ajusta la vista a la capa; està habilitada quan la capa està calculada i té alguna part dins del parell |
 | Menú contextual: «Ves a la primera geometria d'aquesta capa» | Col·loca el cursor a la primera geometria de la capa, en l'ordre del fitxer, que StereoSat dibuixa dins de les dues imatges del parell. No canvia l'escala |

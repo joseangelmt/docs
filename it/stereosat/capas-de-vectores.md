@@ -1,6 +1,6 @@
 # Livelli vettoriali
 <!-- id: stereosat.panel.layers.vectors -->
-<!-- origen: b8c5b6b50dfe6a62e5b902aad7a8bf2e6987add5 -->
+<!-- origen: 19ab2cf6e5f1974560ec0dd4f6ee47007dfc3c07 -->
 
 StereoSat disegna sulla coppia stereoscopica le geometrie di un GeoPackage (file `.gpkg`). StereoSat
 non modifica il file. Nel [pannello «Livelli»](panel-capas.md), ogni file è un nodo di un albero e ogni tabella
@@ -113,7 +113,7 @@ I file compaiono sotto le immagini e sopra i DSM, nell'ordine di caricamento.
 | Casella di controllo («Mostra o nascondi i livelli spuntati di questo file») | Mostra o nasconde nell'immagine i livelli del file che hanno la casella selezionata. Non modifica le caselle dei livelli |
 | Nome | Nome del file. Se lasci fermo il puntatore sul nome, StereoSat mostra il percorso del file |
 | Stato | Numero di livelli con la casella selezionata e, se un livello visibile non può essere disegnato, il motivo o il numero di livelli con avvisi |
-| Cerchio | Avanzamento del calcolo dei livelli visibili del file. Compare solo durante il calcolo |
+| Cerchio | Avanzamento del calcolo dei livelli visibili del file. Ruota finché l'avanzamento è allo 0 % e si riempie a partire dall'1 %. Scompare al termine del calcolo |
 | «×» («Rimuovi file») | Rimuove il file dal pannello; non lo elimina dal disco |
 | Menu contestuale: «Zoom estensioni» | Adatta la vista ai livelli visibili del file che sono stati calcolati e hanno almeno una parte all'interno della coppia |
 | Menu contestuale: «Mostra tutti i livelli di questo file» | Seleziona le caselle di tutti i livelli del file e la casella del file |
@@ -133,7 +133,7 @@ sopra gli altri.
 | Riquadro del colore («Colore del livello») | Apre il selettore del colore |
 | Nome | Nome della tabella del GeoPackage. Se lasci fermo il puntatore sul nome, StereoSat mostra il percorso del file, l'SRC, il numero di elementi e quello dei vertici senza quota. Se StereoSat ha scelto tra più trasformazioni di datum (sistema geodetico di riferimento), mostra anche quella scelta |
 | Stato | Numero di elementi, SRC, tipo di quote e, se il livello non viene disegnato, il motivo |
-| Cerchio | Avanzamento della lettura o del calcolo del livello. Compare solo mentre StereoSat lo legge o lo calcola |
+| Cerchio | Ruota mentre la lettura o il calcolo del livello è in attesa o StereoSat lo legge, e si riempie con l'avanzamento del calcolo. Scompare quando StereoSat termina di calcolare il livello. Un livello con la casella deselezionata la cui lettura o il cui calcolo è in attesa non ha il cerchio |
 | «×» («Rimuovi livello») | Rimuove il livello; non elimina il file |
 | Menu contestuale: «Zoom al livello» | Adatta la vista al livello; è abilitato quando il livello è stato calcolato e almeno una sua parte si trova all'interno della coppia |
 | Menu contestuale: «Vai alla prima geometria di questo livello» | Posiziona il cursore sulla prima geometria del livello, nell'ordine del file, che StereoSat disegna all'interno di entrambe le immagini della coppia. Non modifica la scala |
