@@ -4,7 +4,7 @@
 Un agente de inteligencia artificial (IA) externo, como Claude Code, puede conectarse al servidor MCP (*Model Context
 Protocol*, protocolo de contexto de modelos) de Lot Of Points. El agente ejecuta código Python para consultar y
 modificar las nubes abiertas, la selección y la vista, y para lanzar comandos. Desde Lot Of Points 1.0.36, el agente
-también puede crear e instalar extensiones de Python y leer el panel **Salida**.
+también puede crear e instalar extensiones de Python, leer el panel **Salida** y pedir una imagen de la vista 3D.
 
 ## Activar el servidor
 
@@ -160,6 +160,12 @@ en el código, así que no detecta todas las formas de invocarlas. Si pulsas **P
 esta conversación, los guiones de Python y las descargas que pida el asistente**, el permiso del agente externo dura
 hasta que el servidor se detiene.
 
+Cuando el agente pide una imagen de la vista 3D con `capture_view`, Lot Of Points pide permiso en el cuadro
+**Lot Of Points: confirmación de seguridad**. Lo pide en cada captura, aunque **Confirmar las operaciones peligrosas**
+esté desactivado. La imagen muestra la vista tal como se ve en el momento de la captura, con un máximo de 1600 píxeles
+en su lado mayor. El agente puede enviar la imagen a su proveedor de IA. Lot Of Points no guarda la imagen en ningún
+fichero.
+
 Para regenerar el token:
 
 1. Abre **Configuración** > **Asistente de IA**.
@@ -176,6 +182,7 @@ Para regenerar el token:
 | `get_api_reference` | Devuelve la referencia de la API de Python del programa en ejecución. |
 | `install_extension_script` | Instala una extensión de Python, con tu confirmación, y la carga sin reiniciar. Desde la versión 1.0.36. |
 | `read_output` | Devuelve las últimas líneas del panel **Salida**. Desde la versión 1.0.36. |
+| `capture_view` | Devuelve una imagen de la vista 3D, con tu permiso. Desde la versión 1.0.36. |
 | `list_sdk_examples` | Lista los ficheros de los ejemplos oficiales del kit de desarrollo de software (SDK). |
 | `read_sdk_example` | Devuelve el texto de un fichero de los ejemplos. |
 | `search_sdk_examples` | Busca un texto en los ejemplos. |

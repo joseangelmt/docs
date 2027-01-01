@@ -1,8 +1,8 @@
 # AI agents
 <!-- id: lot-of-points-agentes-de-ia -->
-<!-- origen: d6e69b59235b8682247d29d87a25216e352cef63 -->
+<!-- origen: e53bacc70ef09979402d33adaec80691ff66fd7b -->
 
-An external artificial intelligence (AI) agent, such as Claude Code, can connect to the MCP (Model Context Protocol) server of Lot Of Points. The agent runs Python code to query and change the open clouds, the selection and the view, and to launch commands. Starting with Lot Of Points 1.0.36, the agent can also create and install Python extensions and read the **Output** panel.
+An external artificial intelligence (AI) agent, such as Claude Code, can connect to the MCP (Model Context Protocol) server of Lot Of Points. The agent runs Python code to query and change the open clouds, the selection and the view, and to launch commands. Starting with Lot Of Points 1.0.36, the agent can also create and install Python extensions, read the **Output** panel and request an image of the 3D view.
 
 ## Enable the server
 
@@ -124,6 +124,8 @@ If an extension that is already installed blocks the load when the program start
 
 With **Confirm dangerous operations** on, Lot Of Points asks for confirmation in the **Lot Of Points: security confirmation** dialog box before running agent code that deletes or classifies points, writes or deletes files, runs programs or accesses the network. The program detects these operations by their names in the code, so it does not detect every way of calling them. If you click **Allow the Python scripts and downloads that the assistant requests without further confirmation during this conversation**, the permission of the external agent lasts until the server stops.
 
+When the agent requests an image of the 3D view with `capture_view`, Lot Of Points asks for permission in the **Lot Of Points: security confirmation** dialog box. It asks for every capture, even if **Confirm dangerous operations** is off. The image shows the view as it is displayed at the time of the capture, with a maximum of 1600 pixels on its longer side. The agent can send the image to its AI provider. Lot Of Points does not save the image to any file.
+
 To regenerate the token:
 
 1. Open **Settings** > **AI assistant**.
@@ -140,6 +142,7 @@ To regenerate the token:
 | `get_api_reference` | Returns the reference of the Python API of the running program. |
 | `install_extension_script` | Installs a Python extension, with your confirmation, and loads it without restarting. Starting with version 1.0.36. |
 | `read_output` | Returns the last lines of the **Output** panel. Starting with version 1.0.36. |
+| `capture_view` | Returns an image of the 3D view, with your permission. Starting with version 1.0.36. |
 | `list_sdk_examples` | Lists the files of the official software development kit (SDK) examples. |
 | `read_sdk_example` | Returns the text of one file of the examples. |
 | `search_sdk_examples` | Searches for a text in the examples. |
