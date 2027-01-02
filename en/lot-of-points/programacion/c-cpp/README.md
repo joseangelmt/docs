@@ -1,6 +1,6 @@
 # C and C++
 <!-- id: lot-of-points-c-cpp -->
-<!-- origen: f69a00bd72eaa1d6fea5a2ee13ee7cffa16e0b7e -->
+<!-- origen: c4fa32df728d157e49dfa480990bf3bb363467b2 -->
 
 The Lot Of Points software development kit (SDK) adds commands as 64-bit Windows dynamic-link libraries (DLLs). Each command declares its button and runs a `run` function on its own thread. The command chooses clouds and requests the operations it needs from the program.
 
@@ -13,7 +13,7 @@ The C application programming interface (API) is defined in `lop_sdk.h`. The DLL
 | `Sdk/include/lop_sdk.h` | C types, constants and registration signature. |
 | `Sdk/include/lop/sdk.hpp` | C++20 classes; implementation is in the header. |
 | `Sdk/example/` | Five `lop_examples.dll` commands and their `CMakeLists.txt`. |
-| `Sdk/example/python/` | Point data and Select object in Python. |
+| `Sdk/example/python/` | Point data and Select object by classification in Python. |
 | `Sdk/tools/png_to_header.ps1` | Converts a PNG (*Portable Network Graphics*) icon into a C header. |
 
 `LOP_SDK_API_VERSION` is `1`. Compile the DLL with the current header. The current branch has removed `lop_algorithms.h` and does not load extensions exporting only `lop_register`.

@@ -19,7 +19,7 @@ La DLL de ejemplo `lop_examples.dll` distribuye sus botones así:
 | Pestaña | Sección | Comandos |
 |---|---|---|
 | Visualización | Algoritmos básicos | Información y Datos del punto. |
-| Herramientas de selección | Algoritmos básicos | Seleccionar objeto. |
+| Herramientas de selección | Algoritmos básicos | Seleccionar objeto por clasificación. |
 | Clasificación de puntos | Algoritmos básicos | Quitar clasificación y Clasificar por altura. |
 
 El [gestor de extensiones](../gestor-de-extensiones.md) permite habilitar o deshabilitar los comandos.

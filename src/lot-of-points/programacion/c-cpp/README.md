@@ -17,7 +17,7 @@ mismas operaciones del anfitrión.
 | `Sdk/include/lop_sdk.h` | Tipos de C, constantes y firma de registro. |
 | `Sdk/include/lop/sdk.hpp` | Clases de C++20; la implementación está en la cabecera. |
 | `Sdk/example/` | Cinco comandos de `lop_examples.dll` y su archivo `CMakeLists.txt`. |
-| `Sdk/example/python/` | Datos del punto y Seleccionar objeto escritos en Python. |
+| `Sdk/example/python/` | Datos del punto y Seleccionar objeto por clasificación escritos en Python. |
 | `Sdk/tools/png_to_header.ps1` | Conversión de un icono en formato PNG (*Portable Network Graphics*) en una cabecera de C. |
 
 `LOP_SDK_API_VERSION` vale `1`. La DLL debe compilarse con la cabecera actual.

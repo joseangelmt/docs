@@ -8,13 +8,13 @@ La sección **Algoritmos básicos** aparece en tres pestañas, según el trabajo
 |---|---|---|
 | Visualización | [Información](informacion.md) | Consulta todas las nubes por teselas y escribe estadísticas en **Salida**. |
 | Visualización | Datos del punto | Espera clics sobre puntos y escribe sus coordenadas y atributos en **Salida**. |
-| Herramientas de selección | Seleccionar objeto | Selecciona los puntos conectados de la clase del punto pulsado. |
+| Herramientas de selección | Seleccionar objeto por clasificación | Selecciona los puntos de la misma clase que el punto pulsado y conectados con ese punto. |
 | Clasificación de puntos | [Quitar clasificación](quitar-clasificacion.md) | Asigna la clase 1 a los puntos procesados. |
 | Clasificación de puntos | [Clasificar por altura](clasificar-por-altura.md) | Asigna clases según la altura sobre el punto más bajo de cada celda. |
 
 El [gestor de extensiones](../../gestor-de-extensiones.md) controla la habilitación de estos comandos.
 Los botones dependen además de sus requisitos: **Información** necesita alguna nube abierta;
-**Datos del punto** y **Seleccionar objeto** necesitan alguna nube visible;
+**Datos del punto** y **Seleccionar objeto por clasificación** necesitan alguna nube visible;
 los dos comandos de clasificación necesitan alguna nube con registro de ediciones e índices del original.
 
 ## Datos del punto
@@ -29,10 +29,10 @@ intensidad, retorno y componentes de color rojo, verde y azul (RGB).
 El nombre de la clase procede del panel **Clasificaciones**. Si la nube no conserva el índice original,
 el comando escribe «desconocido» para ese dato.
 
-## Seleccionar objeto
+## Seleccionar objeto por clasificación
 
 1. Ajusta **Lado de la celda** y **Radio máximo de búsqueda** en **Configuración**, dentro de **Algoritmos básicos**.
-2. Pulsa **Seleccionar objeto**.
+2. Pulsa **Seleccionar objeto por clasificación**.
 3. Pulsa un punto del objeto.
 4. Aplica **Borrar**, **Clasificar** o **Aislar** desde **Acciones** cuando termine la selección.
 

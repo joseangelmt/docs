@@ -1,6 +1,6 @@
 # Python
 <!-- id: lot-of-points-python -->
-<!-- origen: e03902b701afbddf49a7b686f758da85a2f21dd4 -->
+<!-- origen: 96004cae17a8920e11b6e4198e5fd19b60f9e6dd -->
 
 The `lop` module provides an application programming interface (API) to control the viewer from scripts and add ribbon commands. Python commands have the C and C++ software development kit (SDK) operations through `lop.Host`.
 
@@ -46,7 +46,7 @@ Each editor run starts with an empty namespace. The interpreter retains modules 
 
 Files use `@lop.command` to declare buttons and receive a `lop.Host` on each run. The [extension manager](../../gestor-de-extensiones.md) enables or disables each file and its commands. `@lop.command` declarations are accepted only while loading command files; the panel editor does not register buttons.
 
-`Sdk/example/python` contains **Point data (Python)** and **Select object (Python)**, with PNG (*Portable Network Graphics*) icons. Commands use **Esc** to cancel; **Stop** applies to the editor script.
+`Sdk/example/python` contains **Point data (Python)** and **Select object by classification (Python)**, with PNG (*Portable Network Graphics*) icons. Commands use **Esc** to cancel; **Stop** applies to the editor script.
 
 ## Distributed environment
 

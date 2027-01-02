@@ -1,6 +1,6 @@
 # Tile-based algorithms
 <!-- id: lot-of-points-algoritmos -->
-<!-- origen: 41392bd798c018f29db049b4ef6c1f33821de337 -->
+<!-- origen: 7f3113f76aa75218929f7168746419c8423f7232 -->
 
 Extension commands can process clouds by tiles using `process_tiles`. The command chooses the clouds and options; Lot Of Points prepares the tiles, calls the `process_tile` function to process each tile, and records the classification and deletion changes committed by the calculation.
 
@@ -15,7 +15,7 @@ The example DLL `lop_examples.dll` distributes its buttons as follows:
 | Tab | Section | Commands |
 |---|---|---|
 | Visualization | Basic algorithms | Information and Point data. |
-| Selection tools | Basic algorithms | Select object. |
+| Selection tools | Basic algorithms | Select object by classification. |
 | Point classification | Basic algorithms | Remove classification and Classify by height. |
 
 The [extension manager](../gestor-de-extensiones.md) lets you enable or disable commands. The [Programming](../programacion/README.md) section explains how to create extensions.

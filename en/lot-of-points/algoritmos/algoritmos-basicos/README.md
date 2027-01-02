@@ -1,6 +1,6 @@
 # Basic algorithms
 <!-- id: lot-of-points-algoritmos-basicos -->
-<!-- origen: d30c846096c09f96164d11614cfdd9059274f54d -->
+<!-- origen: 4ffd4779a20ec20b592a50279675039661adf16d -->
 
 The dynamic-link library (DLL) `lop_examples.dll` adds five commands. **Basic algorithms** appears on three tabs, according to each command's task.
 
@@ -8,11 +8,11 @@ The dynamic-link library (DLL) `lop_examples.dll` adds five commands. **Basic al
 |---|---|---|
 | Visualization | [Information](informacion.md) | Queries all clouds by tiles and writes statistics to **Output**. |
 | Visualization | Point data | Waits for point clicks and writes their coordinates and attributes to **Output**. |
-| Selection tools | Select object | Selects connected points of the clicked point's class. |
+| Selection tools | Select object by classification | Selects points that share the clicked point's class and are connected to that point. |
 | Point classification | [Remove classification](quitar-clasificacion.md) | Assigns class 1 to processed points. |
 | Point classification | [Classify by height](clasificar-por-altura.md) | Assigns classes by height above each cell's lowest point. |
 
-The [extension manager](../../gestor-de-extensiones.md) controls whether these commands are enabled. Buttons also depend on their requirements: **Information** needs an open cloud; **Point data** and **Select object** need a visible cloud; both classification commands need a cloud with an edit log and original indices.
+The [extension manager](../../gestor-de-extensiones.md) controls whether these commands are enabled. Buttons also depend on their requirements: **Information** needs an open cloud; **Point data** and **Select object by classification** need a visible cloud; both classification commands need a cloud with an edit log and original indices.
 
 ## Point data
 
@@ -23,10 +23,10 @@ The [extension manager](../../gestor-de-extensiones.md) controls whether these c
 
 The command writes coordinates, cloud identifier, original-file point index, class, intensity, return and red, green and blue (RGB) components. The class name comes from **Classifications**. If the cloud does not retain the original index, the command writes “unknown” for that value.
 
-## Select object
+## Select object by classification
 
 1. Adjust **Cell side** and **Maximum search radius** in **Settings**, under **Basic algorithms**.
-2. Click **Select object**.
+2. Click **Select object by classification**.
 3. Click a point on the object.
 4. Apply **Delete**, **Classify** or **Isolate** from **Actions** when selection finishes.
 

@@ -59,7 +59,7 @@ El [gestor de extensiones](../../gestor-de-extensiones.md) permite habilitar o d
 y sus comandos. La declaración `@lop.command` solo se admite durante la carga de archivos de comandos;
 el editor del panel no registra botones.
 
-La carpeta `Sdk/example/python` contiene **Datos del punto (Python)** y **Seleccionar objeto (Python)**,
+La carpeta `Sdk/example/python` contiene **Datos del punto (Python)** y **Seleccionar objeto por clasificación (Python)**,
 con sus iconos en formato PNG (*Portable Network Graphics*). Los comandos usan **Esc** para cancelar; **Detener** corresponde al guion del editor.
 
 ## Entorno distribuido
