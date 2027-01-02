@@ -1,6 +1,6 @@
 # RPC bloke-doikuntza
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 «RPC bloke-doikuntza» luzapenak bikoteko bi irudien koefiziente polinomiko arrazionalak (RPC, pixel bakoitza
 lurzoruko puntu batekin erlazionatzen duen eredua) zuzentzen ditu, puntu ezagunekin bat etor daitezen.
@@ -59,8 +59,8 @@ laburbiltzen ditu.
 | Neurtutako puntuak | Doikuntza |
 |---|---|
 | Lotura-puntuak soilik, 3 baino gutxiago | Ezkerreko irudia ez da doitzen; eskuinekoa desplazatu baino ez da egiten |
-| Kontrol-puntu bat eta gutxienez lotura-puntu bat | Irudi bakoitzaren desplazamendua (A0, B0) soilik |
-| Lotura-puntuak soilik, 3 edo gehiago, edo beste kasu batzuk | Parametro guztiak |
+| 1 edo 2 kontrol-puntu, lotura-puntuekin edo gabe | Irudi bakoitzaren desplazamendua (A0, B0) soilik |
+| 3 kontrol-puntu edo gehiago, edo lotura-puntuak soilik, 3 edo gehiago | Parametro guztiak |
 
 ## Idazten dituen fitxategiak
 

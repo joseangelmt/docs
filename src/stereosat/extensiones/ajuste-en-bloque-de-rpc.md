@@ -54,8 +54,8 @@ coordenadas «E (m)», «N (m)» y «h (m)» (este, norte y altura elipsoidal). 
 | Puntos medidos | Ajuste |
 |---|---|
 | Solo puntos de paso, menos de 3 | La imagen izquierda no se ajusta; la derecha solo se desplaza |
-| Un punto de apoyo y al menos un punto de paso | Solo el desplazamiento (A0, B0) de cada imagen |
-| Solo puntos de paso, 3 o más, u otros casos | Todos los parámetros |
+| 1 o 2 puntos de apoyo, con o sin puntos de paso | Solo el desplazamiento (A0, B0) de cada imagen |
+| 3 o más puntos de apoyo, o solo puntos de paso, 3 o más | Todos los parámetros |
 
 ## Ficheros que escribe
 

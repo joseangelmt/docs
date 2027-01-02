@@ -1,6 +1,6 @@
 # Ajuste em bloco de RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 A extensão «Ajuste em bloco de RPC» corrige os coeficientes polinomiais racionais (RPC, o modelo que
 relaciona cada píxel com um ponto do terreno) das duas imagens do par para que coincidam com pontos
@@ -55,8 +55,8 @@ coordenadas «E (m)», «N (m)» e «h (m)» (este, norte e altura elipsoidal). 
 | Pontos medidos | Ajuste |
 |---|---|
 | Apenas pontos de ligação, menos de 3 | A imagem esquerda não é ajustada; a direita é apenas deslocada |
-| Um ponto de apoio e pelo menos um ponto de ligação | Apenas o deslocamento (A0, B0) de cada imagem |
-| Apenas pontos de ligação, 3 ou mais, ou outros casos | Todos os parâmetros |
+| 1 ou 2 pontos de apoio, com ou sem pontos de ligação | Apenas o deslocamento (A0, B0) de cada imagem |
+| 3 ou mais pontos de apoio, ou apenas pontos de ligação, 3 ou mais | Todos os parâmetros |
 
 ## Ficheiros que grava
 

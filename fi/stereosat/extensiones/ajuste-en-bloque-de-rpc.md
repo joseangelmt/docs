@@ -1,6 +1,6 @@
 # RPC-blokkitasoitus
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 ”RPC-blokkitasoitus”-laajennus korjaa stereokuvaparin molempien kuvien rationaalisten polynomien kertoimia
 (RPC, malli, joka yhdistää kunkin pikselin maastopisteeseen), jotta kuvat vastaavat tunnettuja pisteitä.
@@ -57,8 +57,8 @@ pohjoiskoordinaatti ja ellipsoidinen korkeus). ”Jäännösvirheet” näyttä�
 | Mitatut pisteet | Tasoitus |
 |---|---|
 | Vain liitospisteitä, alle 3 | Vasenta kuvaa ei tasoiteta; oikeaan tehdään vain siirtymä |
-| Yksi tukipiste ja vähintään yksi liitospiste | Vain kummankin kuvan siirtymä (A0, B0) |
-| Vain liitospisteitä, 3 tai enemmän, tai muut tapaukset | Kaikki parametrit |
+| 1 tai 2 tukipistettä, liitospisteiden kanssa tai ilman | Vain kummankin kuvan siirtymä (A0, B0) |
+| Vähintään 3 tukipistettä tai vain liitospisteitä, 3 tai enemmän | Kaikki parametrit |
 
 ## Kirjoitettavat tiedostot
 

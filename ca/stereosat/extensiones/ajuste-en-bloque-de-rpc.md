@@ -1,6 +1,6 @@
 # Ajust en bloc d'RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 L'extensió «Ajust en bloc d'RPC» corregeix els coeficients polinòmics racionals (RPC, el model que
 relaciona cada píxel amb un punt del terreny) de les dues imatges del parell perquè coincideixin amb punts
@@ -55,8 +55,8 @@ coordenades «E (m)», «N (m)» i «h (m)» (est, nord i alçada el·lipsoïdal
 | Punts mesurats | Ajust |
 |---|---|
 | Només punts de pas, menys de 3 | La imatge esquerra no s'ajusta; la dreta només es desplaça |
-| Un punt de suport i almenys un punt de pas | Només el desplaçament (A0, B0) de cada imatge |
-| Només punts de pas, 3 o més, o altres casos | Tots els paràmetres |
+| 1 o 2 punts de suport, amb punts de pas o sense | Només el desplaçament (A0, B0) de cada imatge |
+| 3 o més punts de suport, o només punts de pas, 3 o més | Tots els paràmetres |
 
 ## Fitxers que escriu
 

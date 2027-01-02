@@ -1,6 +1,6 @@
 # Compensazione a blocchi RPC
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 L'estensione «Compensazione a blocchi RPC» corregge i coefficienti polinomiali razionali (RPC, il modello che
 collega ogni pixel a un punto del terreno) delle due immagini della coppia per farle coincidere con punti
@@ -55,8 +55,8 @@ coordinate «E (m)», «N (m)» e «h (m)» (est, nord e quota ellissoidica). «
 | Punti misurati | Compensazione |
 |---|---|
 | Solo punti di legame, meno di 3 | L'immagine sinistra non viene compensata; quella destra viene solo traslata |
-| Un punto di appoggio e almeno un punto di legame | Solo la traslazione (A0, B0) di ogni immagine |
-| Solo punti di legame, 3 o più, oppure altri casi | Tutti i parametri |
+| 1 o 2 punti di appoggio, con o senza punti di legame | Solo la traslazione (A0, B0) di ogni immagine |
+| 3 o più punti di appoggio, oppure solo punti di legame, 3 o più | Tutti i parametri |
 
 ## File generati
 

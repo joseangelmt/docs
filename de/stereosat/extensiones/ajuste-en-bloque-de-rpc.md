@@ -1,6 +1,6 @@
 # RPC-Blockausgleichung
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 Die Erweiterung „RPC-Blockausgleichung“ korrigiert die rationalen Polynomkoeffizienten (RPC, das Modell,
 das jedes Pixel mit einem Geländepunkt verknüpft) beider Bilder des Paares, damit sie mit bekannten Punkten
@@ -61,8 +61,8 @@ Mittelwert der Quadrate) zusammen.
 | Gemessene Punkte | Ausgleichung |
 |---|---|
 | Nur Verknüpfungspunkte, weniger als 3 | Das linke Bild wird nicht ausgeglichen; das rechte wird nur verschoben |
-| Ein Passpunkt und mindestens ein Verknüpfungspunkt | Nur die Verschiebung (A0, B0) jedes Bildes |
-| Nur Verknüpfungspunkte, 3 oder mehr, oder andere Fälle | Alle Parameter |
+| 1 oder 2 Passpunkte, mit oder ohne Verknüpfungspunkte | Nur die Verschiebung (A0, B0) jedes Bildes |
+| 3 oder mehr Passpunkte, oder nur Verknüpfungspunkte, 3 oder mehr | Alle Parameter |
 
 ## Ausgabedateien
 

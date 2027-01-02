@@ -1,6 +1,6 @@
 # RPC block adjustment
 <!-- id: stereosat.rpc-bundle-adjustment.adjust -->
-<!-- origen: 5e5c6ccd795953b8ba62870fb81c7c99362211cb -->
+<!-- origen: bd8827439ffbd08f9fbf17d6f85fd62330b6bcd5 -->
 
 The "RPC block adjustment" extension corrects the rational polynomial coefficients (RPC, the model that
 relates each pixel to a ground point) of both images in the pair to align them with known
@@ -55,8 +55,8 @@ coordinates "E (m)", "N (m)", and "h (m)" (easting, northing, and ellipsoidal he
 | Measured points | Adjustment |
 |---|---|
 | Tie points only, fewer than 3 | The left image is not adjusted; the right image is only shifted |
-| One control point and at least one tie point | Only the shift (A0, B0) of each image |
-| Tie points only, 3 or more, or other cases | All parameters |
+| 1 or 2 control points, with or without tie points | Only the shift (A0, B0) of each image |
+| 3 or more control points, or tie points only, 3 or more | All parameters |
 
 ## Files written
 
