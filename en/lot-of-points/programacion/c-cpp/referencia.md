@@ -1,6 +1,6 @@
 # lop_sdk.h reference
 <!-- id: lot-of-points-sdk-referencia -->
-<!-- origen: b2b4a65e5e7f79e5572f09b8cad0aeeb71aa9fe7 -->
+<!-- origen: f16c18aad73ce425700ff611655228d292c4850d -->
 
 `Sdk/include/lop_sdk.h` defines the application binary interface (ABI) between Lot Of Points and extension dynamic-link libraries (DLLs), in version 0.11 of the software development kit (SDK). All strings use UTF-8 Unicode encoding. No C++ exception may cross the interface.
 
@@ -212,6 +212,8 @@ The `lop_task_host` functions can wait and can be called from the task thread an
 | Panes and folders | `set_ui_value`, `get_ui_value`, `set_ui_rows`, `mark_panel_for_attention`, `get_extension_data_directory_path`, `get_cloud_extension_data_directory_path`, `find_cloud_extension_data_directory_path` |
 
 `export_cloud` and `export_thinned_cloud` require the `lop.exportacion` license, or that of the extension's module together with the `exportacion_de_nubes` permission of the store manifest. With the module license, `export_cloud` also requires that the task has committed changes or added points in the cloud. Exporting a remote cloud with `export_cloud` requires that its owner allows it.
+
+With a nonzero `only_isolated_points` in `lop_export_options`, `export_cloud` writes only the isolated points that are not deleted, and fails without creating or modifying the file if the document has no isolation or the isolation contains no undeleted point of the cloud. Starting with Lot Of Points 1.0.36, an E57 file written with a nonzero `only_isolated_points` contains no image of the original.
 
 When closing Lot Of Points with tasks running, the program asks for confirmation. If the user confirms the close, the program requests cancellation of the tasks and waits up to 3 seconds for the extension tasks to end.
 

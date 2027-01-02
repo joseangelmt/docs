@@ -248,6 +248,11 @@ el permiso `exportacion_de_nubes` del manifiesto de la tienda. Con la licencia d
 la tarea haya confirmado cambios o puntos añadidos en la nube. Exportar una nube remota con `export_cloud` requiere que
 su propietario lo permita.
 
+Con `only_isolated_points` distinto de 0 en `lop_export_options`, `export_cloud` escribe solo los puntos aislados que
+no estén borrados, y falla sin crear ni modificar el archivo si el documento no tiene aislamiento o el aislamiento no
+contiene ningún punto sin borrar de la nube. Desde Lot Of Points 1.0.36, un E57 escrito con `only_isolated_points`
+distinto de 0 no contiene ninguna imagen del original.
+
 Al cerrar Lot Of Points con tareas en marcha, el programa pide confirmación. Si el usuario confirma el cierre,
 el programa solicita la cancelación de las tareas y espera hasta 3 segundos a que terminen las tareas de las
 extensiones.

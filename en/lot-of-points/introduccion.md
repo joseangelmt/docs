@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: f4f44f0f2b017ab6d04ee25355dff365fbc6c9f0 -->
+<!-- origen: c1deff8655b806fa1d9d14ad6039c6acf5f2a973 -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -176,9 +176,13 @@ To export a cloud, follow these steps:
 
 1. Click **Export cloud** in the title bar.
 2. Choose the cloud in **Cloud** and the file type in **Format**: LAS (.las), LAZ (.laz, compressed LAS) or E57 (.e57).
-3. If the local cloud has a `.transform.json` file, choose one of these options in **Coordinates**: "Oriented: with the transformation of the .transform.json file (world coordinates)" or "Original: those of the cloud file".
-4. Check the **Target reference system**. It is initially the cloud's system; with original coordinates, the row shows "Reference system of the original file (not reprojected)". Click **Change…** to open the reference system selector.
-5. Click **Export** and choose the file path.
+3. If the dialog shows the **Only the isolated points** check box, leave it selected to export only the isolated points, or clear it to export the whole cloud.
+4. If the **Export the spherical images** check box is enabled, select it to write the images to the file, or clear it not to write them.
+5. If the local cloud has a `.transform.json` file, choose one of these options in **Coordinates**: "Oriented: with the transformation of the .transform.json file (world coordinates)" or "Original: those of the cloud file".
+6. Check the **Target reference system**. It is initially the cloud's system; with original coordinates, the row shows "Reference system of the original file (not reprojected)". Click **Change…** to open the reference system selector.
+7. Click **Export** and choose the file path.
+
+Starting with Lot Of Points 1.0.36, the dialog shows **Only the isolated points** if there is an [isolation](pestanas/vista-aislada/README.md), and the check box is selected when the dialog opens. With the check box selected, lop writes to the LAS, LAZ or E57 file only the isolated points that are not deleted. If the isolation contains no undeleted point of the cloud, lop shows a message stating that the cloud has no isolated points to export, and neither creates nor modifies the output file.
 
 The **Change…** selector accepts projected, geographic and foot-based systems, but not a local or unknown system. If the cloud has no known reference system, the **Change…** button is disabled and the row shows the reason: "The cloud has no known reference system, so the export cannot reproject its coordinates." If the target system is equivalent to the source system, lop does not reproject the coordinates.
 
@@ -186,16 +190,19 @@ If the target reference system is not equivalent to the source system, lop repro
 
 Exporting a local LAS or LAZ file to LAS or LAZ keeps the original's point format, extra bytes and variable length records (VLR).
 
-When you export a local E57 file to E57, the output file also contains the original's images (spherical panoramas and cube faces), without recompressing them. lop transforms the position and orientation of each image in the same way as the points, also if the export changes the reference system.
+When you export a local E57 file to E57, the output file can contain the original's images (spherical panoramas and cube faces), without recompressing them. lop transforms the position and orientation of each image in the same way as the points, also if the export changes the reference system.
+
+Starting with Lot Of Points 1.0.36, you can select or clear the **Export the spherical images** check box to choose whether the output file contains the images. The dialog always shows the check box, and the check box is enabled only if the format is E57 and the chosen cloud is local, has an E57 file as its original and has spherical images. By default, the enabled check box is selected when you export the whole cloud and cleared when you export only the isolated points. When you select or clear **Only the isolated points**, **Export the spherical images** returns to the default state. With **Export the spherical images** selected, the file contains all the images of the original, also when you export only the isolated points.
 
 The export does not write the images in these cases:
 
+- The **Export the spherical images** check box is enabled and cleared, or it is disabled and you export only the isolated points.
 - The output format is LAS or LAZ.
 - The original is not an E57 file.
 - lop exports the cloud from its level of detail, as it does with remote clouds.
 - The change of reference system does not preserve angles: the target is geographic (coordinates in degrees), the source or the target is geocentric, or the target uses one unit in X and Y and another in Z.
 
-If the cloud has spherical images and the export does not write them, the **Output** panel shows a warning with the reason.
+If the cloud has spherical images and the export does not write them, the **Output** panel shows a warning with the reason, unless the **Export the spherical images** check box is enabled and cleared, or it is disabled and you export only the isolated points.
 
 When reprojecting to LAS or LAZ, lop automatically chooses the scale of each axis. If the target system uses the same unit as the source system, lop starts from the original's scale; if it uses another unit (degrees or feet), lop starts from the largest power of ten that does not exceed the original's scale converted to that unit: 1e-9 degrees for a scale of 0.001 m. In both cases, lop multiplies the scale by 10 until all points fit in the 32-bit integers of the LAS format.
 

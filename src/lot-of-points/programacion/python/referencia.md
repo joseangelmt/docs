@@ -427,10 +427,13 @@ esperar.
 
 `export_cloud` escribe la nube `cloud_id` con sus ediciones confirmadas y sus puntos añadidos en `file_path`.
 `format` es `"las"`, `"laz"` o `"e57"`. `coordinates` es `"world"` (coordenadas del mundo, con la transformación de la nube)
-o `"original"` (coordenadas del archivo de la nube). Con `only_isolated_points=True`, la función escribe solo los puntos
-aislados del documento y falla si el documento no tiene aislamiento; con `False`, el aislamiento no limita la exportación.
-Al exportar a E57 un archivo E57 local, el archivo de salida contiene todas las imágenes del original, también con
-`only_isolated_points=True`; [Exportar nube](../../introduccion.md#exportar-nube) enumera los casos en los que no se escriben.
+o `"original"` (coordenadas del archivo de la nube). Con `only_isolated_points=True`, la función escribe solo los
+puntos aislados del documento que no estén borrados, y falla sin crear ni modificar el archivo indicado por `file_path` si el documento no
+tiene aislamiento o el aislamiento no contiene ningún punto sin borrar de la nube; con `False`, el aislamiento no
+limita la exportación. Al exportar a E57 un archivo E57 local con `only_isolated_points=False`, el archivo de salida
+contiene todas las imágenes del original; [Exportar nube](../../introduccion.md#exportar-nube) enumera los casos en
+los que no se escriben. Desde Lot Of Points 1.0.36, un E57 escrito con `only_isolated_points=True` no contiene ninguna
+imagen del original.
 `target_crs_wkt` contiene la definición del sistema de referencia de destino en WKT (*Well-Known Text*): con `None` o `""`, la función no reproyecta las coordenadas;
 con un WKT, reproyecta cada coordenada escrita con la operación de transformación más precisa cuyas rejillas estén
 instaladas, sin mostrar cuadros, y el archivo declara ese sistema.

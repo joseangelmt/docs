@@ -312,13 +312,23 @@ Para exportar una nube, sigue estos pasos:
 
 1. Pulsa **Exportar nube** en la barra de título.
 2. Elige la nube en **Nube** y el tipo de archivo en **Formato**: LAS (.las), LAZ (.laz, LAS comprimido) o E57 (.e57).
-3. Si la nube local tiene un archivo `.transform.json`, elige en **Coordenadas** una de estas opciones:
+3. Si el cuadro muestra la casilla **Solo los puntos aislados**, déjala marcada para exportar solo los puntos aislados
+   o desmárcala para exportar la nube entera.
+4. Si la casilla **Exportar las imágenes esféricas** está habilitada, márcala para escribir las imágenes en el archivo o
+   desmárcala para no escribirlas.
+5. Si la nube local tiene un archivo `.transform.json`, elige en **Coordenadas** una de estas opciones:
    «Orientadas: con la transformación del .transform.json (coordenadas del mundo)» u
    «Originales: las del archivo de la nube».
-4. Comprueba el **Sistema de referencia de destino**. Inicialmente es el sistema de la nube; con coordenadas originales,
+6. Comprueba el **Sistema de referencia de destino**. Inicialmente es el sistema de la nube; con coordenadas originales,
    la fila muestra «Sistema del archivo original (sin reproyectar)». Pulsa **Cambiar…** para abrir el selector de
    sistemas de referencia.
-5. Pulsa **Exportar** y elige la ruta del archivo.
+7. Pulsa **Exportar** y elige la ruta del archivo.
+
+Desde Lot Of Points 1.0.36, el cuadro muestra **Solo los puntos aislados** si hay un
+[aislamiento](pestanas/vista-aislada/README.md), y la casilla está marcada al abrirse el cuadro. Con la casilla
+marcada, lop escribe en el archivo LAS, LAZ o E57 solo los puntos aislados que no estén borrados. Si el aislamiento no
+contiene ningún punto sin borrar de la nube, lop muestra un mensaje que indica que la nube no tiene puntos aislados
+que exportar, y no crea ni modifica el archivo de salida.
 
 El selector de **Cambiar…** admite sistemas proyectados, geográficos y en pies, pero no un sistema local ni desconocido.
 Si la nube no tiene un sistema de referencia conocido, el botón **Cambiar…** está desactivado y la fila muestra el motivo:
@@ -334,19 +344,31 @@ una rejilla que no está instalada, lop la descarga.
 Una exportación de un archivo LAS o LAZ local a LAS o LAZ conserva el formato de punto, los bytes extra y los registros de
 longitud variable (VLR, *variable length records*) del original.
 
-Al exportar a E57 un archivo E57 local, el archivo de salida contiene también las imágenes del original (panorámicas
-esféricas y caras de cubo), sin volver a comprimirlas. lop transforma la posición y la orientación de cada imagen igual
-que los puntos, también si la exportación cambia el sistema de referencia.
+Al exportar a E57 un archivo E57 local, el archivo de salida puede contener las imágenes del original (panorámicas
+esféricas y caras de cubo), sin volver a comprimirlas. lop transforma la posición y la orientación de cada imagen
+igual que los puntos, también si la exportación cambia el sistema de referencia.
+
+Desde Lot Of Points 1.0.36, puedes marcar o desmarcar la casilla **Exportar las imágenes esféricas** para elegir si el
+archivo de salida contiene las imágenes. El cuadro muestra siempre la casilla, y la casilla solo está habilitada si el
+formato es E57 y la nube elegida es local, tiene un archivo E57 como original y tiene imágenes esféricas. De forma
+predeterminada, la casilla habilitada está marcada al exportar la nube entera y desmarcada al exportar solo los puntos
+aislados. Al marcar o desmarcar **Solo los puntos aislados**, **Exportar las imágenes esféricas** recupera el estado
+predeterminado. Con **Exportar las imágenes esféricas** marcada, el archivo contiene todas las imágenes del original,
+también cuando exportas solo los puntos aislados.
 
 La exportación no escribe las imágenes en estos casos:
 
+- La casilla **Exportar las imágenes esféricas** está habilitada y desmarcada, o está deshabilitada y exportas solo los
+  puntos aislados.
 - El formato de salida es LAS o LAZ.
 - El original no es un archivo E57.
 - lop exporta la nube desde su nivel de detalle, como ocurre con las nubes remotas.
 - El cambio de sistema de referencia no conserva los ángulos: el destino es geográfico (coordenadas en grados), el origen o
   el destino es geocéntrico, o el destino usa una unidad en X e Y y otra en Z.
 
-Si la nube tiene imágenes esféricas y la exportación no las escribe, el panel **Salida** muestra un aviso con el motivo.
+Si la nube tiene imágenes esféricas y la exportación no las escribe, el panel **Salida** muestra un aviso con el
+motivo, salvo si la casilla **Exportar las imágenes esféricas** está habilitada y desmarcada, o está deshabilitada y
+exportas solo los puntos aislados.
 
 Al reproyectar a LAS o LAZ, lop elige automáticamente la escala de cada eje. Si el sistema de destino usa la misma unidad
 que el de origen, parte de la escala del original; si usa otra unidad (grados o pies), parte de la mayor potencia de diez
