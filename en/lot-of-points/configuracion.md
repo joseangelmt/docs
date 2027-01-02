@@ -1,8 +1,21 @@
 # Settings
 <!-- id: lop.configuration -->
-<!-- origen: 629da61d1ed6ff8418cddb076874b3773ec6c3b5 -->
+<!-- origen: 94311847f8ded3a8e61e87af949f9c1194211ab8 -->
 
 The **Settings** window gathers the settings of Lot Of Points. Open the window with the **Settings** button in the title bar and choose a section in the menu on the left. `F1` in the window opens this page, except in the sections that have their own help page.
+
+## Search settings
+
+Starting with Lot Of Points 1.0.36, the top of the menu on the left has the **Search settings** box. `Ctrl+F` moves the focus to the box, except while the focus is in the **Combination** box of [Keyboard shortcuts](#keyboard-shortcuts).
+
+As you type, the box shows these results, ignoring case and accents:
+
+- The pages whose name contains every typed word.
+- The settings in which every typed word appears in the name, in the description or in the names of the page and the group of the setting.
+
+On **Keyboard shortcuts**, **Layer schemas**, **Licenses** and **About**, the search finds the name of the page, but not the contents of the page. If nothing matches, the box shows “No settings match”.
+
+Click a result to open the page of the result, or press `Enter` to open the first result. If the result is a setting, the window scrolls the page to the setting and highlights it for 2 seconds.
 
 ## Mouse
 

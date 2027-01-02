@@ -3,6 +3,24 @@
 
 La ventana **Configuración** reúne los ajustes de Lot Of Points. Abre la ventana con el botón **Configuración** de la barra de título y elige una sección en el menú de la izquierda. `F1` en la ventana abre esta página, salvo en las secciones que tienen una página de ayuda propia.
 
+## Buscar ajustes
+
+Desde Lot Of Points 1.0.36, la parte superior del menú de la izquierda tiene el cuadro **Buscar en la configuración**.
+`Ctrl+F` pone el foco en el cuadro, salvo mientras el foco está en la casilla **Combinación** de
+[Atajos de teclado](#atajos-de-teclado).
+
+Al escribir, el cuadro muestra estos resultados, sin distinguir mayúsculas ni acentos:
+
+- Las páginas cuyo nombre contiene cada palabra escrita.
+- Los ajustes en los que cada palabra escrita aparece en el nombre, en la descripción o en los nombres de la página y
+  del grupo del ajuste.
+
+En **Atajos de teclado**, **Esquemas de capas**, **Licencias** y **Acerca de**, la búsqueda encuentra el nombre de la
+página, pero no el contenido de la página. Si nada coincide, el cuadro muestra «No hay ajustes que coincidan».
+
+Pulsa un resultado para abrir la página del resultado, o pulsa `Intro` para abrir el primer resultado. Si el resultado
+es un ajuste, la ventana desplaza la página hasta el ajuste y lo resalta durante 2 segundos.
+
 ## Ratón
 
 | Ajuste | Predeterminado | Qué ajusta |
