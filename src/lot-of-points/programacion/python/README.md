@@ -81,7 +81,9 @@ Desde Lot Of Points 1.0.36, el entorno incluye además estas librerías:
 
 Los métodos de un comando, como `on_start`, se ejecutan en el hilo de la interfaz. Ejecuta los cálculos que puedan
 bloquear ese hilo con [`self.host.run_in_background(name, work)`](referencia.md), que llama a `work(task)` en un hilo
-de fondo.
+de fondo. Si el comando necesita el resultado de `work`, por ejemplo para seleccionar puntos, usa
+[`await self.host.run_in_background_and_wait(name, work)`](referencia.md#run_in_background_and_wait), disponible
+desde Lot Of Points 1.0.36.
 
 Los miembros de `lop.viewer` conservan los nombres de .NET, como `PointSizeScale`.
 Los métodos de `lop.Host` y `lop.TaskHost` usan los nombres del SDK, como `ask_point` y `process_tiles`.

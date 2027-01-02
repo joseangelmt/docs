@@ -314,6 +314,7 @@ El comando recibe otros eventos mientras espera la respuesta.
 | `status(message)` | Escribe en la barra de estado; una cadena vacía borra el mensaje. |
 | `finish()` | Retira el comando de la pila; las tareas en segundo plano siguen. |
 | `run_in_background(name, work)` | Ejecuta `work(task)` con un `TaskHost` en un hilo de fondo; lanza `RuntimeError` si el programa no inicia la tarea. |
+| `run_in_background_and_wait(name, work)` | Petición: ejecuta `work(task)` como `run_in_background` y `await` devuelve el resultado de `work`. |
 | `select_points(points, indices)` | Sustituye la selección; devuelve `False` si el comando ha terminado o se ha cerrado alguna nube de esos puntos. |
 | `show_temporary_line(vertices, closed=False)` | Dibuja una polilínea temporal de secuencias `(x, y, z)`; una lista vacía la retira. |
 | `class_name(classification)` | Nombre actual de la clase del panel **Clasificaciones**, o cadena vacía; exige un entero entre 0 y 255. |
@@ -352,16 +353,65 @@ La función rechaza índices negativos o mayores o iguales que el número de pun
 La selección permanece al terminar el comando para aplicar **Borrar**, **Clasificar** o **Aislar**.
 Una lista vacía de índices limpia la selección.
 
+### run_in_background_and_wait
+
+`result = await self.host.run_in_background_and_wait(name, work)` ejecuta `work(task)` con un `TaskHost` en un hilo
+de fondo, muestra `name` en el panel **Tareas en segundo plano** y devuelve el mismo objeto que devuelve `work`.
+Usa `await self.host.run_in_background_and_wait(name, work)` en `on_start` o en otra corrutina del comando.
+La tarea no se inicia hasta el `await`.
+El comando sigue recibiendo eventos durante la espera. `run_in_background` inicia la tarea, no espera a que termine
+y no devuelve el resultado de `work`.
+
+* Si el comando finaliza antes que la tarea, por ejemplo con **Esc**, `await` devuelve `None` y Lot Of Points cancela
+  la tarea. Comprueba `None` antes de desempaquetar el resultado.
+* Si el usuario cancela la tarea en el panel, `await` lanza `lop.TaskCancelledError`, también cuando `work` retorna
+  sin excepción después de la cancelación. Los cambios que la tarea ha confirmado antes de la cancelación permanecen.
+* Si `work` lanza una excepción y la tarea no está cancelada, `await` lanza la misma excepción.
+* Si Lot Of Points no inicia la tarea, por ejemplo después de `finish()` o con un nombre vacío, `await` lanza
+  `RuntimeError`. Si `work` no se puede llamar como función, `run_in_background_and_wait` lanza `TypeError`.
+
+`run_in_background_and_wait` existe desde Lot Of Points 1.0.36: si la extensión usa la función, declara 1.0.36 como
+versión mínima de Lot Of Points al [publicarla](../publicar-en-la-tienda.md#publicar-una-versión). La función existe
+solo en Python, no en el SDK de C y C++.
+
+Este comando selecciona los puntos de una esfera de radio 5, en unidades de la nube, situados por encima del centro:
+
+```python
+import lop
+import numpy as np
+
+@lop.command("example.select_sphere_points_above_center", "Seleccionar puntos de la esfera por encima del centro",
+             existing_tab_id="lop.tab.edit", ribbon_section="Mis comandos",
+             requirements=lop.REQUIRES_VISIBLE_CLOUD)
+class SelectSpherePointsAboveCenterCommand(lop.Command):
+    async def on_start(self):
+        center = await self.host.ask_point("Pulsa el centro de la esfera; Esc para cancelar")
+        if center is None:
+            return
+        points = await self.host.points_in_sphere(center, 5.0)
+        if points is None:
+            return
+        # Calcula en un hilo de fondo los índices de los puntos situados por encima del centro.
+        sphere_point_indices = await self.host.run_in_background_and_wait(
+            "Buscar puntos de la esfera por encima del centro", lambda task: np.flatnonzero(points.z > center.z))
+        if sphere_point_indices is None:
+            return  # El comando ha finalizado antes que la tarea.
+        self.host.select_points(points, sphere_point_indices)
+        self.finish()
+```
+
 ### lop.TaskHost
 
-`run_in_background(name, work)` muestra `name` en el panel **Tareas en segundo plano**. El comando puede llamar a
-`finish()` a continuación. Los métodos de `TaskHost` pueden esperar.
+`run_in_background(name, work)` y `run_in_background_and_wait(name, work)` muestran `name` en el panel
+**Tareas en segundo plano** y pasan un `TaskHost` a `work`. Después de llamar a `run_in_background`, el comando
+puede llamar a `finish()` mientras la tarea en segundo plano continúa ejecutándose. Los métodos de `TaskHost` pueden
+esperar.
 
 | Método | Resultado y condiciones |
 |---|---|
 | `log(message)`, `log_error(message)` | Como en `lop.Host`. |
 | `report_state(state)`, `report_progress(fraction)` | Texto de estado y fracción completada de la tarea. |
-| `cancelled()` | `True` si el usuario ha cancelado la tarea. |
+| `cancelled()` | `True` si el usuario ha cancelado la tarea o, con `run_in_background_and_wait`, si el comando ha finalizado. |
 | `clouds()` | Lista de `Cloud` en orden de **Capas**, o `None` al cancelar. |
 | `points_in_sphere(center, radius, cloud_ids=None)` | `Points`, o `None` al cancelar. |
 | `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` al terminar, `None` al cancelar; lanza `ProcessTilesFailed` si falla. |

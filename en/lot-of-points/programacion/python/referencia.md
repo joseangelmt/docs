@@ -1,6 +1,6 @@
 # lop module reference
 <!-- id: lot-of-points-python-referencia -->
-<!-- origen: 4c6ee6f49ee50f057ef04da1087800a3b314d6c0 -->
+<!-- origen: a0a00a58971da138bf4882de699d0084a14bdb03 -->
 
 The `lop` module provides the Python application programming interface (API) for the viewer and software development kit (SDK) commands. A script imports it with:
 
@@ -275,6 +275,7 @@ The program supplies the host in `self.host`. None of its methods waits. Request
 | `status(message)` | Writes to the status bar; an empty string clears the message. |
 | `finish()` | Removes the command from the stack; background tasks keep running. |
 | `run_in_background(name, work)` | Runs `work(task)` with a `TaskHost` on a background thread; raises `RuntimeError` if the program does not start the task. |
+| `run_in_background_and_wait(name, work)` | Request: runs `work(task)` like `run_in_background`, and `await` returns the result of `work`. |
 | `select_points(points, indices)` | Replaces selection; returns `False` if the command has finished or a cloud containing those points has closed. |
 | `show_temporary_line(vertices, closed=False)` | Draws a temporary polyline from `(x, y, z)` sequences; an empty list removes it. |
 | `class_name(classification)` | Current **Classifications** class name, or empty string; requires an integer from 0 to 255. |
@@ -294,15 +295,52 @@ Lot Of Points writes as an error the traceback of an exception that the extensio
 
 `select_points` receives integer indices into a `points_in_sphere` result. Use `numpy.flatnonzero(mask)` to convert a Boolean mask to indices. Negative indices or those at least as large as the point count are rejected. Selection remains when the command ends for **Delete**, **Classify** or **Isolate**. An empty index list clears selection.
 
+### run_in_background_and_wait
+
+`result = await self.host.run_in_background_and_wait(name, work)` runs `work(task)` with a `TaskHost` on a background thread, shows `name` in the **Background tasks** pane and returns the same object that `work` returns. Await `self.host.run_in_background_and_wait(name, work)` in `on_start` or in another coroutine of the command. The task does not start until the `await`. The command keeps receiving events while it waits. `run_in_background` starts the task, does not wait for it to end and does not return the result of `work`.
+
+* If the command finishes before the task, for example with **Esc**, `await` returns `None` and Lot Of Points cancels the task. Check for `None` before unpacking the result.
+* If the user cancels the task in the pane, `await` raises `lop.TaskCancelledError`, also when `work` returns without an exception after the cancellation. The changes that the task committed before the cancellation remain.
+* If `work` raises an exception and the task is not cancelled, `await` raises the same exception.
+* If Lot Of Points does not start the task, for example after `finish()` or with an empty name, `await` raises `RuntimeError`. If `work` is not callable, `run_in_background_and_wait` raises `TypeError`.
+
+`run_in_background_and_wait` exists since Lot Of Points 1.0.36: if the extension uses the function, declare 1.0.36 as the minimum Lot Of Points version when [publishing it](../publicar-en-la-tienda.md#publish-a-version). The function exists only in Python, not in the C and C++ SDK.
+
+This command selects the points of a sphere of radius 5, in cloud units, that lie above the center:
+
+```python
+import lop
+import numpy as np
+
+@lop.command("example.select_sphere_points_above_center", "Select sphere points above the center",
+             existing_tab_id="lop.tab.edit", ribbon_section="My commands",
+             requirements=lop.REQUIRES_VISIBLE_CLOUD)
+class SelectSpherePointsAboveCenterCommand(lop.Command):
+    async def on_start(self):
+        center = await self.host.ask_point("Click the sphere center; Esc to cancel")
+        if center is None:
+            return
+        points = await self.host.points_in_sphere(center, 5.0)
+        if points is None:
+            return
+        # Calculates on a background thread the indices of the points above the center.
+        sphere_point_indices = await self.host.run_in_background_and_wait(
+            "Find sphere points above the center", lambda task: np.flatnonzero(points.z > center.z))
+        if sphere_point_indices is None:
+            return  # The command has finished before the task.
+        self.host.select_points(points, sphere_point_indices)
+        self.finish()
+```
+
 ### lop.TaskHost
 
-`run_in_background(name, work)` shows `name` in the **Background tasks** pane. The command can then call `finish()`. `TaskHost` methods can wait.
+`run_in_background(name, work)` and `run_in_background_and_wait(name, work)` show `name` in the **Background tasks** pane and pass a `TaskHost` to `work`. After calling `run_in_background`, the command can call `finish()` while the background task continues running. `TaskHost` methods can wait.
 
 | Method | Result and conditions |
 |---|---|
 | `log(message)`, `log_error(message)` | As in `lop.Host`. |
 | `report_state(state)`, `report_progress(fraction)` | Status text and completed fraction of the task. |
-| `cancelled()` | `True` if the user has cancelled the task. |
+| `cancelled()` | `True` if the user has cancelled the task or, with `run_in_background_and_wait`, if the command has finished. |
 | `clouds()` | List of `Cloud` in **Layers** order, or `None` on cancellation. |
 | `points_in_sphere(center, radius, cloud_ids=None)` | `Points`, or `None` on cancellation. |
 | `process_tiles(cloud_ids, options, process_tile)` | `TilesSummary` on completion, `None` on cancellation; raises `ProcessTilesFailed` on failure. |
