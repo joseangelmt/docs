@@ -32,9 +32,15 @@ El botón de la esquina del grupo **Cámara** muestra estos controles:
 | Control | Predeterminado | Qué hace |
 |---|---|---|
 | **Ver puntos** | Activado | Muestra u oculta los puntos. |
-| **Color de los puntos** | **Cota** | Elige el dato que da color a cada punto: **RGB** (componentes rojo, verde y azul), **Clasificación**, **Intensidad**, **Cota**, **RGB × Intensidad**, **Por nube** o **Número de retorno**. Si ninguna nube tiene color, las opciones que necesitan color están deshabilitadas. |
+| **Color de los puntos** | **Cota** | Elige el dato que da color a cada punto: **RGB** (componentes rojo, verde y azul), **Clasificación**, **Intensidad**, **Cota**, **RGB × Intensidad**, **Por nube**, **Número de retorno**, **RGB + Clasificación** o **Intensidad + Clasificación**. Si ninguna nube tiene color, **RGB**, **RGB × Intensidad** y **RGB + Clasificación** están deshabilitadas. |
 | **Escala de colores** | **Arcoíris** | **Escala de grises**, **Arcoíris**, **Viridis**, **Turbo** o **Azul-rojo**. Está habilitada si el color elegido usa una escala. |
 | **Rango de valores para el color** | **Automático** | **Automático** o **Manual**, con los valores **Mínimo** y **Máximo** en el modo manual. El botón **Restablecer** copia en **Mínimo** y **Máximo** el rango de los datos. |
+
+Desde Lot Of Points 1.0.36, **RGB + Clasificación** e **Intensidad + Clasificación** dibujan cada punto clasificado
+con el color de su clase. Un punto está clasificado si su clase no es 0 (creado, nunca clasificado) ni 1 (sin
+clasificar). **RGB + Clasificación** dibuja los puntos de las clases 0 y 1 con su RGB. **Intensidad + Clasificación**
+dibuja los puntos de las clases 0 y 1 según su intensidad, con la **Escala de colores** y el **Rango de valores para
+el color**.
 
 El botón de la esquina del grupo muestra estos controles:
 

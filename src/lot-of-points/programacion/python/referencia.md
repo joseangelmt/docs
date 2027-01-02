@@ -151,6 +151,10 @@ cambia un guion.
 | `RgbByIntensity` | 4 | RGB × Intensidad |
 | `ByCloud` | 5 | Por nube |
 | `ReturnNumber` | 6 | Número de retorno |
+| `RgbWithClassification` | 7 | RGB + Clasificación |
+| `IntensityWithClassification` | 8 | Intensidad + Clasificación |
+
+`RgbWithClassification` e `IntensityWithClassification` existen desde Lot Of Points 1.0.36.
 
 | `ColorRamp` | Valor | En el ribbon |
 |---|---|---|

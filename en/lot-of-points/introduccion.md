@@ -1,6 +1,6 @@
 # Introduction
 <!-- id: lot-of-points-introduccion -->
-<!-- origen: e4940dd2327893a2d3a5fa60f708a2b2f952e220 -->
+<!-- origen: f4f44f0f2b017ab6d04ee25355dff365fbc6c9f0 -->
 
 A point cloud represents an object or terrain through its three-dimensional coordinates. Lot Of Points lets you explore that representation, measure it, draw geometries and correct point classifications. You can work with several clouds at once: they all appear in the same view, each with its own entry in the **Layers** panel.
 
@@ -80,7 +80,7 @@ A 3Dconnexion 3D mouse can also move and rotate the camera.
 
 Press **Esc** to remove focus from the ribbon tab strip.
 
-Point display helps interpret the cloud. **Points color** offers original red, green and blue (RGB) color, classification, elevation, intensity, return number or a color per cloud. **Point size** and **Point shape** adjust appearance. In **Classifications**, you can show or hide classes and change their names and colors.
+Point display helps interpret the cloud. **Points color** offers original red, green and blue (RGB) color, classification, elevation, intensity, return number or a color per cloud. Starting with Lot Of Points 1.0.36, **RGB + Classification** and **Intensity + Classification** show the [classified points](pestanas/visualizacion/README.md#point-visualization-group) with the color of their class. **Point size** and **Point shape** adjust the size and the shape of the points. In **Classifications**, you can show or hide classes and change their names and colors.
 
 Save a framing you want to return to with **Save the current view** in **Views**. Each view retains the camera position and orientation to recover that framing later.
 

@@ -130,9 +130,12 @@ Si utilizas un ratón 3D de 3Dconnexion, también puedes desplazar y girar la c�
 
 Pulsa **Esc** para quitar el foco de la tira de pestañas del ribbon.
 
-La representación de los puntos ayuda a interpretar la nube. En **Color de los puntos** puedes elegir el color de origen por componentes rojo, verde y azul (RGB), la clasificación, la cota, la intensidad, el número de retorno o un color por nube. Los controles de
-**Tamaño del punto** y **Forma del punto** permiten ajustar su aspecto. En el panel **Clasificaciones** puedes
-mostrar u ocultar clases y cambiar sus nombres y colores.
+La representación de los puntos ayuda a interpretar la nube. En **Color de los puntos** puedes elegir el color de
+origen por componentes rojo, verde y azul (RGB), la clasificación, la cota, la intensidad, el número de retorno o un
+color por nube. Desde Lot Of Points 1.0.36, **RGB + Clasificación** e **Intensidad + Clasificación** muestran los
+[puntos clasificados](pestanas/visualizacion/README.md#grupo-visualización-de-puntos) con el color de su clase. Los
+controles de **Tamaño del punto** y **Forma del punto** permiten ajustar el tamaño y la forma de los puntos. En el panel
+**Clasificaciones** puedes mostrar u ocultar clases y cambiar sus nombres y colores.
 
 Guarda un encuadre al que quieras volver con **Guardar la vista actual**, en el panel **Vistas**.
 Cada vista conserva la posición y la orientación de la cámara para recuperar ese encuadre más adelante.

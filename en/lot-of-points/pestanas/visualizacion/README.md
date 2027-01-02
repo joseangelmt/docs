@@ -1,6 +1,6 @@
 # Visualization tab
 <!-- id: lop.tab.view -->
-<!-- origen: 0e1331cf6e1daaffe71d7805c7c69ce23e8db03a -->
+<!-- origen: 39249c8a383ecddc8e9b23abd5eeb3b2f8adedbb -->
 
 The **Visualization** tab moves the camera, controls how the viewer draws the points, the background and the spherical photos, opens web maps and starts virtual reality.
 
@@ -33,9 +33,11 @@ The button in the corner of the **Camera** group shows these controls:
 | Control | Default | What it does |
 |---|---|---|
 | **View points** | On | Shows or hides the points. |
-| **Points color** | **Elevation** | Chooses the data that colors each point: **RGB** (red, green and blue components), **Classification**, **Intensity**, **Elevation**, **RGB × Intensity**, **By cloud** or **Return number**. If no cloud has color, the options that need color are disabled. |
+| **Points color** | **Elevation** | Chooses the data that colors each point: **RGB** (red, green and blue components), **Classification**, **Intensity**, **Elevation**, **RGB × Intensity**, **By cloud**, **Return number**, **RGB + Classification** or **Intensity + Classification**. If no cloud has color, **RGB**, **RGB × Intensity** and **RGB + Classification** are disabled. |
 | **Colour scale** | **Rainbow** | **Grayscale**, **Rainbow**, **Viridis**, **Turbo** or **Blue-red**. Enabled if the chosen color uses a scale. |
 | **Value range for colour** | **Automatic** | **Automatic** or **Manual**, with the **Minimum** and **Maximum** values in manual mode. The **Reset** button copies the range of the data to **Minimum** and **Maximum**. |
+
+Starting with Lot Of Points 1.0.36, **RGB + Classification** and **Intensity + Classification** draw each classified point with the color of its class. A point is classified if its class is neither 0 (created, never classified) nor 1 (unclassified). **RGB + Classification** draws the points of classes 0 and 1 with their RGB. **Intensity + Classification** draws the points of classes 0 and 1 according to their intensity, with the **Colour scale** and the **Value range for colour**.
 
 The button in the corner of the group shows these controls:
 

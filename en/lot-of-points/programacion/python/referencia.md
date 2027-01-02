@@ -1,6 +1,6 @@
 # lop module reference
 <!-- id: lot-of-points-python-referencia -->
-<!-- origen: a0a00a58971da138bf4882de699d0084a14bdb03 -->
+<!-- origen: 7bf8e96f422f43750ad8fcec63023c2bb9c75a97 -->
 
 The `lop` module provides the Python application programming interface (API) for the viewer and software development kit (SDK) commands. A script imports it with:
 
@@ -139,6 +139,10 @@ Properties without “read” are readable and writable. Lot Of Points does not 
 | `RgbByIntensity` | 4 | RGB × Intensity |
 | `ByCloud` | 5 | By cloud |
 | `ReturnNumber` | 6 | Return number |
+| `RgbWithClassification` | 7 | RGB + Classification |
+| `IntensityWithClassification` | 8 | Intensity + Classification |
+
+`RgbWithClassification` and `IntensityWithClassification` exist starting with Lot Of Points 1.0.36.
 
 | `ColorRamp` | Value | In the ribbon |
 |---|---|---|
