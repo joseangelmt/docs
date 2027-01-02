@@ -13,6 +13,12 @@ de C++.
 [Python](python/README.md) ofrece las mismas operaciones del anfitrión mediante `lop.Host` y `lop.TaskHost`, y declara
 botones con `@lop.command`. Los archivos de comandos se instalan en `%AppData%\lop\commands`.
 
+Desde Lot Of Points 1.0.36, si el proceso de Lot Of Points termina durante la carga de una extensión, por ejemplo por
+un fallo en el código de nivel de módulo de un guion o en `lop_register_extension`, el programa no carga la extensión
+en el inicio siguiente. Si el usuario cierra Lot Of Points durante una carga que ha durado 60 segundos o más, el
+programa trata la carga como bloqueada y tampoco carga la extensión. Consulta [Extensiones cuya carga anterior no
+terminó](../gestor-de-extensiones.md#extensiones-cuya-carga-anterior-no-terminó).
+
 Para distribuir los comandos a otros usuarios, publícalos en la [tienda de extensiones](publicar-en-la-tienda.md)
 de lotofpoints.xyz. El usuario instala las extensiones desde el panel **Tienda**. Para los comandos que declaran
 un módulo, Lot Of Points comprueba que una licencia activada en el equipo incluya ese módulo.

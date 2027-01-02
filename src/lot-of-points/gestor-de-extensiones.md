@@ -93,6 +93,53 @@ Un comando habilitado en el gestor puede tener su botón deshabilitado si no cum
 Por ejemplo, un comando que requiere una nube visible no se puede iniciar cuando todas las nubes están ocultas.
 Los botones de los comandos propios que necesitan un documento se deshabilitan cuando no hay ninguna nube abierta.
 
+## Extensiones cuya carga anterior no terminó
+
+Desde Lot Of Points 1.0.36, si Lot Of Points se cierra mientras carga una extensión (un guion de Python, una DLL o una
+extensión de la tienda), en el inicio siguiente no carga esa extensión y sigue cargando las demás extensiones
+habilitadas. La excepción es que cierres tú la ventana antes de que la carga dure 60 segundos, sin que se haya
+producido un error inesperado: en ese caso, el programa vuelve a cargar la extensión.
+
+El programa muestra este texto en un aviso de la ventana principal y, en cada inicio, en el panel **Salida**. En el
+texto, *nombre* es el nombre del fichero de la extensión o, si es de la tienda, el nombre de la extensión:
+
+> Lot Of Points no ha cargado la extensión *nombre* porque su carga no terminó la última vez. Puede ser un fallo de
+> la extensión, o que Lot Of Points se cerrara en ese momento.
+
+Si cierras el aviso, no vuelve a aparecer y la extensión sigue sin cargarse.
+
+Para volver a cargar la extensión:
+
+1. Pulsa **Cargarla en el próximo inicio** en el aviso. Si has cerrado el aviso, abre **Configuración** >
+   **Extensiones** y activa el interruptor **Habilitada** de la extensión.
+2. Reinicia Lot Of Points.
+
+Si sustituyes o corriges el fichero de la extensión, Lot Of Points la carga en el inicio siguiente sin que solicites
+la carga en el aviso ni habilites la extensión en **Configuración** > **Extensiones**.
+
+## Abrir Lot Of Points sin extensiones
+
+Desde Lot Of Points 1.0.36, si una extensión cierra el programa después de haberse cargado, ábrelo sin extensiones:
+Lot Of Points no detecta ese caso y vuelve a cargar la extensión en cada inicio.
+
+1. Cierra Lot Of Points.
+2. Mantén pulsada la tecla `Ctrl` mientras abres Lot Of Points.
+3. En la pregunta **¿Abrir Lot Of Points sin extensiones?**, pulsa **Sí**.
+
+En una sesión iniciada sin extensiones, Lot Of Points no carga tus guiones de Python, tus DLL ni las extensiones de la
+tienda. Los comandos incluidos en Lot Of Points siguen disponibles. El programa no guarda los cambios de la
+disposición de los paneles.
+
+Abrir el programa sin extensiones no cambia la configuración: en el siguiente inicio con extensiones, Lot Of Points
+carga las extensiones habilitadas. Si sabes qué extensión cierra el programa, impide que Lot Of Points la cargue en
+los inicios posteriores. Antes de cerrar la sesión sin extensiones:
+
+* Si la extensión es de la tienda, pulsa **Desinstalar** en el panel **Tienda**.
+* Si la extensión no es de la tienda, abre **Configuración** > **Extensiones** y desactiva el interruptor
+  **Habilitada** de su fichero.
+* Si la extensión no es de la tienda y su fichero no aparece en **Configuración** > **Extensiones**, borra el fichero
+  de `%AppData%\lop\commands` o de `%AppData%\lop\algorithms`.
+
 ## Diagnósticos y cierre
 
 El panel **Salida** muestra los problemas de carga con el prefijo «Extensiones:».

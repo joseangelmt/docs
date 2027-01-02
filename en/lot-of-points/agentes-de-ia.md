@@ -1,6 +1,6 @@
 # AI agents
 <!-- id: lot-of-points-agentes-de-ia -->
-<!-- origen: c9a1b99b269c91118c17592bb07ce15cb38d71de -->
+<!-- origen: 18610612d3396fd5d6d5edc686372614477b70fb -->
 
 An external artificial intelligence (AI) agent, such as Claude Code, can connect to the MCP (Model Context Protocol) server of Lot Of Points. The agent runs Python code to query and change the open clouds, the selection and the view, and to launch commands. Starting with Lot Of Points 1.0.36, the agent can also create and install Python extensions, read the **Output** panel and request an image of the 3D view.
 
@@ -114,7 +114,9 @@ Lot Of Points cannot interrupt a call blocked in native code, such as a library 
 
 Lot Of Points rejects other installations while the load remains blocked. If an interruption arrives while the script is importing a library, you may have to restart Lot Of Points.
 
-If an extension that is already installed blocks the load when the program starts, close Lot Of Points, delete the extension file and open Lot Of Points again.
+If an extension that is already installed blocks the load when the program starts, wait until at least 60 seconds have elapsed since the extension started loading, close Lot Of Points and open it again. The program [does not load that extension](gestor-de-extensiones.md#extensions-whose-last-load-did-not-finish).
+
+In a session [opened without extensions](gestor-de-extensiones.md#open-lot-of-points-without-extensions), Lot Of Points does not install the extensions that the agent requests.
 
 ## Security
 
@@ -142,7 +144,7 @@ To regenerate the token:
 | Tool | What it does |
 |---|---|
 | `run_python` | Runs Python code in the Lot Of Points interpreter and returns what it prints and the errors. |
-| `list_commands` | Lists the commands with their ID, caption, origin, whether they can run now and their help page. |
+| `list_commands` | Lists the commands with their ID, caption, origin, whether they can run now and their help page. Starting with version 1.0.36, it also reports the extensions that Lot Of Points has not loaded because their last loading did not finish, except those that you have disabled. |
 | `get_api_reference` | Returns the reference of the Python API of the running program. |
 | `install_extension_script` | Installs a Python extension, with your confirmation, and loads it without restarting. Starting with version 1.0.36. |
 | `read_output` | Returns the last lines of the **Output** panel. Starting with version 1.0.36. |

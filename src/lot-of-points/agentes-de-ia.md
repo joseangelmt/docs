@@ -142,8 +142,12 @@ control. Cuando la instalación falla a los 150 segundos:
 Lot Of Points rechaza otras instalaciones mientras la carga sigue bloqueada. Si una interrupción llega mientras el
 guion importa una librería, puede que tengas que reiniciar Lot Of Points.
 
-Si una extensión ya instalada bloquea la carga al iniciar el programa, cierra Lot Of Points, borra el fichero de la
-extensión y vuelve a abrir Lot Of Points.
+Si una extensión ya instalada bloquea la carga al iniciar el programa, espera hasta que hayan transcurrido al menos 60
+segundos desde el comienzo de la carga de la extensión, cierra Lot Of Points y vuelve a abrirlo. El programa [no carga
+esa extensión](gestor-de-extensiones.md#extensiones-cuya-carga-anterior-no-terminó).
+
+En una sesión [abierta sin extensiones](gestor-de-extensiones.md#abrir-lot-of-points-sin-extensiones), Lot Of Points
+no instala las extensiones que pide el agente.
 
 ## Seguridad
 
@@ -190,7 +194,7 @@ Para regenerar el token:
 | Herramienta | Qué hace |
 |---|---|
 | `run_python` | Ejecuta código Python en el intérprete de Lot Of Points y devuelve lo que imprime y los errores. |
-| `list_commands` | Lista los comandos con su identificador, rótulo, origen, si se pueden lanzar ahora y su página de ayuda. |
+| `list_commands` | Lista los comandos con su identificador, rótulo, origen, si se pueden lanzar ahora y su página de ayuda. Desde la versión 1.0.36, indica también las extensiones que Lot Of Points no ha cargado porque su carga no terminó la última vez, salvo las que has desactivado. |
 | `get_api_reference` | Devuelve la referencia de la API de Python del programa en ejecución. |
 | `install_extension_script` | Instala una extensión de Python, con tu confirmación, y la carga sin reiniciar. Desde la versión 1.0.36. |
 | `read_output` | Devuelve las últimas líneas del panel **Salida**. Desde la versión 1.0.36. |

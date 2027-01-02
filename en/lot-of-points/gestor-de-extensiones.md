@@ -1,6 +1,6 @@
 # Extension manager
 <!-- id: lot-of-points-gestor-de-extensiones -->
-<!-- origen: 50094f9d8c34f7b270e5896085cf2e43e0961617 -->
+<!-- origen: a93c2a7e1e0d0730d73ae4e73b5e904af5ce868a -->
 
 Extensions add commands to Lot Of Points through dynamic-link libraries (DLLs) or Python files. A command can request points, select points or [process clouds by tiles](algoritmos/README.md). The manager lets you enable or disable each extension and its commands.
 
@@ -56,6 +56,39 @@ A purchase permits use of extension versions published up to the end date of the
 New extensions are enabled. The program remembers disabled extensions and commands. Each extension is identified by its filename; keeping that name preserves its state when updating. At startup, the program removes settings for extensions that no longer exist in its folders.
 
 A command enabled in the manager can have a disabled button if its declared requirements are not met. For example, a command requiring a visible cloud cannot start when all clouds are hidden. Built-in command buttons that require a document are disabled when no cloud is open.
+
+## Extensions whose last load did not finish
+
+Starting with Lot Of Points 1.0.36, if Lot Of Points closes while it is loading an extension (a Python script, a DLL or an extension from the store), at the next startup it does not load that extension and continues loading the other enabled extensions. The exception is when you close the window before the load has lasted 60 seconds and no unexpected error has occurred: in that case, the program loads the extension again.
+
+The program shows this text in a notice in the main window and, at every startup, in the **Output** panel. In the text, *name* is the name of the extension file or, for an extension from the store, the name of the extension:
+
+> Lot Of Points did not load the extension *name* because its last loading did not finish. The extension may have failed, or Lot Of Points may have closed at that moment.
+
+If you close the notice, it does not appear again and the extension is still not loaded.
+
+To load the extension again:
+
+1. Click **Load it at the next start** in the notice. If you have closed the notice, open **Settings** > **Extensions** and turn on the extension's **Enabled** switch.
+2. Restart Lot Of Points.
+
+If you replace or fix the extension file, Lot Of Points loads it at the next startup without you requesting the load in the notice or enabling the extension in **Settings** > **Extensions**.
+
+## Open Lot Of Points without extensions
+
+Starting with Lot Of Points 1.0.36, if an extension closes the program after it has been loaded, open the program without extensions: Lot Of Points does not detect that case and loads the extension again at every startup.
+
+1. Close Lot Of Points.
+2. Hold down the `Ctrl` key while you open Lot Of Points.
+3. In the question **Open Lot Of Points without extensions?**, click **Yes**.
+
+In a session started without extensions, Lot Of Points does not load your Python scripts, your DLLs or the extensions from the store. The commands included in Lot Of Points remain available. The program does not save changes to the panel layout.
+
+Opening the program without extensions does not change the settings: at the next startup with extensions, Lot Of Points loads the enabled extensions. If you know which extension closes the program, prevent Lot Of Points from loading it at the next startups. Before you close the session without extensions:
+
+* If the extension is from the store, click **Uninstall** in the **Store** panel.
+* If the extension is not from the store, open **Settings** > **Extensions** and turn off the **Enabled** switch of its file.
+* If the extension is not from the store and its file does not appear in **Settings** > **Extensions**, delete the file from `%AppData%\lop\commands` or `%AppData%\lop\algorithms`.
 
 ## Diagnostics and shutdown
 
