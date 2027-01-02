@@ -1,6 +1,6 @@
 # AI agents
 <!-- id: lot-of-points-agentes-de-ia -->
-<!-- origen: e53bacc70ef09979402d33adaec80691ff66fd7b -->
+<!-- origen: c9a1b99b269c91118c17592bb07ce15cb38d71de -->
 
 An external artificial intelligence (AI) agent, such as Claude Code, can connect to the MCP (Model Context Protocol) server of Lot Of Points. The agent runs Python code to query and change the open clouds, the selection and the view, and to launch commands. Starting with Lot Of Points 1.0.36, the agent can also create and install Python extensions, read the **Output** panel and request an image of the 3D view.
 
@@ -125,6 +125,10 @@ If an extension that is already installed blocks the load when the program start
 With **Confirm dangerous operations** on, Lot Of Points asks for confirmation in the **Lot Of Points: security confirmation** dialog box before running agent code that deletes or classifies points, writes or deletes files, runs programs or accesses the network. The program detects these operations by their names in the code, so it does not detect every way of calling them. If you click **Allow the Python scripts and downloads that the assistant requests without further confirmation during this conversation**, the permission of the external agent lasts until the server stops.
 
 When the agent requests an image of the 3D view with `capture_view`, Lot Of Points asks for permission in the **Lot Of Points: security confirmation** dialog box. It asks for every capture, even if **Confirm dangerous operations** is off. The image shows the view as it is displayed at the time of the capture, with a maximum of 1600 pixels on its longer side. The agent can send the image to its AI provider. Lot Of Points does not save the image to any file.
+
+Starting with Lot Of Points 1.0.36, if an external agent asks for permission and the Lot Of Points window that shows the permission dialog box is not the active window, the button of that window on the Windows taskbar flashes until you activate the window.
+
+Starting with version 1.0.36, the assistant in the **AI chat** panel of Lot Of Points can also capture the 3D view. The assistant asks for permission to send images of the 3D view the first time it captures the view in each conversation. For each image captured by the assistant, Lot Of Points adds the line “Image of the view captured for sending to *recipient*” to the **AI chat** panel. The recipient is the AI provider followed, in parentheses, by the server name in the provider’s address, for example “Claude (api.anthropic.com)”. When an external agent requests a capture of the 3D view, Lot Of Points asks for permission for that capture and does not add a message to the **AI chat** panel.
 
 To regenerate the token:
 

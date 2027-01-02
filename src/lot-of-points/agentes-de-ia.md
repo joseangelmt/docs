@@ -166,6 +166,18 @@ esté desactivado. La imagen muestra la vista tal como se ve en el momento de la
 en su lado mayor. El agente puede enviar la imagen a su proveedor de IA. Lot Of Points no guarda la imagen en ningún
 fichero.
 
+Desde Lot Of Points 1.0.36, si un agente externo pide permiso y la ventana de Lot Of Points que muestra el cuadro de
+permiso no es la ventana activa, el botón de esa ventana en la barra de tareas de Windows parpadea hasta que activas
+la ventana.
+
+El asistente del panel **Chat con IA** de Lot Of Points también puede capturar la vista 3D desde la versión 1.0.36. El
+asistente pide permiso para enviar las imágenes de la vista 3D la primera vez que la captura en cada conversación. Por
+cada imagen que captura el asistente, Lot Of Points añade al panel **Chat con IA** la línea «Imagen de la vista
+capturada para enviar a *destinatario*». El destinatario es el proveedor de IA seguido, entre paréntesis, del nombre
+del servidor de la dirección del proveedor, por ejemplo «Claude (api.anthropic.com)». Cuando un agente externo
+solicita una captura de la vista 3D, Lot Of Points pide permiso para esa captura y no añade ningún mensaje al panel
+**Chat con IA**.
+
 Para regenerar el token:
 
 1. Abre **Configuración** > **Asistente de IA**.
